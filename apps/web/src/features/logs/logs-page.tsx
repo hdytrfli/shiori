@@ -1,5 +1,6 @@
 import { LOG_LEVELS, LOG_LEVEL_LABELS, type LogLevel, type LogRow } from "@shiori/shared"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { ScrollText } from "lucide-react"
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
 import * as React from "react"
 
@@ -8,11 +9,13 @@ import { PageLayout } from "@/components/layout/page-layout"
 import {
   Drawer,
   DrawerBody,
+  DrawerClose,
   DrawerContent,
+  DrawerFooter,
   DrawerHeader,
   DrawerTitle,
 } from "@/components/tremor/drawer"
-import { Card, CardBody, CardFooter, Switch } from "@/components/ui"
+import { Button, Card, CardBody, CardFooter, Switch } from "@/components/ui"
 import { logColumns } from "@/features/logs/columns"
 import { useDateFormat } from "@/hooks/use-date-format"
 import { useToast } from "@/hooks/use-toast"
@@ -98,6 +101,10 @@ export function LogsPage() {
           return String(log.id)
         }}
         loading={logsQuery.isLoading}
+        error={logsQuery.error}
+        onRetry={() => {
+          return void logsQuery.refetch()
+        }}
         search={query.keyword}
         searchPlaceholder="Search events…"
         onSearchChange={(value) => {
@@ -154,6 +161,7 @@ export function LogsPage() {
             },
           },
         ]}
+        emptyIcon={ScrollText}
         emptyTitle="No events found"
         emptyDescription="Try changing the filters or clearing the search."
       />
@@ -223,6 +231,13 @@ export function LogsPage() {
               </Card>
             )}
           </DrawerBody>
+          <DrawerFooter>
+            <DrawerClose asChild>
+              <Button type="button" variant="secondary">
+                Close
+              </Button>
+            </DrawerClose>
+          </DrawerFooter>
         </DrawerContent>
       </Drawer>
     </PageLayout>

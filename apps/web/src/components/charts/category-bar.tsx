@@ -3,11 +3,11 @@ import * as React from "react"
 import { cn } from "@/lib/format"
 
 const colors: Record<string, string> = {
-  blue: "bg-brand",
-  lightGray: "bg-ink-muted/50",
-  red: "bg-danger",
-  emerald: "bg-success",
-  yellow: "bg-warning",
+  blue: "bg-ink",
+  lightGray: "bg-subtle",
+  red: "bg-rose-600",
+  emerald: "bg-emerald-500",
+  yellow: "bg-amber-500",
 }
 
 export function CategoryBar({

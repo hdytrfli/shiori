@@ -12,9 +12,9 @@ const avatarBadge = tv({
   },
   variants: {
     status: {
-      online: { dot: "bg-success" },
-      away: { dot: "bg-warning" },
-      busy: { dot: "bg-danger" },
+      online: { dot: "bg-emerald-500" },
+      away: { dot: "bg-amber-500" },
+      busy: { dot: "bg-rose-600" },
       offline: { dot: "bg-ink-muted" },
     },
   },

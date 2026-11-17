@@ -45,7 +45,7 @@ export function ProgressCircle({
         strokeDashoffset={offset}
         fill="transparent"
         strokeLinecap="round"
-        className="stroke-brand transition-all duration-300 ease-in-out"
+        className="stroke-ink transition-all duration-300 ease-in-out"
       />
     </svg>
   )

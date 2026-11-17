@@ -6,7 +6,7 @@ import * as React from "react"
 import { cn } from "@/lib/format"
 
 const shortcutStyles = cn(
-  "hidden h-5 items-center justify-center rounded-md bg-canvas/10 px-2 font-mono text-xs text-canvas/70 ring-1 ring-canvas/20 transition select-none ring-inset sm:flex dark:bg-ink/10 dark:text-ink/70 dark:ring-ink/20",
+  "hidden h-5 items-center justify-center rounded-md bg-on-dark-soft px-2 font-mono text-xs text-on-dark ring-1 ring-on-dark-soft transition select-none ring-inset sm:flex",
 )
 
 interface CommandBarProps extends React.PropsWithChildren {
@@ -49,7 +49,7 @@ function CommandBarValue({ className, ref, ...props }: React.ComponentProps<"div
   return (
     <div
       ref={ref}
-      className={cn("px-3 py-2.5 text-xs text-canvas/70 tabular-nums dark:text-ink/70", className)}
+      className={cn("px-3 py-2.5 text-xs text-on-dark tabular-nums", className)}
       {...props}
     />
   )
@@ -74,9 +74,7 @@ function CommandBarSeperator({
   ref,
   ...props
 }: Omit<React.ComponentProps<"div">, "children">) {
-  return (
-    <div ref={ref} className={cn("h-4 w-px bg-canvas/30 dark:bg-ink/30", className)} {...props} />
-  )
+  return <div ref={ref} className={cn("h-4 w-px bg-on-dark-soft", className)} {...props} />
 }
 CommandBarSeperator.displayName = "CommandBar.Seperator"
 
@@ -137,9 +135,9 @@ function CommandBarCommand({
         onClick={action}
         disabled={disabled}
         className={cn(
-          "flex items-center gap-x-2 rounded-md px-1 py-1 hover:bg-canvas/10 dark:hover:bg-ink/10",
-          "focus-visible:bg-canvas/10 focus-visible:hover:bg-canvas/10 dark:focus-visible:bg-ink/10 dark:focus-visible:hover:bg-ink/10",
-          "disabled:text-canvas/40 dark:disabled:text-ink/40",
+          "flex items-center gap-x-2 rounded-md px-1 py-1 hover:bg-on-dark-soft",
+          "focus-visible:bg-on-dark-soft focus-visible:hover:bg-on-dark-soft",
+          "disabled:text-on-dark",
         )}
         {...props}>
         <span>{label}</span>

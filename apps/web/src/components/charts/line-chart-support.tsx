@@ -59,8 +59,8 @@ const LegendItem = ({ name, color, onClick, activeLegend }: LegendItemProps) => 
         aria-hidden={true}
       />
       <p
-        className={cn("truncate text-xs whitespace-nowrap", "text-ink dark:text-ink-muted/50", {
-          "group-hover:text-ink dark:group-hover:text-brand-ink": hasOnValueChange,
+        className={cn("truncate text-xs whitespace-nowrap", "text-ink dark:text-subtle", {
+          "group-hover:text-ink dark:group-hover:text-canvas": hasOnValueChange,
           "opacity-40": Boolean(activeLegend && activeLegend !== name),
           "opacity-100": !activeLegend || activeLegend === name,
         })}>
@@ -105,8 +105,8 @@ const ScrollButton = ({ icon, onClick, disabled }: ScrollButtonProps) => {
     <button
       type="button"
       className={cn("group inline-flex size-5 items-center truncate rounded transition", {
-        "cursor-not-allowed text-ink-muted/70 dark:text-ink-muted": disabled,
-        "cursor-pointer text-ink hover:bg-surface-muted hover:text-ink dark:text-ink-muted/50 dark:hover:bg-surface-muted dark:hover:text-ink":
+        "cursor-not-allowed text-ink-muted dark:text-ink-muted": disabled,
+        "cursor-pointer text-ink hover:bg-surface-muted hover:text-ink dark:text-subtle dark:hover:bg-surface-muted dark:hover:text-ink":
           !disabled,
       })}
       disabled={disabled}
@@ -360,11 +360,11 @@ const ChartTooltip = ({ active, payload, valueFormatter }: ChartTooltipProps) =>
       return item.type !== "none"
     })
     return (
-      <div className={cn("overflow-hidden rounded-md text-xs", "bg-brand text-brand-ink")}>
-        <div className={cn("border-b border-brand-ink/15 px-4 py-2")}>
-          <p className={cn("font-medium", "text-brand-ink")}>Total Requests</p>
+      <div className={cn("overflow-hidden rounded-md text-xs", "bg-ink text-canvas")}>
+        <div className={cn("border-b border-line px-4 py-2")}>
+          <p className={cn("font-medium", "text-canvas")}>Total Requests</p>
         </div>
-        <div className={cn("space-y-1 bg-brand-ink/5 px-4 py-2")}>
+        <div className={cn("space-y-1 bg-on-dark-soft px-4 py-2")}>
           {legendPayload.map(({ value, category, color }, index) => (
             <div key={`id-${index}`} className="flex items-center justify-between space-x-8">
               <div className="flex items-center space-x-2">
@@ -375,11 +375,9 @@ const ChartTooltip = ({ active, payload, valueFormatter }: ChartTooltipProps) =>
                     getColorClassName(color, "bg"),
                   )}
                 />
-                <p className={cn("text-right whitespace-nowrap", "text-brand-ink/70")}>
-                  {category}
-                </p>
+                <p className={cn("text-right whitespace-nowrap", "text-canvas")}>{category}</p>
               </div>
-              <p className={cn("text-right whitespace-nowrap tabular-nums", "text-brand-ink")}>
+              <p className={cn("text-right whitespace-nowrap tabular-nums", "text-canvas")}>
                 {valueFormatter(value)}
               </p>
             </div>
@@ -472,7 +470,7 @@ function CustomCursor({ cursorIndex, ...cursorProps }: any) {
           ry={4}
         />
         <text
-          className="fill-ink-muted text-xs dark:fill-ink-muted/70"
+          className="fill-ink-muted text-xs dark:fill-ink-muted"
           x={textWidth / 2 + padding}
           y={textHeight / 2 + padding + 5}
           textAnchor="middle">
@@ -611,7 +609,7 @@ export function LineChartSupport({ ref, ...props }: LineChartProps) {
             ticks={startEndOnly ? [data[0][index], data[data.length - 1][index]] : undefined}
             fill=""
             stroke=""
-            className={cn("text-xs", "fill-ink-muted/70 dark:fill-ink-muted/70")}
+            className={cn("text-xs", "fill-ink-muted dark:fill-ink-muted")}
             tickLine={false}
             axisLine={false}
             minTickGap={tickGap}>
@@ -634,7 +632,7 @@ export function LineChartSupport({ ref, ...props }: LineChartProps) {
             tick={{ fontSize: 12, transform: "translate(-3, 0)" }}
             fill=""
             stroke=""
-            className={cn("text-xs", "fill-ink-muted/70 dark:fill-ink-muted/70")}
+            className={cn("text-xs", "fill-ink-muted dark:fill-ink-muted")}
             tickFormatter={valueFormatter}
             allowDecimals={allowDecimals}>
             {yAxisLabel && (

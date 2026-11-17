@@ -4,8 +4,8 @@ import { tv } from "tailwind-variants"
 
 const contributionTracker = tv({
   slots: {
-    root: "w-full",
-    grid: "grid w-full auto-cols-fr grid-flow-col grid-rows-7 gap-0.5",
+    root: "flex w-full justify-center",
+    grid: "grid grid-flow-col grid-rows-7 gap-0.5",
     cell: "aspect-square w-full rounded-xs transition-colors",
     tooltip: "w-auto rounded-md bg-ink px-2 py-1 text-xs text-canvas",
     legend: "flex items-center justify-end gap-1.5 text-xs text-ink-muted",
@@ -15,10 +15,10 @@ const contributionTracker = tv({
 
 const levelClasses = [
   "bg-surface-muted",
-  "bg-success/15",
-  "bg-success/35",
-  "bg-success/60",
-  "bg-success",
+  "bg-emerald-200",
+  "bg-emerald-300",
+  "bg-emerald-400",
+  "bg-emerald-500",
 ]
 
 function levelFor(count: number, max: number): number {
@@ -89,7 +89,7 @@ export function ContributionTracker({
       onMouseLeave={() => {
         return setActiveIndex(null)
       }}>
-      <div className={styles.grid()}>
+      <div className={styles.grid()} style={{ gridAutoColumns: "12px" }}>
         {data.map((item, index) => (
           <Cell
             key={item.key ?? index}

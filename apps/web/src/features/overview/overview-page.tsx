@@ -13,7 +13,7 @@ import {
   TableHeaderCell,
   TableRow,
 } from "@/components/table"
-import { Button, Heading, Rating, Skeleton, StatusBadge } from "@/components/ui"
+import { Button, ErrorState, Heading, Rating, Skeleton, StatusBadge } from "@/components/ui"
 import { api } from "@/lib/api"
 
 export function OverviewPage() {
@@ -62,6 +62,23 @@ export function OverviewPage() {
       eyebrow="Overview"
       title="Library at a glance."
       description="A quick read on the catalog, recent changes, and collection health.">
+      {(stats.isError || trend.isError || recent.isError) && (
+        <ErrorState
+          description="The overview could not be loaded."
+          action={
+            <Button
+              variant="secondary"
+              onClick={() => {
+                void stats.refetch()
+                void trend.refetch()
+                void recent.refetch()
+              }}>
+              Retry
+            </Button>
+          }
+        />
+      )}
+
       {stats.isLoading && <Skeleton className="h-32" />}
 
       {stats.data && (
@@ -132,25 +149,25 @@ export function OverviewPage() {
                 title: "Available",
                 percentage: total ? (available / total) * 100 : 0,
                 value: String(available),
-                color: "bg-success",
+                color: "bg-emerald-500",
               },
               {
                 title: "Borrowed",
                 percentage: total ? (borrowed / total) * 100 : 0,
                 value: String(borrowed),
-                color: "bg-info",
+                color: "bg-sky-500",
               },
               {
                 title: "Lost",
                 percentage: total ? (lost / total) * 100 : 0,
                 value: String(lost),
-                color: "bg-danger",
+                color: "bg-rose-600",
               },
               {
                 title: "Archived",
                 percentage: total ? (archived / total) * 100 : 0,
                 value: String(archived),
-                color: "bg-ink-muted/40",
+                color: "bg-subtle",
               },
             ]}
           />

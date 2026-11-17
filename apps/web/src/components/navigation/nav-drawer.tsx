@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { Drawer, DrawerContent } from "@/components/tremor/drawer"
+import { Drawer, DrawerContent, DrawerFooter } from "@/components/tremor/drawer"
 
 export function NavDrawer({
   open,
@@ -15,6 +15,9 @@ export function NavDrawer({
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent variant="nav" aria-label="Navigation">
         {children}
+        <DrawerFooter className="mt-auto">
+          <span className="text-xs text-ink-muted">Shiori · book workspace</span>
+        </DrawerFooter>
       </DrawerContent>
     </Drawer>
   )

@@ -19,7 +19,7 @@ import {
   TableRow,
 } from "@/components/tremor/table"
 import { TablePagination } from "@/components/tremor/table-pagination"
-import { Button, Checkbox, EmptyState, Input } from "@/components/ui"
+import { Button, Checkbox, EmptyState, ErrorState, Input } from "@/components/ui"
 import { cn } from "@/lib/format"
 
 import { DataTableFilter } from "./data-table-filter"
@@ -118,6 +118,9 @@ export function DataTable<Row>({
   columns,
   getRowId,
   loading,
+  error,
+  onRetry,
+  emptyIcon,
   search,
   searchPlaceholder = "Search...",
   onSearchChange,
@@ -227,6 +230,19 @@ export function DataTable<Row>({
         </div>
       </div>
 
+      {error && !loading && (
+        <ErrorState
+          description={error.message}
+          action={
+            onRetry && (
+              <Button variant="secondary" onClick={onRetry}>
+                Retry
+              </Button>
+            )
+          }
+        />
+      )}
+
       {selected.size > 0 && bulkActions.length > 0 && (
         <CommandBar open>
           <CommandBarBar>
@@ -254,88 +270,94 @@ export function DataTable<Row>({
         </CommandBar>
       )}
 
-      <div className="relative overflow-hidden overflow-x-auto">
-        <Table>
-          <TableHead>
-            <TableRow className="border-b border-line">
-              {onSelectedChange && (
-                <TableHeaderCell className="w-10">
-                  <Checkbox
-                    checked={allSelected}
-                    onCheckedChange={toggleAll}
-                    aria-label="Select all"
-                  />
-                </TableHeaderCell>
-              )}
-              {visibleColumns.map((column) => (
-                <TableHeaderCell key={column.id} className={column.headerClassName}>
-                  <DataTableHeader
-                    column={column}
-                    sort={sort}
-                    direction={direction}
-                    onSortChange={onSortChange}
-                  />
-                </TableHeaderCell>
-              ))}
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {loading && !data && (
-              <TableRow>
-                <TableCell
-                  colSpan={visibleColumns.length + 1}
-                  className="h-24 text-center text-ink-muted">
-                  Loading…
-                </TableCell>
+      {!error && (
+        <div className="relative overflow-hidden overflow-x-auto">
+          <Table>
+            <TableHead>
+              <TableRow className="border-b border-line">
+                {onSelectedChange && (
+                  <TableHeaderCell className="w-10">
+                    <Checkbox
+                      checked={allSelected}
+                      onCheckedChange={toggleAll}
+                      aria-label="Select all"
+                    />
+                  </TableHeaderCell>
+                )}
+                {visibleColumns.map((column) => (
+                  <TableHeaderCell key={column.id} className={column.headerClassName}>
+                    <DataTableHeader
+                      column={column}
+                      sort={sort}
+                      direction={direction}
+                      onSortChange={onSortChange}
+                    />
+                  </TableHeaderCell>
+                ))}
               </TableRow>
-            )}
-            {!loading && items.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={visibleColumns.length + 1}>
-                  <EmptyState title={emptyTitle} description={emptyDescription} />
-                </TableCell>
-              </TableRow>
-            )}
-            {items.map((row) => {
-              const id = getRowId(row)
-              return (
-                <TableRow
-                  key={id}
-                  onClick={() => {
-                    return onRowClick?.(row)
-                  }}
-                  className={cn(
-                    "cursor-pointer hover:bg-surface-hover",
-                    selected.has(id) && "bg-surface-muted",
-                  )}>
-                  {onSelectedChange && (
-                    <TableCell className="relative w-10">
-                      {selected.has(id) ? (
-                        <div className="absolute inset-y-0 left-0 w-0.5 bg-ink" />
-                      ) : null}
-                      <Checkbox
-                        checked={selected.has(id)}
-                        onClick={(event) => {
-                          return event.stopPropagation()
-                        }}
-                        onCheckedChange={() => {
-                          return toggleRow(id)
-                        }}
-                        aria-label="Select row"
-                      />
-                    </TableCell>
-                  )}
-                  {visibleColumns.map((column) => (
-                    <TableCell key={column.id} className={column.className}>
-                      {column.cell(row)}
-                    </TableCell>
-                  ))}
+            </TableHead>
+            <TableBody>
+              {loading && !data && (
+                <TableRow>
+                  <TableCell
+                    colSpan={visibleColumns.length + 1}
+                    className="h-24 text-center text-ink-muted">
+                    Loading…
+                  </TableCell>
                 </TableRow>
-              )
-            })}
-          </TableBody>
-        </Table>
-      </div>
+              )}
+              {!loading && items.length === 0 && (
+                <TableRow>
+                  <TableCell colSpan={visibleColumns.length + 1}>
+                    <EmptyState
+                      icon={emptyIcon}
+                      title={emptyTitle}
+                      description={emptyDescription}
+                    />
+                  </TableCell>
+                </TableRow>
+              )}
+              {items.map((row) => {
+                const id = getRowId(row)
+                return (
+                  <TableRow
+                    key={id}
+                    onClick={() => {
+                      return onRowClick?.(row)
+                    }}
+                    className={cn(
+                      "cursor-pointer hover:bg-surface-muted",
+                      selected.has(id) && "bg-surface-muted",
+                    )}>
+                    {onSelectedChange && (
+                      <TableCell className="relative w-10">
+                        {selected.has(id) ? (
+                          <div className="absolute inset-y-0 left-0 w-0.5 bg-ink" />
+                        ) : null}
+                        <Checkbox
+                          checked={selected.has(id)}
+                          onClick={(event) => {
+                            return event.stopPropagation()
+                          }}
+                          onCheckedChange={() => {
+                            return toggleRow(id)
+                          }}
+                          aria-label="Select row"
+                        />
+                      </TableCell>
+                    )}
+                    {visibleColumns.map((column) => (
+                      <TableCell key={column.id} className={column.className}>
+                        {column.cell(row)}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                )
+              })}
+            </TableBody>
+          </Table>
+        </div>
+      )}
 
       <TablePagination
         page={page}

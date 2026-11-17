@@ -27,9 +27,9 @@ function DropdownMenuSubMenuTrigger({
     <DropdownMenuPrimitives.SubTrigger
       ref={forwardedRef}
       className={cn(
-        "relative flex cursor-default items-center rounded-control px-2 py-1.5 text-sm font-normal transition-colors outline-none select-none",
+        "relative flex cursor-default items-center rounded-lg px-2 py-1.5 text-sm font-normal transition-colors outline-none select-none",
         "text-ink dark:text-ink",
-        "data-disabled:pointer-events-none data-disabled:text-ink-muted/70 data-disabled:hover:bg-none dark:data-disabled:text-ink-muted",
+        "data-disabled:pointer-events-none data-disabled:text-ink-muted data-disabled:hover:bg-none dark:data-disabled:text-ink-muted",
         "focus-visible:bg-surface-muted data-[state=open]:bg-surface-muted focus-visible:dark:bg-surface-muted data-[state=open]:dark:bg-surface-muted",
         "hover:bg-surface-muted hover:dark:bg-surface-muted",
         className,
@@ -53,7 +53,7 @@ function DropdownMenuSubMenuContent({
         ref={forwardedRef}
         collisionPadding={collisionPadding}
         className={cn(
-          "relative z-50 overflow-hidden rounded-card border border-line bg-surface p-1.5",
+          "relative z-50 overflow-hidden rounded-lg border border-line bg-surface p-1.5",
           "min-w-32",
           "max-h-(--radix-popper-available-height)",
           "bg-surface dark:bg-surface",
@@ -82,7 +82,7 @@ function DropdownMenuContent({
       <DropdownMenuPrimitives.Content
         ref={forwardedRef}
         className={cn(
-          "relative z-50 overflow-hidden rounded-card border border-line bg-surface p-1.5",
+          "relative z-50 overflow-hidden rounded-lg border border-line bg-surface p-1.5",
           "min-w-56",
           "max-h-(--radix-popper-available-height)",
           "bg-surface dark:bg-surface",
@@ -139,10 +139,10 @@ function DropdownMenuItem({
     <DropdownMenuPrimitives.Item
       ref={forwardedRef}
       className={cn(
-        "group/DropdownMenuItem relative flex cursor-pointer items-center gap-2 rounded-control px-2 py-1.5 text-sm font-normal transition-colors outline-none select-none",
+        "group/DropdownMenuItem relative flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-normal transition-colors outline-none select-none",
         "text-ink dark:text-ink",
-        tone === "danger" && "text-danger hover:bg-danger-soft focus-visible:bg-danger-soft",
-        "data-disabled:pointer-events-none data-disabled:text-ink-muted/70 data-disabled:hover:bg-none dark:data-disabled:text-ink-muted",
+        tone === "danger" && "text-rose-600 hover:bg-rose-600/15 focus-visible:bg-rose-600/15",
+        "data-disabled:pointer-events-none data-disabled:text-ink-muted data-disabled:hover:bg-none dark:data-disabled:text-ink-muted",
         "focus-visible:bg-surface-muted focus-visible:dark:bg-surface-muted",
         "hover:bg-surface-muted hover:dark:bg-surface-muted",
         className,
@@ -172,9 +172,9 @@ function DropdownMenuCheckboxItem({
     <DropdownMenuPrimitives.CheckboxItem
       ref={forwardedRef}
       className={cn(
-        "group/DropdownMenuCheckboxItem relative flex cursor-pointer items-center gap-x-2 rounded-control px-2 py-1.5 text-sm font-normal transition-colors outline-none select-none",
+        "group/DropdownMenuCheckboxItem relative flex cursor-pointer items-center gap-x-2 rounded-lg px-2 py-1.5 text-sm font-normal transition-colors outline-none select-none",
         "text-ink dark:text-ink",
-        "data-disabled:pointer-events-none data-disabled:text-ink-muted/70 data-disabled:hover:bg-none dark:data-disabled:text-ink-muted",
+        "data-disabled:pointer-events-none data-disabled:text-ink-muted data-disabled:hover:bg-none dark:data-disabled:text-ink-muted",
         "focus-visible:bg-surface-muted focus-visible:dark:bg-surface-muted",
         "hover:bg-surface-muted hover:dark:bg-surface-muted",
         className,
@@ -222,9 +222,9 @@ function DropdownMenuRadioItem({
     <DropdownMenuPrimitives.RadioItem
       ref={forwardedRef}
       className={cn(
-        "group/DropdownMenuRadioItem relative flex cursor-pointer items-center gap-x-2 rounded-control px-2 py-1.5 text-sm font-normal transition-colors outline-none select-none",
+        "group/DropdownMenuRadioItem relative flex cursor-pointer items-center gap-x-2 rounded-lg px-2 py-1.5 text-sm font-normal transition-colors outline-none select-none",
         "text-ink dark:text-ink",
-        "data-disabled:pointer-events-none data-disabled:text-ink-muted/70 data-disabled:hover:bg-none dark:data-disabled:text-ink-muted",
+        "data-disabled:pointer-events-none data-disabled:text-ink-muted data-disabled:hover:bg-none dark:data-disabled:text-ink-muted",
         "focus-visible:bg-surface-muted focus-visible:dark:bg-surface-muted",
         "hover:bg-surface-muted hover:dark:bg-surface-muted",
         className,
@@ -305,7 +305,7 @@ function DropdownMenuFooter({
     <div
       ref={forwardedRef}
       className={cn(
-        "-mx-1.5 mt-1.5 -mb-1.5 rounded-b-card border-t border-line bg-surface-muted px-3 py-2 text-xs font-normal text-ink-muted",
+        "rounded-b-card -mx-1.5 mt-1.5 -mb-1.5 border-t border-line bg-surface-muted px-3 py-2 text-xs font-normal text-ink-muted",
         className,
       )}
       {...props}
@@ -320,8 +320,8 @@ const DropdownMenuIconWrapper = ({
   return (
     <div
       className={cn(
-        "text-ink-muted dark:text-ink-muted/70",
-        "group-data-disabled/DropdownMenuItem:text-ink-muted/70 group-data-disabled/DropdownMenuItem:dark:text-ink",
+        "text-ink-muted dark:text-ink-muted",
+        "group-data-disabled/DropdownMenuItem:text-ink-muted group-data-disabled/DropdownMenuItem:dark:text-ink",
         className,
       )}
       {...props}

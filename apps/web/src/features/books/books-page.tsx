@@ -8,7 +8,7 @@ import {
   type CreateBookInput,
 } from "@shiori/shared"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { Plus } from "lucide-react"
+import { BookOpen, Plus } from "lucide-react"
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
 import * as React from "react"
 
@@ -160,6 +160,10 @@ export function BooksPage() {
           return book.id
         }}
         loading={booksQuery.isLoading}
+        error={booksQuery.error}
+        onRetry={() => {
+          return void booksQuery.refetch()
+        }}
         search={query.keyword}
         searchPlaceholder="Search title, author, ISBN…"
         onSearchChange={(value) => {
@@ -224,6 +228,7 @@ export function BooksPage() {
             },
           },
         ]}
+        emptyIcon={BookOpen}
         emptyTitle="No books found"
         emptyDescription="Try changing the filters or add the first book."
       />

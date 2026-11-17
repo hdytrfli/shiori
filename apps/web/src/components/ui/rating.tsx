@@ -12,8 +12,8 @@ const star = tv({
       md: "size-5",
     },
     active: {
-      true: "text-warning",
-      false: "text-ink-muted/30",
+      true: "text-amber-500",
+      false: "text-subtle",
     },
   },
   defaultVariants: {

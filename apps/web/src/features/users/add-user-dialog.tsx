@@ -40,7 +40,11 @@ export function AddUserDialog() {
       setForm(emptyForm)
       setError(null)
       void queryClient.invalidateQueries({ queryKey: ["users"] })
-      toast({ title: "User created", description: "The account can sign in now.", tone: "success" })
+      toast({
+        title: "User created",
+        description: "The account can sign in now.",
+        tone: "success",
+      })
     },
     onError: (caught: Error) => {
       setError(caught.message)
@@ -120,7 +124,7 @@ export function AddUserDialog() {
               />
               Administrator
             </label>
-            {error && <p className="mt-3 text-xs text-danger">{error}</p>}
+            {error && <p className="mt-3 text-xs text-rose-600">{error}</p>}
           </DialogHeader>
           <DialogFooter>
             <DialogClose asChild>

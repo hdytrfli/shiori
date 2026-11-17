@@ -4,8 +4,8 @@ import { tv } from "tailwind-variants"
 const field = tv({
   slots: {
     root: "flex flex-col gap-1.5",
-    label: "flex items-center gap-1.5 text-xs font-medium text-ink",
-    dot: "size-1.5 rounded-full bg-danger",
+    label: "relative flex items-center text-xs font-medium text-ink",
+    dot: "absolute top-1/2 -left-3 size-1.5 -translate-y-1/2 rounded-full bg-rose-600",
     hint: "text-xs text-ink-muted",
   },
 })

@@ -22,12 +22,12 @@ export function SectionLayout({
 }) {
   return (
     <React.Fragment>
-      <section className="grid min-w-0 grid-cols-1 gap-x-16 gap-y-8 md:grid-cols-2">
-        <div>
+      <section className="grid min-w-0 grid-cols-1 gap-8 md:grid-cols-5">
+        <div className="md:col-span-2">
           <Heading title={title} excerpt={description} className="mb-0" />
           {actions && <div className="mt-4 flex flex-wrap items-center gap-2">{actions}</div>}
         </div>
-        <div className="min-w-0">{children}</div>
+        <div className="min-w-0 md:col-span-3">{children}</div>
       </section>
       {divider && <Divider className="my-10" />}
     </React.Fragment>

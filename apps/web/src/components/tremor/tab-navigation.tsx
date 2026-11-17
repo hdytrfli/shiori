@@ -140,11 +140,11 @@ function TabNavigationLink({
         {getSubtree({ asChild, children }, (content) => (
           <span
             className={cn(
-              "flex items-center justify-center px-3 pb-2 text-sm font-medium whitespace-nowrap transition-colors",
+              "flex items-center justify-center p-3 text-sm font-medium whitespace-nowrap transition-colors",
               "text-ink-muted dark:text-ink-muted",
-              "group-hover:text-ink group-hover:dark:text-ink-muted/70",
+              "group-hover:text-ink group-hover:dark:text-ink-muted",
               "group-data-[active]:text-ink",
-              { "pointer-events-none text-ink-muted/50 dark:text-ink": disabled },
+              { "pointer-events-none text-subtle dark:text-ink": disabled },
               className,
             )}>
             {content}

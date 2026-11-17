@@ -59,9 +59,9 @@ function DrawerContent({
         className={cn(
           "fixed z-50 flex flex-col overflow-y-auto focus:outline-none",
           {
-            "torii-nav-drawer inset-y-0 left-0 h-full w-72 border-r border-line bg-canvas p-4 max-sm:w-4/5":
+            "torii-nav-drawer inset-y-0 left-0 h-full w-72 border-r border-line bg-canvas p-4 max-sm:w-11/12":
               variant === "nav",
-            "torii-drawer inset-y-2 mx-auto w-11/12 flex-1 rounded-card border border-line bg-surface p-4 max-sm:inset-x-2 sm:inset-y-2 sm:right-2 sm:max-w-lg sm:p-6":
+            "torii-drawer inset-y-2 mx-auto w-11/12 flex-1 rounded-lg border border-line bg-surface p-4 max-sm:inset-x-2 sm:inset-y-2 sm:right-2 sm:max-w-lg sm:p-6":
               variant !== "nav",
           },
           className,
@@ -124,7 +124,7 @@ const DrawerFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivEleme
   return (
     <div
       className={cn(
-        "flex flex-col-reverse gap-2 rounded-b-card border-t border-line bg-surface-muted py-3 sm:flex-row sm:justify-end",
+        "rounded-b-card flex flex-col-reverse gap-2 border-t border-line bg-surface-muted py-3 sm:flex-row sm:justify-end",
         "-mx-4 -mb-4 px-4 sm:-mx-6 sm:-mb-6 sm:px-6",
         className,
       )}

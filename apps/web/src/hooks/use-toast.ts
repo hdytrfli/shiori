@@ -1,6 +1,6 @@
 import * as React from "react"
 
-export type ToastTone = "success" | "error" | "info"
+export type ToastTone = "success" | "warning" | "error" | "info"
 
 export interface ToastInput {
   title: string

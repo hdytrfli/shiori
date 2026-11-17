@@ -3,9 +3,9 @@ import * as React from "react"
 
 import { Badge } from "@/components/tremor/badge"
 
-const statusVariant: Record<BookStatus, "success" | "default" | "error" | "neutral"> = {
+const statusVariant: Record<BookStatus, "success" | "info" | "error" | "neutral"> = {
   available: "success",
-  borrowed: "default",
+  borrowed: "info",
   lost: "error",
   archived: "neutral",
 }
@@ -18,7 +18,10 @@ export function StatusBadge({
   type?: "solid" | "dot"
 }) {
   return (
-    <Badge variant={statusVariant[status]} type={type}>
+    <Badge
+      variant={statusVariant[status]}
+      type={type}
+      dotClassName={status === "archived" ? "bg-subtle" : undefined}>
       {BOOK_STATUS_LABELS[status]}
     </Badge>
   )

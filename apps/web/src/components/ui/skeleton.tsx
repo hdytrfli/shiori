@@ -2,7 +2,7 @@ import * as React from "react"
 import { tv } from "tailwind-variants"
 
 const skeleton = tv({
-  base: "animate-pulse rounded-control bg-surface-muted",
+  base: "animate-pulse rounded-lg bg-surface-muted",
 })
 
 export function Skeleton({ className }: { className?: string }) {

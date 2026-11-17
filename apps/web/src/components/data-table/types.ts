@@ -37,6 +37,9 @@ export interface DataTableDataProps<Row> {
   columns: DataTableColumn<Row>[]
   getRowId: (row: Row) => string
   loading: boolean
+  error?: Error | null
+  onRetry?: () => void
+  emptyIcon?: React.ElementType
 }
 
 export interface DataTableQueryProps {

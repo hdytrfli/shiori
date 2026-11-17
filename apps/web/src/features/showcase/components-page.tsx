@@ -1,4 +1,24 @@
-import { ArrowUpRight, Bell, Copy, MoreHorizontal, Pencil, Plus, Trash2, X } from "lucide-react"
+import {
+  ArrowUpRight,
+  Bell,
+  Bolt,
+  Search,
+  Check,
+  FileQuestion,
+  Inbox,
+  Info,
+  OctagonAlert,
+  ShieldX,
+  TriangleAlert,
+  BookOpen,
+  Copy,
+  MoreHorizontal,
+  Pencil,
+  Plus,
+  Trash2,
+  Users,
+  X,
+} from "lucide-react"
 import { parseAsStringLiteral, useQueryState } from "nuqs"
 import * as React from "react"
 
@@ -38,6 +58,7 @@ import { ConfirmDialog } from "@/components/feedback/confirm-dialog"
 import { PageLayout } from "@/components/layout/page-layout"
 import { SectionLayout } from "@/components/layout/section-layout"
 import { NavDrawer } from "@/components/navigation/nav-drawer"
+import { PillTabs } from "@/components/navigation/pill-tabs"
 import { ResponsiveTabs } from "@/components/navigation/responsive-tabs"
 import {
   CommandBar,
@@ -69,11 +90,14 @@ import {
   CardBody,
   CardFooter,
   Checkbox,
+  EmptyState,
+  ErrorState,
   Field,
   Input,
   Rating,
   RatingInput,
   Slider,
+  StateMessage,
   Switch,
   Text,
   Textarea,
@@ -103,10 +127,45 @@ const visibilityOptions = [
   { value: "restricted", label: "Restricted" },
 ]
 
+const iconSelectOptions = [
+  { value: "books", label: "Books", icon: <BookOpen className="size-4" /> },
+  { value: "members", label: "Members", icon: <Users className="size-4" /> },
+  { value: "settings", label: "Settings", icon: <Bolt className="size-4" /> },
+]
+
+const dotSelectOptions = [
+  {
+    value: "available",
+    label: "Available",
+    icon: <span className="size-1.5 rounded-full bg-emerald-500" />,
+  },
+  {
+    value: "borrowed",
+    label: "Borrowed",
+    icon: <span className="size-1.5 rounded-full bg-sky-500" />,
+  },
+  { value: "lost", label: "Lost", icon: <span className="size-1.5 rounded-full bg-rose-600" /> },
+  {
+    value: "archived",
+    label: "Archived",
+    icon: <span className="size-1.5 rounded-full bg-subtle" />,
+  },
+]
+
+const groupedSelectOptions = [
+  { value: "available", label: "Available", group: "Catalog" },
+  { value: "borrowed", label: "Borrowed", group: "Catalog" },
+  { value: "lost", label: "Lost", group: "Catalog" },
+  { value: "admin", label: "Administrator", group: "Access" },
+  { value: "member", label: "Member", group: "Access" },
+]
+
 const catalogTabs = [
   { id: "foundations", label: "Foundations" },
   { id: "controls", label: "Controls" },
+  { id: "forms", label: "Forms" },
   { id: "display", label: "Display" },
+  { id: "navigation", label: "Navigation" },
   { id: "charts", label: "Charts" },
   { id: "surfaces", label: "Surfaces" },
   { id: "overlays", label: "Overlays" },
@@ -151,14 +210,12 @@ function TabbedChartCard() {
 
   return (
     <Card className="overflow-hidden p-0">
-      <div className="pt-3">
-        <ResponsiveTabs
-          items={chartTabItems}
-          value={category}
-          onChange={setCategory}
-          label="Chart series"
-        />
-      </div>
+      <ResponsiveTabs
+        items={chartTabItems}
+        value={category}
+        onChange={setCategory}
+        label="Chart series"
+      />
       <CardBody className="border-0 px-4 py-4">
         <div className="text-sm font-medium text-ink">Catalog activity</div>
         <LineChartSupport
@@ -207,11 +264,11 @@ function LegendChartCard() {
       </CardBody>
       <div className="flex items-center gap-4 border-t border-line px-4 py-2 text-xs text-ink-muted">
         <span className="flex items-center gap-1.5">
-          <span className="size-2 rounded-full bg-success" />
+          <span className="size-2 rounded-full bg-emerald-500" />
           Available
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="size-2 rounded-full bg-info" />
+          <span className="size-2 rounded-full bg-sky-500" />
           Borrowed
         </span>
       </div>
@@ -222,7 +279,7 @@ function LegendChartCard() {
   )
 }
 
-const trackerData = Array.from({ length: 28 }, (_, index) => {
+const trackerData = Array.from({ length: 30 }, (_, index) => {
   const weekday = index % 7
   const weekend = weekday === 0 || weekday === 6
   const failed = index % 11 === 0
@@ -230,21 +287,21 @@ const trackerData = Array.from({ length: 28 }, (_, index) => {
   const status = failed ? "Failed" : warning ? "Degraded" : "Operational"
   return {
     color: failed
-      ? "bg-danger"
+      ? "bg-rose-600"
       : warning
-        ? "bg-warning"
+        ? "bg-amber-500"
         : weekend
-          ? "bg-ink-muted/30"
-          : "bg-success",
+          ? "bg-subtle"
+          : "bg-emerald-500",
     tooltip: "Day " + (index + 1) + " · " + status,
   }
 })
 
 const segmentData = [
-  { title: "Available", percentage: 52, value: "52", color: "bg-success" },
-  { title: "Borrowed", percentage: 24, value: "24", color: "bg-info" },
-  { title: "Lost", percentage: 10, value: "10", color: "bg-danger" },
-  { title: "Archived", percentage: 14, value: "14", color: "bg-ink-muted/40" },
+  { title: "Available", percentage: 52, value: "52", color: "bg-emerald-500" },
+  { title: "Borrowed", percentage: 24, value: "24", color: "bg-sky-500" },
+  { title: "Lost", percentage: 10, value: "10", color: "bg-rose-600" },
+  { title: "Archived", percentage: 14, value: "14", color: "bg-subtle" },
 ]
 
 function SegmentedMeter() {
@@ -321,9 +378,9 @@ const contributionToday = new Date()
 const contributionEnd = new Date(contributionToday)
 contributionEnd.setDate(contributionEnd.getDate() + (6 - contributionEnd.getDay()))
 const contributionStart = new Date(contributionEnd)
-contributionStart.setDate(contributionStart.getDate() - (25 * 7 - 1))
+contributionStart.setDate(contributionStart.getDate() - (28 * 7 - 1))
 const contributionRandom = seededRandom(20261117)
-const contributionData = Array.from({ length: 25 * 7 }, (_, index) => {
+const contributionData = Array.from({ length: 28 * 7 }, (_, index) => {
   const date = new Date(contributionStart)
   date.setDate(contributionStart.getDate() + index)
   const label = date.toLocaleDateString("en-US", {
@@ -359,15 +416,15 @@ function TrackerCard() {
       </CardBody>
       <div className="flex items-center gap-4 border-t border-line px-4 py-2 text-xs text-ink-muted">
         <span className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-sm bg-success" />
+          <span className="size-2.5 rounded-sm bg-emerald-500" />
           Operational
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-sm bg-warning" />
+          <span className="size-2.5 rounded-sm bg-amber-500" />
           Degraded
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-sm bg-danger" />
+          <span className="size-2.5 rounded-sm bg-rose-600" />
           Failed
         </span>
       </div>
@@ -389,7 +446,46 @@ function ContributionTrackerCard() {
         <ContributionTrackerLegend />
       </div>
       <CardFooter className="border-0 border-t border-line bg-surface-muted px-4 py-2 text-xs text-ink-muted">
-        Last 25 weeks
+        Last 28 weeks
+      </CardFooter>
+    </Card>
+  )
+}
+
+const iconTabItems = [
+  { value: "catalog", label: "Catalog", icon: <BookOpen className="size-4" /> },
+  { value: "members", label: "Members", icon: <Users className="size-4" /> },
+  { value: "settings", label: "Settings", icon: <Bolt className="size-4" /> },
+]
+
+const overflowTabItems = [
+  { value: "overview", label: "Overview" },
+  { value: "activity", label: "Activity" },
+  { value: "members", label: "Members" },
+  { value: "catalog", label: "Catalog" },
+  { value: "settings", label: "Settings" },
+  { value: "logs", label: "Logs" },
+]
+
+const cardTabItems = [
+  { value: "overview", label: "Overview" },
+  { value: "activity", label: "Activity" },
+  { value: "settings", label: "Settings" },
+]
+
+function TabsCard() {
+  const [tab, setTab] = React.useState("overview")
+  const current = cardTabItems.find((item) => item.value === tab)
+
+  return (
+    <Card className="overflow-hidden p-0">
+      <ResponsiveTabs items={cardTabItems} value={tab} onChange={setTab} label="Card tabs" />
+      <CardBody className="border-0 px-4 py-4">
+        <div className="text-sm font-medium text-ink">{current?.label}</div>
+        <p className="mt-1 text-xs text-ink-muted">Content switches when the tab changes.</p>
+      </CardBody>
+      <CardFooter className="border-0 border-t border-line bg-surface-muted px-4 py-2 text-xs text-ink-muted">
+        Card footer
       </CardFooter>
     </Card>
   )
@@ -410,6 +506,15 @@ export function ComponentsPage() {
   const [confirmOpen, setConfirmOpen] = React.useState(false)
   const [navOpen, setNavOpen] = React.useState(false)
   const [radio, setRadio] = React.useState("available")
+  const [pillTab, setPillTab] = React.useState("overview")
+  const [pillIconTab, setPillIconTab] = React.useState("catalog")
+  const [pillOverflowTab, setPillOverflowTab] = React.useState("overview")
+  const [iconTab, setIconTab] = React.useState("catalog")
+  const [overflowTab, setOverflowTab] = React.useState("overview")
+  const [iconSelect, setIconSelect] = React.useState("books")
+  const [dotSelect, setDotSelect] = React.useState("available")
+  const [groupSelect, setGroupSelect] = React.useState("available")
+  const [searchField, setSearchField] = React.useState("")
 
   return (
     <PageLayout
@@ -585,89 +690,188 @@ export function ComponentsPage() {
             </SectionLayout>
           )}
 
-          {active === "controls" && (
-            <SectionLayout
-              title="Inputs and selectors"
-              description="Form controls share the same label, hint, ring, and disabled treatment.">
-              <CatalogGroup>
-                <CatalogItem
-                  name="Text field"
-                  excerpt="Single-line input with a label and an optional hint.">
-                  <Field label="Book title" hint="Shown in the catalog and on the detail sheet.">
-                    <Input placeholder="The Left Hand of Darkness" />
-                  </Field>
-                </CatalogItem>
-                <CatalogItem
-                  name="Required field"
-                  excerpt="A red dot marks fields that must be completed.">
-                  <Field
-                    label="Book title"
-                    hint="Required fields use a dot instead of an asterisk."
-                    required>
-                    <Input placeholder="The Left Hand of Darkness" required />
-                  </Field>
-                </CatalogItem>
-                <CatalogItem
-                  name="Disabled field"
-                  excerpt="The value stays readable while editing is blocked.">
-                  <Field label="ISBN">
-                    <Input placeholder="978-0-441-47812-5" disabled />
-                  </Field>
-                </CatalogItem>
-                <CatalogItem
-                  name="Textarea"
-                  excerpt="Multi-line input for notes and longer descriptions.">
-                  <Field label="Notes" hint="Visible to administrators only.">
-                    <Textarea placeholder="Add a note about this record…" />
-                  </Field>
-                </CatalogItem>
-                <CatalogItem name="Select" excerpt="A compact picker for a fixed set of options.">
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <Field label="Status">
-                      <DropdownSelect value={status} onChange={setStatus} options={statusOptions} />
+          {active === "forms" && (
+            <React.Fragment>
+              <SectionLayout
+                title="Text fields"
+                description="Single-line and multi-line inputs share labels, hints, and focus treatment.">
+                <CatalogGroup>
+                  <CatalogItem
+                    name="Text field"
+                    excerpt="Single-line input with a label and an optional hint.">
+                    <Field label="Book title" hint="Shown in the catalog and on the detail sheet.">
+                      <Input placeholder="The Left Hand of Darkness" />
                     </Field>
-                    <Field label="Visibility">
+                  </CatalogItem>
+                  <CatalogItem
+                    name="Required field"
+                    excerpt="A red dot marks fields that must be completed.">
+                    <Field
+                      label="Book title"
+                      hint="Required fields use a dot instead of an asterisk."
+                      required>
+                      <Input placeholder="The Left Hand of Darkness" required />
+                    </Field>
+                  </CatalogItem>
+                  <CatalogItem
+                    name="Disabled field"
+                    excerpt="The value stays readable while editing is blocked.">
+                    <Field label="ISBN">
+                      <Input placeholder="978-0-441-47812-5" disabled />
+                    </Field>
+                  </CatalogItem>
+                  <CatalogItem
+                    name="Field with icons"
+                    excerpt="Leading and trailing icons sit inside the field without shifting the text.">
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <Field label="Search">
+                        <Input
+                          type="search"
+                          value={searchField}
+                          placeholder="Search the catalog"
+                          onChange={(event) => {
+                            setSearchField(event.target.value)
+                          }}
+                          onClear={() => {
+                            setSearchField("")
+                          }}
+                        />
+                      </Field>
+                      <Field label="Copy reference">
+                        <Input
+                          defaultValue="SH-2041"
+                          trailingIcon={
+                            <button
+                              type="button"
+                              aria-label="Copy reference"
+                              className="text-ink-muted transition-colors hover:text-ink"
+                              onClick={() => {
+                                void navigator.clipboard.writeText("SH-2041")
+                                toast({
+                                  title: "Copied",
+                                  description: "Reference copied to the clipboard.",
+                                  tone: "success",
+                                })
+                              }}>
+                              <Copy className="size-4" aria-hidden="true" />
+                            </button>
+                          }
+                        />
+                      </Field>
+                    </div>
+                  </CatalogItem>
+                  <CatalogItem
+                    name="Password field"
+                    excerpt="Password fields use the browser mask.">
+                    <Field label="Password" hint="At least eight characters.">
+                      <Input type="password" placeholder="••••••••" />
+                    </Field>
+                  </CatalogItem>
+                  <CatalogItem
+                    name="Textarea"
+                    excerpt="Multi-line input for notes and longer descriptions.">
+                    <Field label="Notes" hint="Visible to administrators only.">
+                      <Textarea placeholder="Add a note about this record…" />
+                    </Field>
+                  </CatalogItem>
+                </CatalogGroup>
+              </SectionLayout>
+
+              <SectionLayout
+                title="Selects"
+                description="Pickers for fixed sets, with icons, status dots, and grouped options.">
+                <CatalogGroup>
+                  <CatalogItem name="Select" excerpt="A compact picker for a fixed set of options.">
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <Field label="Status">
+                        <DropdownSelect
+                          value={status}
+                          onChange={setStatus}
+                          options={statusOptions}
+                        />
+                      </Field>
+                      <Field label="Visibility">
+                        <DropdownSelect
+                          value={visibility}
+                          onChange={setVisibility}
+                          options={visibilityOptions}
+                        />
+                      </Field>
+                    </div>
+                  </CatalogItem>
+                  <CatalogItem name="Select with icons" excerpt="Options can carry a leading icon.">
+                    <Field label="Section">
                       <DropdownSelect
-                        value={visibility}
-                        onChange={setVisibility}
-                        options={visibilityOptions}
+                        value={iconSelect}
+                        onChange={setIconSelect}
+                        options={iconSelectOptions}
                       />
                     </Field>
-                  </div>
-                </CatalogItem>
-                <CatalogItem
-                  name="Toggles"
-                  excerpt="Switch for binary settings, checkbox for selections.">
-                  <div className="flex flex-wrap items-center gap-6">
-                    <label className="flex items-center gap-2 text-sm text-ink">
-                      <Switch checked={checked} onChange={setChecked} />
-                      Notifications
-                    </label>
-                    <label className="flex items-center gap-2 text-sm text-ink">
-                      <Checkbox
-                        checked={checked}
-                        onCheckedChange={(value) => {
-                          return setChecked(value === true)
-                        }}
+                  </CatalogItem>
+                  <CatalogItem
+                    name="Select with dots"
+                    excerpt="Status options use the same dots as badges.">
+                    <Field label="Status">
+                      <DropdownSelect
+                        value={dotSelect}
+                        onChange={setDotSelect}
+                        options={dotSelectOptions}
                       />
-                      Include archived
-                    </label>
-                  </div>
-                </CatalogItem>
-                <CatalogItem name="Slider" excerpt="Range input for a bounded numeric value.">
-                  <div className="space-y-2">
-                    <Slider
-                      value={sliderValue}
-                      onChange={setSliderValue}
-                      aria-label="Demo slider"
-                    />
-                    <Text size="xs" tone="muted">
-                      {sliderValue} / 100
-                    </Text>
-                  </div>
-                </CatalogItem>
-              </CatalogGroup>
-            </SectionLayout>
+                    </Field>
+                  </CatalogItem>
+                  <CatalogItem
+                    name="Grouped select"
+                    excerpt="Long lists can be grouped under labels.">
+                    <Field label="Role or status">
+                      <DropdownSelect
+                        value={groupSelect}
+                        onChange={setGroupSelect}
+                        options={groupedSelectOptions}
+                      />
+                    </Field>
+                  </CatalogItem>
+                </CatalogGroup>
+              </SectionLayout>
+
+              <SectionLayout
+                title="Toggles and ranges"
+                description="Binary settings and bounded numeric ranges."
+                divider={false}>
+                <CatalogGroup>
+                  <CatalogItem
+                    name="Toggles"
+                    excerpt="Switch for binary settings, checkbox for selections.">
+                    <div className="flex flex-wrap items-center gap-6">
+                      <label className="flex items-center gap-2 text-sm text-ink">
+                        <Switch checked={checked} onChange={setChecked} />
+                        Notifications
+                      </label>
+                      <label className="flex items-center gap-2 text-sm text-ink">
+                        <Checkbox
+                          checked={checked}
+                          onCheckedChange={(value) => {
+                            return setChecked(value === true)
+                          }}
+                        />
+                        Include archived
+                      </label>
+                    </div>
+                  </CatalogItem>
+                  <CatalogItem name="Slider" excerpt="Range input for a bounded numeric value.">
+                    <div className="space-y-2">
+                      <Slider
+                        value={sliderValue}
+                        onChange={setSliderValue}
+                        aria-label="Demo slider"
+                      />
+                      <Text size="xs" tone="muted">
+                        {sliderValue} / 100
+                      </Text>
+                    </div>
+                  </CatalogItem>
+                </CatalogGroup>
+              </SectionLayout>
+            </React.Fragment>
           )}
 
           {active === "display" && (
@@ -726,22 +930,86 @@ export function ComponentsPage() {
             </SectionLayout>
           )}
 
-          {active === "display" && (
-            <SectionLayout
-              title="Tabs"
-              description="Tabs switch views inside a page and keep the active section obvious.">
-              <CatalogGroup>
-                <CatalogItem
-                  name="Tab navigation"
-                  excerpt="A bordered strip with an active underline and hover feedback.">
-                  <TabNavigation aria-label="Component tabs">
-                    <TabNavigationLink active>Overview</TabNavigationLink>
-                    <TabNavigationLink>Activity</TabNavigationLink>
-                    <TabNavigationLink>Settings</TabNavigationLink>
-                  </TabNavigation>
-                </CatalogItem>
-              </CatalogGroup>
-            </SectionLayout>
+          {active === "navigation" && (
+            <React.Fragment>
+              <SectionLayout
+                title="Tabs"
+                description="Underline tabs switch views inside a page and keep the active section obvious.">
+                <CatalogGroup>
+                  <CatalogItem
+                    name="Tab navigation"
+                    excerpt="A bordered strip with an active underline and hover feedback.">
+                    <TabNavigation aria-label="Component tabs">
+                      <TabNavigationLink active>Overview</TabNavigationLink>
+                      <TabNavigationLink>Activity</TabNavigationLink>
+                      <TabNavigationLink>Settings</TabNavigationLink>
+                    </TabNavigation>
+                  </CatalogItem>
+                  <CatalogItem
+                    name="Tabs with icons"
+                    excerpt="Pair a small icon with each tab label.">
+                    <ResponsiveTabs
+                      items={iconTabItems}
+                      value={iconTab}
+                      onChange={setIconTab}
+                      label="Icon tabs"
+                    />
+                  </CatalogItem>
+                  <CatalogItem
+                    name="Tabs with overflow"
+                    excerpt="Keep three tabs visible; the remaining tabs open from the ellipsis menu.">
+                    <ResponsiveTabs
+                      items={overflowTabItems}
+                      value={overflowTab}
+                      onChange={setOverflowTab}
+                      label="Overflow tabs"
+                    />
+                  </CatalogItem>
+                  <CatalogItem
+                    name="Tabs in a card"
+                    excerpt="Tabs sit above the card content with the rail dividing both.">
+                    <TabsCard />
+                  </CatalogItem>
+                </CatalogGroup>
+              </SectionLayout>
+
+              <SectionLayout
+                title="Pill tabs"
+                description="Segmented tabs for compact, mutually exclusive views.">
+                <CatalogGroup>
+                  <CatalogItem
+                    name="Pill tabs"
+                    excerpt="A segmented control with an animated active pill.">
+                    <PillTabs
+                      items={cardTabItems}
+                      value={pillTab}
+                      onChange={setPillTab}
+                      label="Pill tabs"
+                    />
+                  </CatalogItem>
+                  <CatalogItem
+                    name="Pill tabs with icons"
+                    excerpt="Pair a small icon with each pill label.">
+                    <PillTabs
+                      items={iconTabItems}
+                      value={pillIconTab}
+                      onChange={setPillIconTab}
+                      label="Pill tabs with icons"
+                    />
+                  </CatalogItem>
+                  <CatalogItem
+                    name="Pill tabs with overflow"
+                    excerpt="Keep three pills visible; the remaining pills open from the ellipsis menu.">
+                    <PillTabs
+                      items={overflowTabItems}
+                      value={pillOverflowTab}
+                      onChange={setPillOverflowTab}
+                      label="Pill tabs with overflow"
+                    />
+                  </CatalogItem>
+                </CatalogGroup>
+              </SectionLayout>
+            </React.Fragment>
           )}
         </React.Fragment>
 
@@ -749,7 +1017,7 @@ export function ComponentsPage() {
           <React.Fragment>
             <SectionLayout
               title="Cards"
-              description="Cards are a last resort, not the default container. Prefer spacing, dividers, and headings for hierarchy; reserve a card for content that needs its own surface and closing footer.">
+              description="Cards are a last resort, not the default container. Prefer spacing, dividers, and headings for hierarchy.">
               <CatalogGroup>
                 <CatalogItem
                   name="When to use"
@@ -811,6 +1079,43 @@ export function ComponentsPage() {
                 </CatalogItem>
               </CatalogGroup>
             </SectionLayout>
+
+            <SectionLayout
+              title="States"
+              description="Reusable messages for empty, error, and access states."
+              divider={false}>
+              <CatalogGroup>
+                <CatalogItem name="Empty" excerpt="No data yet, with a clear next action.">
+                  <EmptyState
+                    icon={Inbox}
+                    title="No books yet"
+                    description="Add the first book to start the catalog."
+                  />
+                </CatalogItem>
+                <CatalogItem name="Error" excerpt="A failed request with a recovery action.">
+                  <ErrorState
+                    description="The catalog could not be loaded. Check your connection and try again."
+                    action={<Button variant="secondary">Retry</Button>}
+                  />
+                </CatalogItem>
+                <CatalogItem name="Not found" excerpt="The requested page does not exist.">
+                  <StateMessage
+                    icon={FileQuestion}
+                    title="Page not found"
+                    description="The page you are looking for does not exist or has moved."
+                    actions={<Button variant="secondary">Back to catalog</Button>}
+                  />
+                </CatalogItem>
+                <CatalogItem name="Forbidden" excerpt="The account lacks permission for this view.">
+                  <StateMessage
+                    icon={ShieldX}
+                    tone="warning"
+                    title="Administrator access required"
+                    description="Your account does not have permission to view this page."
+                  />
+                </CatalogItem>
+              </CatalogGroup>
+            </SectionLayout>
           </React.Fragment>
         )}
 
@@ -827,20 +1132,72 @@ export function ComponentsPage() {
                     <DialogTrigger asChild>
                       <Button>Open dialog</Button>
                     </DialogTrigger>
-                    <DialogContent>
-                      <DialogHeader>
-                        <DialogTitle>Add a note</DialogTitle>
+                    <DialogContent className="flex max-h-svh flex-col gap-4 overflow-hidden">
+                      <DialogHeader className="gap-y-2">
+                        <DialogTitle>New acquisition</DialogTitle>
                         <DialogDescription>
-                          Dialogs share the card surface and focus behavior.
+                          The body scrolls when the form exceeds the dialog height.
                         </DialogDescription>
                       </DialogHeader>
-                      <DialogFooter>
-                        <Button variant="secondary">Cancel</Button>
-                        <Button>
-                          <ArrowUpRight className="size-4" />
-                          Save note
-                        </Button>
-                      </DialogFooter>
+                      <form
+                        className="flex min-h-0 flex-1 flex-col gap-4"
+                        onSubmit={(event) => {
+                          event.preventDefault()
+                        }}>
+                        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto pr-1">
+                          <Field label="Title" required>
+                            <Input placeholder="The Name of the Wind" />
+                          </Field>
+                          <div className="grid gap-4 sm:grid-cols-2">
+                            <Field label="Author" required>
+                              <Input placeholder="Patrick Rothfuss" />
+                            </Field>
+                            <Field label="ISBN">
+                              <Input placeholder="9780756404741" />
+                            </Field>
+                          </div>
+                          <div className="grid gap-4 sm:grid-cols-2">
+                            <Field label="Publisher">
+                              <Input placeholder="DAW Books" />
+                            </Field>
+                            <Field label="Published year">
+                              <Input type="number" placeholder="2007" />
+                            </Field>
+                          </div>
+                          <div className="grid gap-4 sm:grid-cols-2">
+                            <Field label="Language">
+                              <Input placeholder="English" />
+                            </Field>
+                            <Field label="Shelf location">
+                              <Input placeholder="A-12" />
+                            </Field>
+                          </div>
+                          <div className="grid gap-4 sm:grid-cols-2">
+                            <Field label="Status">
+                              <DropdownSelect
+                                value={status}
+                                onChange={setStatus}
+                                options={statusOptions}
+                              />
+                            </Field>
+                            <Field label="Edition">
+                              <Input placeholder="First edition" />
+                            </Field>
+                          </div>
+                          <Field label="Notes">
+                            <Textarea rows={3} placeholder="Condition, edition, or shelf notes." />
+                          </Field>
+                        </div>
+                        <DialogFooter>
+                          <Button type="button" variant="secondary">
+                            Cancel
+                          </Button>
+                          <Button type="submit">
+                            <ArrowUpRight className="size-4" />
+                            Save book
+                          </Button>
+                        </DialogFooter>
+                      </form>
                     </DialogContent>
                   </Dialog>
                 </CatalogItem>
@@ -944,18 +1301,57 @@ export function ComponentsPage() {
                 </CatalogItem>
                 <CatalogItem
                   name="Toast"
-                  excerpt="Confirms completed work using the command bar surface.">
-                  <Button
-                    variant="secondary"
-                    onClick={() => {
-                      return toast({
-                        title: "Book added",
-                        description: "The catalog has been refreshed.",
-                        tone: "success",
-                      })
-                    }}>
-                    Show toast
-                  </Button>
+                  excerpt="One surface for completed work, context, risk, and failures.">
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      variant="secondary"
+                      onClick={() => {
+                        return toast({
+                          title: "Book added",
+                          description: "The catalog has been refreshed.",
+                          tone: "success",
+                        })
+                      }}>
+                      <Check className="size-4" />
+                      Success
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      onClick={() => {
+                        return toast({
+                          title: "Sync in progress",
+                          description: "Changes will appear as soon as they are indexed.",
+                          tone: "info",
+                        })
+                      }}>
+                      <Info className="size-4" />
+                      Info
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      onClick={() => {
+                        return toast({
+                          title: "Borrow limit reached",
+                          description: "Return a book before borrowing another.",
+                          tone: "warning",
+                        })
+                      }}>
+                      <TriangleAlert className="size-4" />
+                      Warning
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      onClick={() => {
+                        return toast({
+                          title: "Could not save book",
+                          description: "The connection was interrupted. Try again.",
+                          tone: "error",
+                        })
+                      }}>
+                      <OctagonAlert className="size-4" />
+                      Error
+                    </Button>
+                  </div>
                 </CatalogItem>
               </CatalogGroup>
             </SectionLayout>
@@ -994,13 +1390,13 @@ export function ComponentsPage() {
                         <DropdownMenuRadioItem
                           value="available"
                           iconType="none"
-                          icon={<span className="size-1.5 rounded-full bg-success" />}>
+                          icon={<span className="size-1.5 rounded-full bg-emerald-500" />}>
                           Available
                         </DropdownMenuRadioItem>
                         <DropdownMenuRadioItem
                           value="borrowed"
                           iconType="none"
-                          icon={<span className="size-1.5 rounded-full bg-info" />}>
+                          icon={<span className="size-1.5 rounded-full bg-sky-500" />}>
                           Borrowed
                         </DropdownMenuRadioItem>
                       </DropdownMenuRadioGroup>

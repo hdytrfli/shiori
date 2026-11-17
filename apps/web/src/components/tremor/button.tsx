@@ -6,19 +6,14 @@ import { tv, type VariantProps } from "tailwind-variants"
 import { cn } from "@/lib/format"
 
 const buttonVariants = tv({
-  base: "relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border px-3 py-2 text-center text-sm font-medium transition-colors duration-100 ease-in-out disabled:pointer-events-none",
+  base: "relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border px-3 py-2 text-center text-sm font-medium transition-colors duration-100 ease-in-out disabled:pointer-events-none border-transparent",
   variants: {
     variant: {
-      primary: "border-transparent bg-brand text-brand-ink hover:bg-brand/90 disabled:bg-line",
-      secondary:
-        "border-line text-ink bg-surface hover:bg-surface-muted disabled:text-ink-muted/70",
-      light:
-        "border-transparent text-ink bg-line hover:bg-line/70 disabled:bg-surface-muted disabled:text-ink-muted/70",
-      ghost:
-        "border-transparent text-ink bg-transparent hover:bg-surface-muted disabled:text-ink-muted/70",
-      destructive:
-        "border-transparent bg-danger text-brand-ink hover:bg-danger/90 disabled:bg-line",
-      danger: "border-transparent bg-danger text-brand-ink hover:bg-danger/90 disabled:bg-line",
+      primary: "bg-ink text-canvas hover:brightness-90 disabled:bg-line",
+      secondary: "border-line text-ink bg-surface hover:bg-surface-muted disabled:text-ink-muted",
+      light: "text-ink bg-line hover:bg-line disabled:bg-surface-muted disabled:text-ink-muted",
+      ghost: "text-ink bg-transparent hover:bg-surface-muted disabled:text-ink-muted",
+      danger: "bg-rose-600 text-canvas hover:brightness-90 disabled:bg-line",
     },
     size: {
       md: "",

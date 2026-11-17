@@ -4,7 +4,7 @@ import { ChevronRight } from "lucide-react"
 import * as React from "react"
 
 import { SectionLayout } from "@/components/layout/section-layout"
-import { Avatar, AvatarBadge, Badge, Skeleton } from "@/components/ui"
+import { Avatar, AvatarBadge, Badge, Button, ErrorState, Skeleton } from "@/components/ui"
 import { AddUserDialog } from "@/features/users/add-user-dialog"
 import { UserSheet } from "@/features/users/user-sheet"
 import { useAuth } from "@/hooks/use-auth"
@@ -60,7 +60,20 @@ export function UsersPage() {
       description="Administrators can add and review local accounts. Passwords are hashed with bcrypt."
       actions={<AddUserDialog />}
       divider={false}>
-      {usersQuery.isLoading ? (
+      {usersQuery.isError ? (
+        <ErrorState
+          description={usersQuery.error.message}
+          action={
+            <Button
+              variant="secondary"
+              onClick={() => {
+                return void usersQuery.refetch()
+              }}>
+              Retry
+            </Button>
+          }
+        />
+      ) : usersQuery.isLoading ? (
         <Skeleton className="h-40" />
       ) : (
         <ul role="list" className="space-y-1">
@@ -71,7 +84,7 @@ export function UsersPage() {
                 onClick={() => {
                   return setSelected(account)
                 }}
-                className="flex w-full items-center justify-between gap-x-6 rounded-control px-1 py-2.5 text-left transition hover:bg-surface-muted">
+                className="flex w-full items-center justify-between gap-x-6 rounded-lg px-1 py-2.5 text-left transition hover:bg-surface-muted">
                 <div className="flex min-w-0 items-center gap-x-4">
                   {account.id === currentUser?.id ? (
                     <AvatarBadge status="online">

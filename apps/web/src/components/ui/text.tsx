@@ -14,9 +14,9 @@ const text = tv({
     tone: {
       default: "text-ink",
       muted: "text-ink-muted",
-      danger: "text-danger",
-      success: "text-success",
-      warning: "text-warning",
+      danger: "text-rose-600",
+      success: "text-emerald-500",
+      warning: "text-amber-500",
     },
     weight: {
       normal: "font-normal",

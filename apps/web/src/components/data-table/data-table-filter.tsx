@@ -54,7 +54,7 @@ export function DataTableFilter({ filter }: { filter: DataTableFilterConfig }) {
               <Plus
                 className={cn(
                   "size-4 shrink-0 transition",
-                  active && "rotate-45 hover:text-danger",
+                  active && "rotate-45 hover:text-rose-600",
                 )}
                 aria-hidden="true"
               />

@@ -7,7 +7,7 @@ export function Card({ className, ref, ...props }: React.ComponentProps<"div">) 
     <div
       ref={ref}
       className={cn(
-        "relative w-full rounded-card border border-line bg-surface p-6 text-left",
+        "relative w-full rounded-lg border border-line bg-surface p-6 text-left",
         className,
       )}
       tremor-id="tremor-raw"

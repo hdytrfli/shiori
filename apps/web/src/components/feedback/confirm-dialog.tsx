@@ -22,8 +22,8 @@ const confirmDialog = tv({
   },
   variants: {
     tone: {
-      default: { icon: "bg-info-soft text-info" },
-      danger: { icon: "bg-danger-soft text-danger" },
+      default: { icon: "bg-sky-500/15 text-sky-500" },
+      danger: { icon: "bg-rose-600/15 text-rose-600" },
     },
     hasTitle: {
       true: { description: "mt-1" },

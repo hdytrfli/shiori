@@ -4,7 +4,7 @@ import { tv, type VariantProps } from "tailwind-variants"
 
 const alert = tv({
   slots: {
-    root: "overflow-hidden rounded-card bg-surface text-left",
+    root: "overflow-hidden rounded-lg bg-surface text-left",
     header: "rounded-t-card border border-b-0 border-line px-4 py-3 text-xs",
     title: "font-medium text-ink",
     body: "text-ink-muted",
@@ -13,10 +13,10 @@ const alert = tv({
   variants: {
     tone: {
       neutral: { footer: "border-line bg-surface-muted text-ink-muted" },
-      error: { footer: "border-danger/40 bg-danger-soft text-danger" },
-      warning: { footer: "border-warning/40 bg-warning-soft text-warning" },
-      info: { footer: "border-info/40 bg-info-soft text-info" },
-      success: { footer: "border-success/40 bg-success-soft text-success" },
+      error: { footer: "border-line bg-rose-600/15 text-rose-600" },
+      warning: { footer: "border-line bg-amber-500/15 text-amber-500" },
+      info: { footer: "border-line bg-sky-500/15 text-sky-500" },
+      success: { footer: "border-line bg-emerald-500/15 text-emerald-500" },
     },
     hasTitle: {
       true: { body: "mt-1" },

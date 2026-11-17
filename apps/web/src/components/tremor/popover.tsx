@@ -47,7 +47,7 @@ function PopoverContent({
         collisionPadding={collisionPadding}
         avoidCollisions
         className={cn(
-          "torii-popover z-50 max-h-(--radix-popper-available-height) min-w-60 overflow-hidden rounded-card border border-line bg-surface p-3 text-sm text-ink outline-none",
+          "torii-popover z-50 max-h-(--radix-popper-available-height) min-w-60 overflow-hidden rounded-lg border border-line bg-surface p-3 text-sm text-ink outline-none",
           className,
         )}
         {...props}

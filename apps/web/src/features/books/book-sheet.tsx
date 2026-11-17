@@ -27,10 +27,18 @@ import {
 } from "@/components/tremor/drawer"
 import { Button, Field, Input, RatingInput } from "@/components/ui"
 
+const statusDot: Record<BookStatus, string> = {
+  available: "bg-emerald-500",
+  borrowed: "bg-sky-500",
+  lost: "bg-rose-600",
+  archived: "bg-subtle",
+}
+
 const statusOptions = BOOK_STATUSES.map((status) => {
   return {
     value: status,
     label: BOOK_STATUS_LABELS[status],
+    icon: <span className={"size-1.5 rounded-full " + statusDot[status]} />,
   }
 })
 

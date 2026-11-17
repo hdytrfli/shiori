@@ -4,9 +4,9 @@ import { tv } from "tailwind-variants"
 
 const tracker = tv({
   slots: {
-    root: "flex h-8 w-full items-center",
+    root: "flex h-8 w-full items-center justify-center",
     block:
-      "size-full overflow-hidden px-px transition first:rounded-l-sm first:pl-0 last:rounded-r-sm last:pr-0",
+      "h-full w-3 shrink-0 overflow-hidden px-px transition first:rounded-l-sm first:pl-0 last:rounded-r-sm last:pr-0",
     cell: "size-full rounded-xs",
     tooltip: "w-auto rounded-md bg-ink px-2 py-1 text-xs text-canvas",
   },

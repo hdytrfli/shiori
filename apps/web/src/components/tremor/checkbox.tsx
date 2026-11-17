@@ -16,11 +16,11 @@ function Checkbox({
       checked={checked}
       className={cn(
         "relative inline-flex size-4 shrink-0 appearance-none items-center justify-center rounded border border-line transition duration-100 ease-in-out enabled:cursor-pointer",
-        "text-brand-ink",
+        "text-canvas",
         "bg-surface",
         "data-disabled:border-line data-disabled:bg-surface-muted data-disabled:text-ink-muted",
-        "enabled:data-[state=checked]:border-brand enabled:data-[state=checked]:bg-brand",
-        "enabled:data-[state=indeterminate]:border-brand enabled:data-[state=indeterminate]:bg-brand",
+        "enabled:data-[state=checked]:border-ink enabled:data-[state=checked]:bg-ink",
+        "enabled:data-[state=indeterminate]:border-ink enabled:data-[state=indeterminate]:bg-ink",
         className,
       )}
       tremor-id="tremor-raw">

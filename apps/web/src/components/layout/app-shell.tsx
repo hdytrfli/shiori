@@ -168,21 +168,21 @@ function SidebarContent({
             <div className="mt-3 space-y-1.5 text-xs">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-ink-muted">
-                  <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
+                  <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
                   Available
                 </span>
                 <span className="text-ink tabular-nums">{availableBooks}</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-ink-muted">
-                  <span className="size-1.5 rounded-full bg-info" aria-hidden="true" />
+                  <span className="size-1.5 rounded-full bg-sky-500" aria-hidden="true" />
                   Borrowed
                 </span>
                 <span className="text-ink tabular-nums">{borrowedBooks}</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-ink-muted">
-                  <span className="size-1.5 rounded-full bg-danger" aria-hidden="true" />
+                  <span className="size-1.5 rounded-full bg-rose-600" aria-hidden="true" />
                   Late to return
                 </span>
                 <span className="text-ink tabular-nums">{overdueBooks}</span>
