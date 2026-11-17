@@ -1,0 +1,8 @@
+{
+  // tsx needs baseUrl to resolve the `@/` aliases at dev time.
+  // TypeScript 7 dropped baseUrl, so the main tsconfig cannot carry it.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": "."
+  }
+}

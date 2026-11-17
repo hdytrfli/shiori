@@ -1,0 +1,20 @@
+{
+  "name": "shiori",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --recursive --parallel dev",
+    "build": "pnpm --recursive --parallel build",
+    "typecheck": "pnpm --recursive --parallel typecheck",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint --fix .",
+    "format": "oxfmt --check .",
+    "format:fix": "oxfmt ."
+  },
+  "devDependencies": {
+    "oxfmt": "^0.79.0",
+    "oxlint": "^1.94.0",
+    "typescript": "^7.0.2"
+  },
+  "packageManager": "pnpm@11.5.1"
+}
