@@ -2,24 +2,25 @@ import { AlertCircle, CheckCircle2, Info, TriangleAlert } from "lucide-react"
 import * as React from "react"
 import { tv, type VariantProps } from "tailwind-variants"
 
+import { Card, CardBody, CardFooter } from "@/components/tremor/card"
+
 const alert = tv({
   slots: {
-    root: "overflow-hidden rounded-lg bg-surface text-left",
-    header: "rounded-t-card border border-b-0 border-line px-4 py-3 text-xs",
+    root: "text-xs",
     title: "font-medium text-ink",
-    body: "text-ink-muted",
-    footer: "flex items-center gap-1.5 rounded-b-card border px-4 py-2 text-xs font-medium",
+    content: "text-ink-muted",
+    footer: "flex items-center gap-1.5 text-xs font-medium",
   },
   variants: {
     tone: {
-      neutral: { footer: "border-line bg-surface-muted text-ink-muted" },
-      error: { footer: "border-line bg-rose-600/15 text-rose-600" },
-      warning: { footer: "border-line bg-amber-500/15 text-amber-500" },
-      info: { footer: "border-line bg-sky-500/15 text-sky-500" },
-      success: { footer: "border-line bg-emerald-500/15 text-emerald-500" },
+      neutral: { footer: "bg-surface-muted text-ink-muted" },
+      error: { footer: "bg-rose-600/15 text-rose-600" },
+      warning: { footer: "bg-amber-500/15 text-amber-500" },
+      info: { footer: "bg-sky-500/15 text-sky-500" },
+      success: { footer: "bg-emerald-500/15 text-emerald-500" },
     },
     hasTitle: {
-      true: { body: "mt-1" },
+      true: { content: "mt-1" },
     },
   },
   defaultVariants: {
@@ -61,15 +62,15 @@ export function Alert({
   const styles = alert({ tone, hasTitle: Boolean(title) })
 
   return (
-    <div className={styles.root({ class: className })}>
-      <div className={styles.header()}>
+    <Card className={styles.root({ class: className })}>
+      <CardBody>
         {title && <div className={styles.title()}>{title}</div>}
-        <div className={styles.body()}>{children}</div>
-      </div>
-      <div className={styles.footer()}>
+        <div className={styles.content()}>{children}</div>
+      </CardBody>
+      <CardFooter className={styles.footer()}>
         <Icon className="size-3.5" aria-hidden="true" />
         {alertLabel[tone ?? "neutral"]}
-      </div>
-    </div>
+      </CardFooter>
+    </Card>
   )
 }

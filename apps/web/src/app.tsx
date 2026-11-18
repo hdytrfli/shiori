@@ -11,6 +11,7 @@ import { AuthProvider, RequireAdmin, RequireAuth } from "@/features/auth/auth-pr
 import { LoginPage } from "@/features/auth/login-page"
 import { RegisterPage } from "@/features/auth/register-page"
 import { BooksPage } from "@/features/books/books-page"
+import { DocsPage, DocsRedirect } from "@/features/docs/docs-page"
 import { NotFoundPage } from "@/features/errors/not-found-page"
 import { LogsPage } from "@/features/logs/logs-page"
 import { OverviewPage } from "@/features/overview/overview-page"
@@ -44,6 +45,8 @@ export default function App() {
                         <Route index element={<OverviewPage />} />
                         <Route path="books" element={<BooksPage />} />
                         <Route path="components" element={<ComponentsPage />} />
+                        <Route path="docs" element={<DocsRedirect />} />
+                        <Route path="docs/:section/:doc" element={<DocsPage />} />
                         <Route
                           path="logs"
                           element={

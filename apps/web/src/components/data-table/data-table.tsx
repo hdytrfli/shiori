@@ -271,7 +271,7 @@ export function DataTable<Row>({
       )}
 
       {!error && (
-        <div className="relative overflow-hidden overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <Table>
             <TableHead>
               <TableRow className="border-b border-line">

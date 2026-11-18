@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query"
 import {
   Astroid,
   Bolt,
+  BookMarked,
   BookOpen,
   ChevronDown,
   LayoutGrid,
@@ -36,6 +37,7 @@ const navigation = [
   { name: "Overview", href: "/", icon: LayoutGrid, end: true },
   { name: "Books", href: "/books", icon: BookOpen },
   { name: "Components", href: "/components", icon: Astroid },
+  { name: "Docs", href: "/docs", icon: BookMarked },
   { name: "Activity log", href: "/logs", icon: Scroll, admin: true },
   { name: "Settings", href: "/settings", icon: Bolt, admin: true },
 ]
@@ -162,8 +164,8 @@ function SidebarContent({
       </div>
 
       <div className="space-y-2">
-        <Card className="overflow-hidden p-0">
-          <CardBody className="border-0 px-3 py-3">
+        <Card>
+          <CardBody>
             <div className="text-xs font-medium text-ink-muted">Library</div>
             <div className="mt-3 space-y-1.5 text-xs">
               <div className="flex items-center justify-between">
@@ -189,7 +191,7 @@ function SidebarContent({
               </div>
             </div>
           </CardBody>
-          <CardFooter className="flex items-center justify-end border-0 border-t border-line bg-surface-muted px-3 py-1.5">
+          <CardFooter className="flex items-center justify-end">
             <Button asChild variant="secondary" size="sm">
               <Link to="/settings" onClick={onNavigate}>
                 Settings
@@ -265,29 +267,28 @@ function SidebarContent({
   )
 }
 
+function pageTitle(pathname: string): string {
+  if (pathname === "/") return "Overview"
+  if (pathname.startsWith("/books")) return "Books"
+  if (pathname.startsWith("/components")) return "Components"
+  if (pathname.startsWith("/logs")) return "Activity log"
+  if (pathname.startsWith("/settings/shortcuts")) return "Shortcuts"
+  if (pathname.startsWith("/settings/users")) return "Users"
+  if (pathname.startsWith("/settings")) return "Settings"
+  return "Shiori"
+}
+
 export function AppShell() {
   const location = useLocation()
   const [mobileOpen, setMobileOpen] = React.useState(false)
   useServerEvents()
 
   React.useEffect(() => {
-    const title =
-      location.pathname === "/"
-        ? "Overview"
-        : location.pathname.startsWith("/books")
-          ? "Books"
-          : location.pathname.startsWith("/components")
-            ? "Components"
-            : location.pathname.startsWith("/logs")
-              ? "Activity log"
-              : location.pathname.startsWith("/settings/shortcuts")
-                ? "Shortcuts"
-                : location.pathname.startsWith("/settings/users")
-                  ? "Users"
-                  : location.pathname.startsWith("/settings")
-                    ? "Settings"
-                    : "Shiori"
-    document.title = title + " · Shiori"
+    const isDocs = location.pathname.startsWith("/docs")
+    if (!isDocs) {
+      const title = pageTitle(location.pathname)
+      document.title = title + " · Shiori"
+    }
     setMobileOpen(false)
   }, [location.pathname])
 

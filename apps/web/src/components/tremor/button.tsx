@@ -18,6 +18,7 @@ const buttonVariants = tv({
     size: {
       md: "",
       sm: "px-2 py-1 text-xs",
+      xs: "gap-1 px-1.5 py-0.5 text-xs",
       icon: "size-9 p-0",
     },
   },

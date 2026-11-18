@@ -158,11 +158,9 @@ export function HoverPopover({
         onOpenAutoFocus={(event) => {
           return event.preventDefault()
         }}>
-        <Card className="overflow-hidden p-0">
-          <CardBody className="border-0 p-4">{content}</CardBody>
-          <CardFooter className="border-0 border-t border-line bg-surface-muted px-4 py-2 text-xs text-ink-muted">
-            {footer}
-          </CardFooter>
+        <Card>
+          <CardBody>{content}</CardBody>
+          <CardFooter className="text-xs text-ink-muted">{footer}</CardFooter>
         </Card>
       </PopoverContent>
     </Popover>

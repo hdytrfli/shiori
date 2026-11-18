@@ -124,7 +124,7 @@ const DrawerFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivEleme
   return (
     <div
       className={cn(
-        "rounded-b-card flex flex-col-reverse gap-2 border-t border-line bg-surface-muted py-3 sm:flex-row sm:justify-end",
+        "flex flex-col-reverse gap-2 rounded-b-lg border-t border-line bg-surface-muted py-3 sm:flex-row sm:justify-end",
         "-mx-4 -mb-4 px-4 sm:-mx-6 sm:-mb-6 sm:px-6",
         className,
       )}

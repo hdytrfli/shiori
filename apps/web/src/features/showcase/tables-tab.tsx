@@ -111,8 +111,8 @@ export function TablesTab() {
           title="Table in a card"
           excerpt="Wraps the same rows in a card so the footer can hold context or actions. The table drops its own bottom border so the card footer owns the divider."
         />
-        <Card className="overflow-hidden p-0">
-          <CardBody className="border-0">
+        <Card>
+          <CardBody className="p-0">
             <Table className="border-b-0">
               <TableHead>
                 <TableRow className="border-b border-line">
@@ -136,7 +136,7 @@ export function TablesTab() {
               </TableBody>
             </Table>
           </CardBody>
-          <CardFooter className="flex items-center justify-between border-0 border-t border-line bg-surface-muted px-5 py-2 text-xs text-ink-muted">
+          <CardFooter className="flex items-center justify-between text-xs text-ink-muted">
             <span>{sampleRows.length} records</span>
             <Button variant="ghost" size="sm">
               View all

@@ -53,7 +53,7 @@ function DropdownMenuSubMenuContent({
         ref={forwardedRef}
         collisionPadding={collisionPadding}
         className={cn(
-          "relative z-50 overflow-hidden rounded-lg border border-line bg-surface p-1.5",
+          "relative z-50 rounded-lg border border-line bg-surface p-1.5",
           "min-w-32",
           "max-h-(--radix-popper-available-height)",
           "bg-surface dark:bg-surface",
@@ -82,7 +82,7 @@ function DropdownMenuContent({
       <DropdownMenuPrimitives.Content
         ref={forwardedRef}
         className={cn(
-          "relative z-50 overflow-hidden rounded-lg border border-line bg-surface p-1.5",
+          "relative z-50 rounded-lg border border-line bg-surface p-1.5",
           "min-w-56",
           "max-h-(--radix-popper-available-height)",
           "bg-surface dark:bg-surface",
@@ -305,7 +305,7 @@ function DropdownMenuFooter({
     <div
       ref={forwardedRef}
       className={cn(
-        "rounded-b-card -mx-1.5 mt-1.5 -mb-1.5 border-t border-line bg-surface-muted px-3 py-2 text-xs font-normal text-ink-muted",
+        "-mx-1.5 mt-1.5 -mb-1.5 rounded-b-lg border-t border-line bg-surface-muted px-3 py-2 text-xs font-normal text-ink-muted",
         className,
       )}
       {...props}

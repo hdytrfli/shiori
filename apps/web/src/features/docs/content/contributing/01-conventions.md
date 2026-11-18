@@ -1,0 +1,40 @@
+---
+description: Backend and frontend rules for new code.
+---
+
+# Conventions
+
+## Everywhere
+
+- Use absolute `@/` imports in both apps.
+- Prefer string concatenation over template literals for short values.
+- Avoid long ternaries; use `if` blocks or a lookup map.
+- Inline short `if` bodies on one line.
+- Extract function calls out of arguments and conditions into named variables first.
+- Never use `any`.
+- Do not add comments that restate the code.
+
+## Backend
+
+- Utilities live in `apps/api/src/lib/utils.ts` with brief multiline JSDoc and no `@param` or `@returns` tags.
+- Use `fmt("%s", value)` for composed log and detail strings.
+- Controllers are plain Express 5 async functions; no custom async wrapper.
+- Repositories use the Drizzle relational query API.
+- Emit events from services, never from repositories.
+- Validate every request body and query with Zod.
+
+## Frontend
+
+- Custom components use `tv`.
+- Refs are normal props; no `withRef`.
+- No focus rings; focused fields only get a stronger border.
+- No arbitrary Tailwind values; prefer tokens and standard scale.
+- Variant calls are extracted before `cn`.
+- Conditional `cn` takes one object, with `className` last.
+- Use `{cond && ...}` instead of `cond ? ... : null`.
+- Cards follow the rules in **Design system → Surfaces and cards**.
+
+## Scripts
+
+- Every package script contains only the plain command.
+- Root scripts delegate with `--recursive` and expose no package-specific flags.

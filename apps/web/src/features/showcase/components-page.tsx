@@ -2,7 +2,6 @@ import {
   ArrowUpRight,
   Bell,
   Bolt,
-  Search,
   Check,
   FileQuestion,
   Inbox,
@@ -209,33 +208,33 @@ function TabbedChartCard() {
   const footer = category + " over the last 7 days"
 
   return (
-    <Card className="overflow-hidden p-0">
-      <ResponsiveTabs
-        items={chartTabItems}
-        value={category}
-        onChange={setCategory}
-        label="Chart series"
-      />
-      <CardBody className="border-0 px-4 py-4">
-        <div className="text-sm font-medium text-ink">Catalog activity</div>
-        <LineChartSupport
-          className="mt-4 h-32 text-xs"
-          data={trend}
-          index="date"
-          categories={[category]}
-          colors={[color]}
-          startEndOnly
-          showYAxis={false}
-          showLegend={false}
-          showTooltip={false}
-          valueFormatter={(value: number) => {
-            return Intl.NumberFormat("us").format(value)
-          }}
+    <Card>
+      <CardBody className="p-0">
+        <ResponsiveTabs
+          items={chartTabItems}
+          value={category}
+          onChange={setCategory}
+          label="Chart series"
         />
+        <div className="p-4">
+          <div className="text-sm font-medium text-ink">Catalog activity</div>
+          <LineChartSupport
+            className="mt-4 h-32 text-xs"
+            data={trend}
+            index="date"
+            categories={[category]}
+            colors={[color]}
+            startEndOnly
+            showYAxis={false}
+            showLegend={false}
+            showTooltip={false}
+            valueFormatter={(value: number) => {
+              return Intl.NumberFormat("us").format(value)
+            }}
+          />
+        </div>
       </CardBody>
-      <CardFooter className="border-0 border-t border-line bg-surface-muted px-4 py-2 text-xs text-ink-muted">
-        {footer}
-      </CardFooter>
+      <CardFooter className="text-xs text-ink-muted">{footer}</CardFooter>
     </Card>
   )
 }
@@ -244,8 +243,8 @@ const legendChartColors: AvailableChartColorsKeys[] = ["emerald", "blue"]
 
 function LegendChartCard() {
   return (
-    <Card className="overflow-hidden p-0">
-      <CardBody className="border-0 px-4 py-4">
+    <Card>
+      <CardBody>
         <div className="text-sm font-medium text-ink">Catalog activity</div>
         <LineChartSupport
           className="mt-4 h-32 text-xs"
@@ -262,7 +261,7 @@ function LegendChartCard() {
           }}
         />
       </CardBody>
-      <div className="flex items-center gap-4 border-t border-line px-4 py-2 text-xs text-ink-muted">
+      <div className="flex items-center gap-4 border-x border-t border-line bg-surface px-4 py-2 text-xs text-ink-muted">
         <span className="flex items-center gap-1.5">
           <span className="size-2 rounded-full bg-emerald-500" />
           Available
@@ -272,9 +271,7 @@ function LegendChartCard() {
           Borrowed
         </span>
       </div>
-      <CardFooter className="border-0 border-t border-line bg-surface-muted px-4 py-2 text-xs text-ink-muted">
-        Last 7 days
-      </CardFooter>
+      <CardFooter className="text-xs text-ink-muted">Last 7 days</CardFooter>
     </Card>
   )
 }
@@ -333,8 +330,8 @@ function SegmentedMeter() {
 
 function SegmentedMeterCard() {
   return (
-    <Card className="overflow-hidden p-0">
-      <CardBody className="border-0 px-4 py-4">
+    <Card>
+      <CardBody>
         <div className="text-sm font-medium text-ink">Status split</div>
         <div className="mt-2 flex items-center gap-0.5">
           {segmentData.map((item) => (
@@ -346,7 +343,7 @@ function SegmentedMeterCard() {
           ))}
         </div>
       </CardBody>
-      <div className="border-t border-line px-4 py-2">
+      <div className="border-x border-t border-line bg-surface px-4 py-2">
         <ul className="space-y-2">
           {segmentData.map((item) => (
             <li key={item.title} className="flex items-center justify-between gap-2 text-xs">
@@ -359,9 +356,7 @@ function SegmentedMeterCard() {
           ))}
         </ul>
       </div>
-      <CardFooter className="border-0 border-t border-line bg-surface-muted px-4 py-2 text-xs text-ink-muted">
-        128 books
-      </CardFooter>
+      <CardFooter className="text-xs text-ink-muted">128 books</CardFooter>
     </Card>
   )
 }
@@ -409,12 +404,12 @@ const contributionData = Array.from({ length: 28 * 7 }, (_, index) => {
 
 function TrackerCard() {
   return (
-    <Card className="overflow-hidden p-0">
-      <CardBody className="border-0 px-4 py-4">
+    <Card>
+      <CardBody>
         <div className="text-sm font-medium text-ink">Service status</div>
         <Tracker data={trackerData} hoverEffect className="mt-4" />
       </CardBody>
-      <div className="flex items-center gap-4 border-t border-line px-4 py-2 text-xs text-ink-muted">
+      <div className="flex items-center gap-4 border-x border-t border-line bg-surface px-4 py-2 text-xs text-ink-muted">
         <span className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-sm bg-emerald-500" />
           Operational
@@ -428,26 +423,22 @@ function TrackerCard() {
           Failed
         </span>
       </div>
-      <CardFooter className="border-0 border-t border-line bg-surface-muted px-4 py-2 text-xs text-ink-muted">
-        Last 28 days
-      </CardFooter>
+      <CardFooter className="text-xs text-ink-muted">Last 28 days</CardFooter>
     </Card>
   )
 }
 
 function ContributionTrackerCard() {
   return (
-    <Card className="overflow-hidden p-0">
-      <CardBody className="border-0 px-4 py-4">
+    <Card>
+      <CardBody>
         <div className="text-sm font-medium text-ink">Reading activity</div>
         <ContributionTracker data={contributionData} className="mt-4" />
       </CardBody>
-      <div className="flex items-center justify-end border-t border-line px-4 py-2">
+      <div className="flex items-center justify-end border-x border-t border-line bg-surface px-4 py-2">
         <ContributionTrackerLegend />
       </div>
-      <CardFooter className="border-0 border-t border-line bg-surface-muted px-4 py-2 text-xs text-ink-muted">
-        Last 28 weeks
-      </CardFooter>
+      <CardFooter className="text-xs text-ink-muted">Last 28 weeks</CardFooter>
     </Card>
   )
 }
@@ -478,15 +469,15 @@ function TabsCard() {
   const current = cardTabItems.find((item) => item.value === tab)
 
   return (
-    <Card className="overflow-hidden p-0">
-      <ResponsiveTabs items={cardTabItems} value={tab} onChange={setTab} label="Card tabs" />
-      <CardBody className="border-0 px-4 py-4">
-        <div className="text-sm font-medium text-ink">{current?.label}</div>
-        <p className="mt-1 text-xs text-ink-muted">Content switches when the tab changes.</p>
+    <Card>
+      <CardBody className="p-0">
+        <ResponsiveTabs items={cardTabItems} value={tab} onChange={setTab} label="Card tabs" />
+        <div className="p-4">
+          <div className="text-sm font-medium text-ink">{current?.label}</div>
+          <p className="mt-1 text-xs text-ink-muted">Content switches when the tab changes.</p>
+        </div>
       </CardBody>
-      <CardFooter className="border-0 border-t border-line bg-surface-muted px-4 py-2 text-xs text-ink-muted">
-        Card footer
-      </CardFooter>
+      <CardFooter className="text-xs text-ink-muted">Card footer</CardFooter>
     </Card>
   )
 }
@@ -541,11 +532,6 @@ export function ComponentsPage() {
               title="Typography"
               description="Use the Text component with one of these sizes instead of adding custom text classes. Sizes stay consistent across tables, menus, and cards.">
               <CatalogGroup>
-                <CatalogItem
-                  name="2XS · 10px"
-                  excerpt="Toast descriptions and the smallest metadata.">
-                  <Text size="xs">The catalog keeps every edition in sync.</Text>
-                </CatalogItem>
                 <CatalogItem
                   name="XS · 12px"
                   excerpt="Hints, pagination counts, and footer metadata.">
@@ -659,10 +645,11 @@ export function ComponentsPage() {
                 </CatalogItem>
                 <CatalogItem
                   name="Sizes"
-                  excerpt="Default and compact controls for dense toolbars.">
+                  excerpt="Default, compact, and inline controls for dense surfaces.">
                   <div className="flex flex-wrap items-center gap-2">
                     <Button>Default size</Button>
                     <Button size="sm">Small size</Button>
+                    <Button size="xs">Extra small</Button>
                   </div>
                 </CatalogItem>
                 <CatalogItem
@@ -1031,15 +1018,15 @@ export function ComponentsPage() {
                 <CatalogItem
                   name="Card"
                   excerpt="The standard card surface. Every card closes with a footer.">
-                  <Card className="overflow-hidden p-0">
-                    <CardBody className="border-0 px-5 py-4">
+                  <Card>
+                    <CardBody>
                       <h3 className="font-medium text-ink">Catalog summary</h3>
                       <p className="mt-1 text-sm leading-6 text-ink-muted">
                         The body carries the main content and the footer keeps structure at the
                         edge.
                       </p>
                     </CardBody>
-                    <CardFooter className="flex items-center justify-between border-0 border-t border-line bg-surface-muted px-5 py-2 text-xs text-ink-muted">
+                    <CardFooter className="flex items-center justify-between text-xs text-ink-muted">
                       <span>Updated today</span>
                       <Button variant="ghost" size="sm">
                         Review
@@ -1132,7 +1119,7 @@ export function ComponentsPage() {
                     <DialogTrigger asChild>
                       <Button>Open dialog</Button>
                     </DialogTrigger>
-                    <DialogContent className="flex max-h-svh flex-col gap-4 overflow-hidden">
+                    <DialogContent className="flex max-h-svh flex-col gap-4">
                       <DialogHeader className="gap-y-2">
                         <DialogTitle>New acquisition</DialogTitle>
                         <DialogDescription>

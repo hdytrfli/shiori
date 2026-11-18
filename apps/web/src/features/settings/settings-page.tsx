@@ -119,14 +119,14 @@ export function SettingsPage() {
         title="Environment"
         description="Infrastructure and secrets are validated from the active environment file."
         divider={false}>
-        <Card className="overflow-hidden p-0">
-          <CardBody className="border-0 px-5 py-4 text-sm leading-6 text-ink-muted">
+        <Card>
+          <CardBody className="text-sm leading-6 text-ink-muted">
             Use <code className="font-mono text-xs text-ink">.env.development</code>,{" "}
             <code className="font-mono text-xs text-ink">.env.test</code>, or{" "}
             <code className="font-mono text-xs text-ink">.env.production</code>. Every required
             value is validated by Zod at startup.
           </CardBody>
-          <CardFooter className="flex items-center justify-between border-0 border-t border-line bg-surface-muted px-5 py-2 text-xs text-ink-muted">
+          <CardFooter className="flex items-center justify-between text-xs text-ink-muted">
             <span>Environment</span>
             <span>Validated at startup</span>
           </CardFooter>

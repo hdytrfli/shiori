@@ -22,8 +22,8 @@ export function MediaChartCard({
   colors?: AvailableChartColorsKeys[]
 }) {
   return (
-    <Card className="overflow-hidden p-0">
-      <CardBody className="border-0 px-5 py-4">
+    <Card>
+      <CardBody>
         <div className="text-sm font-medium text-ink">{title}</div>
         <div className="mt-2 flex items-baseline justify-between gap-3">
           <span className="text-xs font-medium text-ink">{value}</span>
@@ -44,9 +44,7 @@ export function MediaChartCard({
           showTooltip={false}
         />
       </CardBody>
-      <CardFooter className="border-0 border-t border-line bg-surface-muted px-5 py-2 text-xs text-ink-muted">
-        {footer}
-      </CardFooter>
+      <CardFooter className="text-xs text-ink-muted">{footer}</CardFooter>
     </Card>
   )
 }

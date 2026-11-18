@@ -360,7 +360,7 @@ const ChartTooltip = ({ active, payload, valueFormatter }: ChartTooltipProps) =>
       return item.type !== "none"
     })
     return (
-      <div className={cn("overflow-hidden rounded-md text-xs", "bg-ink text-canvas")}>
+      <div className={cn("rounded-md text-xs", "bg-ink text-canvas")}>
         <div className={cn("border-b border-line px-4 py-2")}>
           <p className={cn("font-medium", "text-canvas")}>Total Requests</p>
         </div>

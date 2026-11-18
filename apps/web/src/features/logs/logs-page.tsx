@@ -199,8 +199,8 @@ export function LogsPage() {
               </div>
             </div>
 
-            <Card className="flex max-h-svh min-w-0 flex-col overflow-hidden p-0">
-              <CardBody className="flex min-h-0 flex-1 flex-col border-0 px-4 pt-4 pb-4">
+            <Card className="flex max-h-svh min-w-0 flex-col">
+              <CardBody className="flex min-h-0 flex-1 flex-col">
                 <pre
                   className={cn(
                     "min-h-0 flex-1 overflow-y-auto font-mono text-xs leading-5 text-ink",
@@ -209,7 +209,7 @@ export function LogsPage() {
                   {formatJson(detail) ?? detail}
                 </pre>
               </CardBody>
-              <CardFooter className="flex items-center justify-between border-0 border-t border-line bg-surface-muted px-4 py-2 text-xs font-medium text-ink-muted">
+              <CardFooter className="flex items-center justify-between text-xs font-medium text-ink-muted">
                 Message
                 <label className="flex items-center gap-2">
                   Wrap
@@ -219,15 +219,13 @@ export function LogsPage() {
             </Card>
 
             {selectedLog?.context && (
-              <Card className="flex min-w-0 flex-col overflow-hidden p-0">
-                <CardBody className="border-0 px-4 pt-4 pb-4">
+              <Card className="flex min-w-0 flex-col">
+                <CardBody>
                   <pre className="font-mono text-xs leading-5 break-words whitespace-pre-wrap text-ink">
                     {formatJson(selectedLog.context)}
                   </pre>
                 </CardBody>
-                <CardFooter className="border-0 border-t border-line bg-surface-muted px-4 py-2 text-xs font-medium text-ink-muted">
-                  Context
-                </CardFooter>
+                <CardFooter className="text-xs font-medium text-ink-muted">Context</CardFooter>
               </Card>
             )}
           </DrawerBody>
