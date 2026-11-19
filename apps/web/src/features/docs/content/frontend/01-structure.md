@@ -15,7 +15,23 @@ pages/
   overview.tsx
   books.tsx
   logs.tsx
-  components.tsx
+  components/
+    layout.tsx
+    catalog.tsx
+    foundations.tsx
+    controls.tsx
+    forms.tsx
+    display.tsx
+    navigation.tsx
+    charts.tsx
+    surfaces.tsx
+    overlays.tsx
+    tables.tsx
+    page-layouts.tsx
+  layouts/
+    split.tsx
+    stacked.tsx
+    tabbed.tsx
   docs.tsx
   auth/
     login.tsx

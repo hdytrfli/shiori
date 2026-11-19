@@ -2,8 +2,34 @@ import * as React from "react"
 
 import { cn } from "@/lib/format"
 
-export function Card({ className, ref, ...props }: React.ComponentProps<"div">) {
-  return <div ref={ref} className={className} {...props} />
+function hasCardFooter(children: React.ReactNode): boolean {
+  let found = false
+
+  React.Children.forEach(children, (child) => {
+    if (!React.isValidElement(child)) return
+    if (child.type === CardFooter) {
+      found = true
+      return
+    }
+    if (child.type === React.Fragment) {
+      const fragment = child as React.ReactElement<{ children?: React.ReactNode }>
+      if (hasCardFooter(fragment.props.children)) found = true
+    }
+  })
+
+  return found
+}
+
+export function Card({ className, ref, children, ...props }: React.ComponentProps<"div">) {
+  if (import.meta.env.DEV && !hasCardFooter(children)) {
+    throw new Error("Card requires a CardFooter. Every card must close with a footer.")
+  }
+
+  return (
+    <div ref={ref} className={className} {...props}>
+      {children}
+    </div>
+  )
 }
 
 export function CardBody({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {

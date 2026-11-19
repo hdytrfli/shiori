@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { ArrowUpRight, Plus } from "lucide-react"
 import * as React from "react"
 
-import { Button, Field, Input, Switch } from "@/components"
+import { Button, Field, Input, OptionCard } from "@/components"
 import {
   Dialog,
   DialogClose,
@@ -115,15 +115,17 @@ export function AddUserDialog() {
                 />
               </Field>
             </div>
-            <label className="mt-4 flex items-center gap-2 text-sm text-ink">
-              <Switch
+            <div className="mt-4">
+              <OptionCard
+                control="switch"
                 checked={form.role === "admin"}
                 onChange={(checked) => {
                   return update("role", checked ? "admin" : "member")
                 }}
+                title="Administrator"
+                description="Can manage members, settings, and access."
               />
-              Administrator
-            </label>
+            </div>
             {error && <p className="mt-3 text-xs text-rose-600">{error}</p>}
           </DialogHeader>
           <DialogFooter>

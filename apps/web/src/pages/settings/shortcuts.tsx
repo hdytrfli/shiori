@@ -3,7 +3,17 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { ArrowUpRight, Link2, MoreHorizontal, Trash2 } from "lucide-react"
 import * as React from "react"
 
-import { Badge, Button, Field, IconTile, Input, Skeleton, Switch } from "@/components"
+import {
+  Badge,
+  Button,
+  Field,
+  IconTile,
+  Input,
+  List,
+  ListItem,
+  OptionCard,
+  Skeleton,
+} from "@/components"
 import { ContentLayout } from "@/components/layout/content-layout"
 import { ConfirmDialog } from "@/components/overlays/confirm-dialog"
 import {
@@ -154,17 +164,17 @@ export function ShortcutsPage() {
                   required
                 />
               </Field>
-              <label className="flex items-center gap-2 text-sm text-ink">
-                <Switch
-                  checked={form.adminOnly}
-                  onChange={(checked) => {
-                    return setForm((current) => {
-                      return { ...current, adminOnly: checked }
-                    })
-                  }}
-                />
-                Administrators only
-              </label>
+              <OptionCard
+                control="switch"
+                checked={form.adminOnly}
+                onChange={(checked) => {
+                  return setForm((current) => {
+                    return { ...current, adminOnly: checked }
+                  })
+                }}
+                title="Administrators only"
+                description="Only administrators can see this link in the sidebar."
+              />
               <div className="flex items-center justify-end pt-1">
                 <Button type="submit" isLoading={create.isPending} loadingText="Creating…">
                   <ArrowUpRight className="size-4" />
@@ -180,14 +190,13 @@ export function ShortcutsPage() {
           description="These shortcuts appear in the sidebar for everyone allowed to see them. Select one to edit it in the sheet.">
           {shortcutsQuery.isLoading && <Skeleton className="h-40" />}
           {!shortcutsQuery.isLoading && (
-            <ul role="list">
+            <List>
               {shortcuts.map((shortcut) => {
                 const external = isExternal(shortcut.url)
                 return (
-                  <li
+                  <ListItem
                     key={shortcut.id}
-                    className="flex items-center justify-between gap-x-6 py-2.5">
-                    <div className="flex min-w-0 items-center gap-x-4">
+                    leading={
                       <a
                         href={shortcut.url}
                         target={external ? "_blank" : undefined}
@@ -196,45 +205,45 @@ export function ShortcutsPage() {
                         aria-label={"Open " + shortcut.title}>
                         <IconTile icon={Link2} />
                       </a>
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-medium text-ink">{shortcut.title}</p>
-                        <p className="truncate text-xs text-ink-muted">{shortcut.url}</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      {shortcut.adminOnly ? <Badge variant="default">Admin</Badge> : null}
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" shape="icon" tooltip="More shortcut actions">
-                            <MoreHorizontal className="size-4" />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="w-56">
-                          <DropdownMenuItem
-                            onSelect={() => {
-                              return setSelected(shortcut)
-                            }}>
-                            Edit shortcut
-                          </DropdownMenuItem>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem
-                            icon={<Trash2 className="size-4" />}
-                            tone="danger"
-                            onSelect={() => {
-                              return setDeleteTarget(shortcut)
-                            }}>
-                            Delete shortcut
-                          </DropdownMenuItem>
-                          <DropdownMenuFooter className="max-w-56 truncate">
-                            {shortcut.url}
-                          </DropdownMenuFooter>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </div>
-                  </li>
+                    }
+                    title={shortcut.title}
+                    description={shortcut.url}
+                    trailing={
+                      <React.Fragment>
+                        {shortcut.adminOnly ? <Badge variant="default">Admin</Badge> : null}
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" shape="icon" tooltip="More shortcut actions">
+                              <MoreHorizontal className="size-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="w-56">
+                            <DropdownMenuItem
+                              onSelect={() => {
+                                return setSelected(shortcut)
+                              }}>
+                              Edit shortcut
+                            </DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem
+                              icon={<Trash2 className="size-4" />}
+                              tone="danger"
+                              onSelect={() => {
+                                return setDeleteTarget(shortcut)
+                              }}>
+                              Delete shortcut
+                            </DropdownMenuItem>
+                            <DropdownMenuFooter className="max-w-56 truncate">
+                              {shortcut.url}
+                            </DropdownMenuFooter>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </React.Fragment>
+                    }
+                  />
                 )
               })}
-            </ul>
+            </List>
           )}
         </Section>
       </ContentLayout>

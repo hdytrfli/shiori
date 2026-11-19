@@ -2,7 +2,7 @@ import type { Role, UpdateUserInput, User } from "@shiori/shared"
 import { ArrowUpRight, MoreHorizontal, Trash2 } from "lucide-react"
 import * as React from "react"
 
-import { Button, Field, Input, Switch } from "@/components"
+import { Button, Field, Input, OptionCard } from "@/components"
 import { ConfirmDialog } from "@/components/overlays/confirm-dialog"
 import {
   Drawer,
@@ -118,15 +118,15 @@ export function UserSheet({
                 }}
               />
             </Field>
-            <label className="flex items-center gap-2 text-sm text-ink">
-              <Switch
-                checked={form.role === "admin"}
-                onChange={(checked) => {
-                  return update("role", checked ? "admin" : "member")
-                }}
-              />
-              Administrator
-            </label>
+            <OptionCard
+              control="switch"
+              checked={form.role === "admin"}
+              onChange={(checked) => {
+                return update("role", checked ? "admin" : "member")
+              }}
+              title="Administrator"
+              description="Can manage members, settings, and access."
+            />
           </DrawerBody>
           <DrawerFooter>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end">

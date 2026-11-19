@@ -2,7 +2,7 @@ import type { Shortcut } from "@shiori/shared"
 import { ArrowUpRight } from "lucide-react"
 import * as React from "react"
 
-import { Button, Field, Input, Switch } from "@/components"
+import { Button, Field, Input, OptionCard } from "@/components"
 import {
   Drawer,
   DrawerBody,
@@ -86,17 +86,17 @@ export function ShortcutSheet({
                 required
               />
             </Field>
-            <label className="flex items-center gap-2 text-sm text-ink">
-              <Switch
-                checked={form.adminOnly}
-                onChange={(checked) => {
-                  return setForm((current) => {
-                    return { ...current, adminOnly: checked }
-                  })
-                }}
-              />
-              Administrators only
-            </label>
+            <OptionCard
+              control="switch"
+              checked={form.adminOnly}
+              onChange={(checked) => {
+                return setForm((current) => {
+                  return { ...current, adminOnly: checked }
+                })
+              }}
+              title="Administrators only"
+              description="Only administrators can see this link in the sidebar."
+            />
           </DrawerBody>
           <DrawerFooter>
             <DrawerClose asChild>

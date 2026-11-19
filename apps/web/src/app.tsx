@@ -13,9 +13,22 @@ import { queryClient } from "@/lib/query-client"
 import { LoginPage } from "@/pages/auth/login"
 import { RegisterPage } from "@/pages/auth/register"
 import { BooksPage } from "@/pages/books"
-import { ComponentsPage } from "@/pages/components"
+import { ChartsPage } from "@/pages/components/charts"
+import { ControlsPage } from "@/pages/components/controls"
+import { DisplayPage } from "@/pages/components/display"
+import { FormsPage } from "@/pages/components/forms"
+import { FoundationsPage } from "@/pages/components/foundations"
+import { ComponentsLayout } from "@/pages/components/layout"
+import { NavigationPage } from "@/pages/components/navigation"
+import { OverlaysPage } from "@/pages/components/overlays"
+import { PageLayoutsPage } from "@/pages/components/page-layouts"
+import { SurfacesPage } from "@/pages/components/surfaces"
+import { TablesPage } from "@/pages/components/tables"
 import { DocsPage, DocsRedirect } from "@/pages/docs"
 import { NotFoundPage } from "@/pages/errors/not-found"
+import { SplitSectionsDemoPage } from "@/pages/layouts/split"
+import { StackedSectionsDemoPage } from "@/pages/layouts/stacked"
+import { TabbedSectionsDemoPage } from "@/pages/layouts/tabbed"
 import { LogsPage } from "@/pages/logs"
 import { OverviewPage } from "@/pages/overview"
 import { SettingsPage } from "@/pages/settings/general"
@@ -44,7 +57,22 @@ export default function App() {
                         }>
                         <Route index element={<OverviewPage />} />
                         <Route path="books" element={<BooksPage />} />
-                        <Route path="components" element={<ComponentsPage />} />
+                        <Route path="components" element={<ComponentsLayout />}>
+                          <Route index element={<Navigate to="foundations" replace />} />
+                          <Route path="foundations" element={<FoundationsPage />} />
+                          <Route path="controls" element={<ControlsPage />} />
+                          <Route path="forms" element={<FormsPage />} />
+                          <Route path="display" element={<DisplayPage />} />
+                          <Route path="navigation" element={<NavigationPage />} />
+                          <Route path="charts" element={<ChartsPage />} />
+                          <Route path="surfaces" element={<SurfacesPage />} />
+                          <Route path="overlays" element={<OverlaysPage />} />
+                          <Route path="tables" element={<TablesPage />} />
+                          <Route path="layout" element={<PageLayoutsPage />} />
+                        </Route>
+                        <Route path="layout-demos/split" element={<SplitSectionsDemoPage />} />
+                        <Route path="layout-demos/stacked" element={<StackedSectionsDemoPage />} />
+                        <Route path="layout-demos/tabbed" element={<TabbedSectionsDemoPage />} />
                         <Route path="docs" element={<DocsRedirect />} />
                         <Route path="docs/:section/:doc" element={<DocsPage />} />
                         <Route

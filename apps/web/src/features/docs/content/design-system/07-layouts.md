@@ -6,6 +6,12 @@ description: Page padding, content gaps, sections, and dividers.
 
 Four components compose a page. Each owns one part of the rhythm, so nothing adds spacing twice.
 
+## Demos
+
+- [Split sections](/layout-demos/split)
+- [Stacked sections](/layout-demos/stacked)
+- [Tabbed sections](/layout-demos/tabbed)
+
 ## PageLayout
 
 - Page padding: `py-10`.
