@@ -32,9 +32,20 @@ Cards are built from three parts, and each part owns its own paint.
 - A section between the body and footer uses `border-x border-t border-line bg-surface`, so the enclosure stays continuous.
 - Every card closes with a footer.
 
+## Sections
+
+`Section` is a content surface for settings and catalog sections:
+
+- `splitLayout` (default `true`) lays out a descriptive side column and content column.
+- `splitLayout={false}` stacks the heading above the content.
+- It has no vertical padding; `ContentLayout` owns the gaps and optional dividers.
+- Heading actions align to the bottom of the heading group.
+
+See **Design system → Layouts**.
+
 ## Overlays
 
-Dialogs, drawers, dropdowns, and popovers follow the same idea: the container is not clipped, and the footer owns the bottom radius and its border.
+Dialogs, drawers, dropdowns, and popovers follow the same idea: rounding comes from the footer, and the container only clips when it needs to scroll. Dialogs cap at `max-h-svh`; dropdowns and popovers use the Radix available height with `overflow-y-auto`.
 
 - `DialogFooter` and `DrawerFooter` use `rounded-b-lg` and negative margins to reach the container edge.
 - `DropdownMenuFooter` uses `rounded-b-lg` inside the menu padding.

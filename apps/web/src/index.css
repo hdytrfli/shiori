@@ -115,6 +115,61 @@ html.theme-switching *::after {
   transition-delay: 0s !important;
 }
 
+.torii-docs-layout {
+  height: calc(100svh - 3.5rem);
+}
+
+@media (min-width: 1024px) {
+  .torii-docs-layout {
+    height: 100svh;
+  }
+}
+
+.torii-group {
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.torii-group > *,
+.torii-group > * input,
+.torii-group > * textarea {
+  border-radius: 0;
+}
+
+.torii-group > * + * {
+  margin-left: -1px;
+}
+
+.torii-group > *:first-child,
+.torii-group > *:first-child input,
+.torii-group > *:first-child textarea {
+  border-top-left-radius: var(--radius-md);
+  border-bottom-left-radius: var(--radius-md);
+}
+
+.torii-group > *:last-child,
+.torii-group > *:last-child input,
+.torii-group > *:last-child textarea {
+  border-top-right-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-md);
+}
+
+.torii-group > *:focus,
+.torii-group > *:focus-within {
+  position: relative;
+  z-index: 1;
+}
+
+.torii-tree-group {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 180ms ease-out;
+}
+
+.torii-tree-group[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
 .torii-slider-fill {
   transform-origin: left;
   animation: slider-fill-in 300ms ease-out;
@@ -336,5 +391,9 @@ html.theme-switching *::after {
   .torii-dropdown,
   .torii-toast {
     animation: none !important;
+  }
+
+  .torii-tree-group {
+    transition: none;
   }
 }

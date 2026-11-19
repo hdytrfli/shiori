@@ -6,32 +6,61 @@ description: Feature folders, shared component layers, and the page contract.
 
 The web app is organized by feature, with shared primitives underneath.
 
+## Pages
+
+`src/pages` holds route-level components, separate from the component library:
+
+```text
+pages/
+  overview.tsx
+  books.tsx
+  logs.tsx
+  components.tsx
+  docs.tsx
+  auth/
+    login.tsx
+    register.tsx
+  errors/
+    not-found.tsx
+    forbidden.tsx
+  settings/
+    layout.tsx
+    general.tsx
+    shortcuts.tsx
+    users.tsx
+```
+
+- A page composes layout, data, and feature components.
+- Routes point at these files from `app.tsx`.
+
 ## Features
 
-`src/features/<domain>` holds a page and its local pieces:
+`src/features/<domain>` holds the domain pieces a page composes:
 
 ```text
 features/books/
-  books-page.tsx
   book-sheet.tsx
-  book-form.tsx
+  columns.tsx
 ```
 
-- A page composes layout, data, and components.
 - Feature-specific components stay in the feature folder.
+- Providers and shared state (auth, theme) live here too.
 - Anything reused by a second feature moves to `components`.
 
 ## Component layers
 
-| Folder                  | Purpose                                                     |
-| ----------------------- | ----------------------------------------------------------- |
-| `components/tremor`     | Low-level primitives: card, input, dropdown, dialog, drawer |
-| `components/ui`         | Composed primitives: alert, avatar, badge, state components |
-| `components/charts`     | Chart and tracker components                                |
-| `components/data-table` | Table shell, filters, pagination                            |
-| `components/layout`     | App shell, page and section layouts                         |
-| `components/navigation` | Tabs and navigation pieces                                  |
-| `components/feedback`   | Toasts, confirm dialogs, error boundary                     |
+| Folder                   | Purpose                                           |
+| ------------------------ | ------------------------------------------------- |
+| `components/foundations` | Typography, headings, avatars                     |
+| `components/controls`    | Buttons and ratings                               |
+| `components/forms`       | Fields, inputs, selects, toggles, ranges          |
+| `components/display`     | Badges, status, skeletons, dividers               |
+| `components/surfaces`    | Cards, alerts, state blocks                       |
+| `components/navigation`  | Tabs, trees, navigation drawer                    |
+| `components/overlays`    | Dialogs, drawers, menus, popovers, toasts         |
+| `components/tables`      | Table primitives, data table, filters, pagination |
+| `components/charts`      | Charts, trackers, stat tiles                      |
+| `components/layout`      | App shell and page layouts                        |
 
 ## Supporting modules
 
@@ -42,4 +71,4 @@ features/books/
 
 ## Page contract
 
-Pages use `PageLayout` for the eyebrow, title, description, actions, and tabs. Content is composed from sections and cards rather than ad hoc wrappers.
+Pages use `PageLayout` for page padding, the global max width, the eyebrow, title, description, actions, and tabs. Heading actions sit on the right and align to the bottom; use them for a back link (“Back to catalog”) or one page-level action. Page overviews clamp to two lines with an ellipsis; keep the essential context in the first sentence. Content uses `PageContent`, `ContentLayout`, and `Section` instead of ad hoc wrappers. `ContentLayout` owns the `gap-8` and optional dividers; `Section` only provides the split (`splitLayout`) or stacked layout. See **Design system → Layouts**.

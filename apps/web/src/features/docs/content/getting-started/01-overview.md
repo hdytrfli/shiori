@@ -29,7 +29,7 @@ The sections follow the way the code is organized, not the order it was written:
 - **Architecture** explains the layers and the request path.
 - **Backend** covers modules, the database, validation, events, and auth.
 - **Frontend** covers structure, data fetching, routing, and states.
-- **Design system** explains tokens, cards, components, feedback, tabs, and tables.
+- **Design system** explains tokens, surfaces, components, feedback, tabs, tables, trees, layouts, and charts.
 - **Operations** covers environment, the database, and deployment.
 - **Contributing** lists the conventions and checks every change should follow.
 

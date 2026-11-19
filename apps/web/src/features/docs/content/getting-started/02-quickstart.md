@@ -29,7 +29,7 @@ pnpm --filter @shiori/api db:push
 pnpm dev
 ```
 
-- Web: http://localhost:5173
+- Web: http://localhost:5174
 - API: http://localhost:4000
 - Health: http://localhost:4000/api/health
 

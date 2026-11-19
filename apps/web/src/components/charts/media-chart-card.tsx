@@ -1,7 +1,7 @@
 import * as React from "react"
 
 import { LineChartSupport } from "@/components/charts/line-chart-support"
-import { Card, CardBody, CardFooter } from "@/components/tremor/card"
+import { Card, CardBody, CardFooter } from "@/components/surfaces/card"
 import type { AvailableChartColorsKeys } from "@/lib/chart-utils"
 
 export function MediaChartCard({

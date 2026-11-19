@@ -23,7 +23,7 @@ Use alerts for inline context that stays in the flow. They always show a tone fo
 - Tones: `success`, `info`, `warning`, `error`.
 - Toasts stack at the bottom center and dismiss on their own.
 
-Use a toast after an action the user just completed. Do not use it for page-load failures.
+Use a toast after an action the user just completed. Do not use it for page-load failures. Authentication failures (sign in, setup) use an error toast; alerts stay for persistent inline states.
 
 ## Confirm dialogs
 
@@ -34,9 +34,12 @@ Use a toast after an action the user just completed. Do not use it for page-load
 - `DialogContent` is centered, scrolls when tall, and ends with `DialogFooter`.
 - `DrawerContent` is a right-side sheet on desktop and full-width on mobile, and ends with `DrawerFooter`.
 - Footers reach the container edge and own the bottom radius.
+- Dialogs cap at `max-h-svh`; dropdowns and popovers use the Radix available height with `overflow-y-auto`, so long content scrolls instead of overflowing.
 
 ## Menus and popovers
 
-- `DropdownMenuContent` and `PopoverContent` never clip their children.
+- `DropdownMenuContent` and `PopoverContent` do not clip for rounding; they only clip when they scroll at the Radix available height.
 - Any menu with a footer ends with `DropdownMenuFooter`.
+- Destructive menu items keep the normal text and hover; only the trailing icon turns `rose-600`.
+- Separate the destructive item from the rest with a `DropdownMenuSeparator`.
 - Popovers used for detail cards compose `Card`, `CardBody`, and `CardFooter`.

@@ -8,14 +8,8 @@ import {
 import { ArrowUpRight, MoreHorizontal, Trash2 } from "lucide-react"
 import * as React from "react"
 
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuFooter,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-  DropdownSelect,
-} from "@/components/dropdown"
+import { Button, Field, Input, RatingInput } from "@/components"
+import { DropdownSelect } from "@/components/forms/dropdown-select"
 import {
   Drawer,
   DrawerBody,
@@ -24,8 +18,14 @@ import {
   DrawerFooter,
   DrawerHeader,
   DrawerTitle,
-} from "@/components/tremor/drawer"
-import { Button, Field, Input, RatingInput } from "@/components/ui"
+} from "@/components/overlays/drawer"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuFooter,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/overlays/dropdown"
 
 const statusDot: Record<BookStatus, string> = {
   available: "bg-emerald-500",
@@ -197,11 +197,7 @@ export function BookSheet({
               {book && (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      aria-label="More book actions">
+                    <Button type="button" variant="ghost" shape="icon" tooltip="More book actions">
                       <MoreHorizontal className="size-4" />
                     </Button>
                   </DropdownMenuTrigger>

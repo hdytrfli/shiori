@@ -1,15 +1,15 @@
 import { Ellipsis } from "lucide-react"
 import * as React from "react"
 
+import { Button } from "@/components/controls/button"
+import { TabNavigation, TabNavigationLink } from "@/components/navigation/tab-navigation"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuFooter,
   DropdownMenuTrigger,
-} from "@/components/dropdown"
-import { TabNavigation, TabNavigationLink } from "@/components/tremor/tab-navigation"
-import { Button } from "@/components/ui"
+} from "@/components/overlays/dropdown"
 import { cn } from "@/lib/format"
 
 const ELLIPSIS_WIDTH = 44
@@ -107,9 +107,10 @@ export function ResponsiveTabs({
               <Button
                 type="button"
                 variant="ghost"
-                size="icon"
-                aria-label="More tabs"
-                className={cn("size-8", { "bg-surface-muted": overflowActive })}>
+                shape="icon"
+                size="sm"
+                tooltip="More tabs"
+                className={cn({ "bg-surface-muted": overflowActive })}>
                 <Ellipsis className="size-4" aria-hidden="true" />
               </Button>
             </DropdownMenuTrigger>

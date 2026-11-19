@@ -43,10 +43,11 @@ QueryClientProvider
 
 ## Adding a page
 
-1. Create `features/<domain>/<domain>-page.tsx`.
+1. Create the page in `src/pages` (for example `pages/books.tsx` or `pages/settings/general.tsx`).
 2. Register the route in `app.tsx`.
 3. Add a navigation entry in `app-shell.tsx` if it belongs in the sidebar.
-4. Use `PageLayout` for the header area.
+4. Compose it with `PageLayout`, `PageContent`, `ContentLayout`, and `Section` (see **Design system → Layouts**).
+5. Keep domain pieces such as sheets, columns, and dialogs in `features/<domain>`.
 
 ## URL state
 

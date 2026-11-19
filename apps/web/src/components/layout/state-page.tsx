@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { StateMessage, type StateTone } from "@/components/ui/state-message"
+import { StateMessage, type StateTone } from "@/components/surfaces/state-message"
 
 export function StatePage({
   icon,
@@ -16,7 +16,7 @@ export function StatePage({
   actions?: React.ReactNode
 }) {
   return (
-    <div className="flex min-h-[60vh] items-center justify-center">
+    <div className="flex min-h-svh items-center justify-center p-6">
       <StateMessage
         icon={icon}
         tone={tone}

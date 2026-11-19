@@ -2,10 +2,10 @@ import type { SetupInput, User } from "@shiori/shared"
 import * as React from "react"
 import { Navigate } from "react-router-dom"
 
-import { ForbiddenPage } from "@/features/errors/forbidden-page"
 import { AuthContext, useAuth, type AuthContextValue, type AuthStatus } from "@/hooks/use-auth"
 import { api } from "@/lib/api"
 import { tokenStore } from "@/lib/token-store"
+import { ForbiddenPage } from "@/pages/errors/forbidden"
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = React.useState<User | null>(null)

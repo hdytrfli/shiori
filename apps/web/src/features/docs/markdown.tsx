@@ -3,7 +3,7 @@ import * as React from "react"
 import ReactMarkdown, { type Components, type ExtraProps } from "react-markdown"
 import remarkGfm from "remark-gfm"
 
-import { Button, Card, CardBody, CardFooter } from "@/components/ui"
+import { Button, Card, CardBody, CardFooter, TextLink } from "@/components"
 import { cn } from "@/lib/format"
 
 type PreProps = React.ComponentProps<"pre"> & ExtraProps
@@ -50,7 +50,9 @@ function CodeBlock({ node, children }: PreProps) {
   return (
     <Card className="mt-4 first:mt-0">
       <CardBody className="p-0">
-        <pre ref={preRef} className="overflow-x-auto p-4 font-mono text-xs leading-5 text-ink">
+        <pre
+          ref={preRef}
+          className="overflow-x-auto p-4 font-mono text-xs leading-5 break-words whitespace-pre-wrap text-ink">
           {children}
         </pre>
       </CardBody>
@@ -106,11 +108,7 @@ const markdownComponents: Components = {
     return <strong className="font-medium text-ink">{children}</strong>
   },
   a: ({ href, children }) => {
-    return (
-      <a className="font-medium text-ink underline underline-offset-2" href={href}>
-        {children}
-      </a>
-    )
+    return <TextLink href={href}>{children}</TextLink>
   },
   code: ({ className, children }) => {
     const isBlock = className !== undefined

@@ -2,6 +2,7 @@ import type { Shortcut } from "@shiori/shared"
 import { ArrowUpRight } from "lucide-react"
 import * as React from "react"
 
+import { Button, Field, Input, Switch } from "@/components"
 import {
   Drawer,
   DrawerBody,
@@ -10,8 +11,7 @@ import {
   DrawerFooter,
   DrawerHeader,
   DrawerTitle,
-} from "@/components/tremor/drawer"
-import { Button, Field, Input, Switch } from "@/components/ui"
+} from "@/components/overlays/drawer"
 
 interface FormState {
   title: string

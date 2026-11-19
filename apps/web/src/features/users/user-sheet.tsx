@@ -2,14 +2,8 @@ import type { Role, UpdateUserInput, User } from "@shiori/shared"
 import { ArrowUpRight, MoreHorizontal, Trash2 } from "lucide-react"
 import * as React from "react"
 
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuFooter,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/dropdown"
-import { ConfirmDialog } from "@/components/feedback/confirm-dialog"
+import { Button, Field, Input, Switch } from "@/components"
+import { ConfirmDialog } from "@/components/overlays/confirm-dialog"
 import {
   Drawer,
   DrawerBody,
@@ -18,8 +12,14 @@ import {
   DrawerFooter,
   DrawerHeader,
   DrawerTitle,
-} from "@/components/tremor/drawer"
-import { Button, Field, Input, Switch } from "@/components/ui"
+} from "@/components/overlays/drawer"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuFooter,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/overlays/dropdown"
 
 interface FormState {
   name: string
@@ -142,11 +142,7 @@ export function UserSheet({
               {onDelete && (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      aria-label="More user actions">
+                    <Button type="button" variant="ghost" shape="icon" tooltip="More user actions">
                       <MoreHorizontal className="size-4" />
                     </Button>
                   </DropdownMenuTrigger>

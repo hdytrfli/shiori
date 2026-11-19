@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { ArrowUpRight, Plus } from "lucide-react"
 import * as React from "react"
 
+import { Button, Field, Input, Switch } from "@/components"
 import {
   Dialog,
   DialogClose,
@@ -12,8 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/dialog"
-import { Button, Field, Input, Switch } from "@/components/ui"
+} from "@/components/overlays/dialog"
 import { useToast } from "@/hooks/use-toast"
 import { api } from "@/lib/api"
 

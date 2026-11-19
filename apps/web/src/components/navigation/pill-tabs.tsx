@@ -2,14 +2,14 @@ import { Ellipsis } from "lucide-react"
 import * as React from "react"
 import { tv } from "tailwind-variants"
 
+import { Button } from "@/components/controls/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuFooter,
   DropdownMenuTrigger,
-} from "@/components/dropdown"
-import { Button } from "@/components/ui"
+} from "@/components/overlays/dropdown"
 import { cn } from "@/lib/format"
 
 const ELLIPSIS_WIDTH = 48
@@ -186,9 +186,10 @@ export function PillTabs({
             <Button
               type="button"
               variant="ghost"
-              size="icon"
-              aria-label="More tabs"
-              className={cn("ml-auto size-8", { "bg-canvas": overflowActive })}>
+              shape="icon"
+              size="sm"
+              tooltip="More tabs"
+              className={cn("ml-auto", { "bg-canvas": overflowActive })}>
               <Ellipsis className="size-4" aria-hidden="true" />
             </Button>
           </DropdownMenuTrigger>

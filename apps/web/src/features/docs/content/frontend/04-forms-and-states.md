@@ -10,7 +10,88 @@ description: Form primitives, loading, empty, error, and toast patterns.
 - Use the shared `Input`, `Textarea`, `Switch`, and `DropdownSelect` primitives.
 - Validate on the server; show the returned message in the form.
 - Disable the submit button while a mutation is pending and use `isLoading`/`loadingText`.
-- Keep local form state in `React.useState`; send a typed payload to the API client.
+- Use `React.useState` for simple forms and `react-hook-form` when fields need rules; send a typed payload to the API client.
+- Set `error` on `Field`; inputs and textareas read the field state, switch to the error border, and link the message with `aria-describedby`.
+- Textareas always span the full row in a field grid, whether wrapped in `Field` or placed directly.
+- Wrap an input and its action in `GroupWrapper` to share one border and a single set of end radii.
+
+## Validated forms
+
+Use `react-hook-form` for forms with rules. Register the control, pass the message to `Field`'s `error`, and the field context handles the red border, `aria-invalid`, and `aria-describedby`.
+
+```tsx
+const {
+  register,
+  handleSubmit,
+  formState: { errors },
+} = useForm<BookFormValues>()
+
+<Field label="ISBN" required error={errors.isbn?.message}>
+  <Input
+    {...register("isbn", {
+      required: "Enter an ISBN.",
+      pattern: { value: /^\d{10}$|^\d{13}$/, message: "Use 10 or 13 digits." },
+    })}
+  />
+</Field>
+```
+
+- Show errors inline, not in a toast; reserve toasts for submission results.
+- Use `isSubmitting` for the button’s loading state.
+- Reset the form after a successful submit.
+
+## Selects
+
+- `DropdownSelect` is the single-choice picker for short lists.
+- `MultiSelect` uses checkbox options, keeps the menu open while toggling, and summarizes the selection in the trigger.
+- `Combobox` adds a search field for long lists, groups options under labels, and chooses the first match on Enter.
+- `MultiCombobox` adds search to the multi-select and keeps the list open while values toggle.
+- Every picker keeps its actions in a footer, so an open menu or popover still closes with context.
+
+```tsx
+<MultiSelect value={values} onChange={setValues} options={statusOptions} />
+<Combobox value={bookId} onChange={setBookId} options={bookOptions} />
+```
+
+## Choice cards
+
+`OptionCard` puts a title, description, and control in one clickable container. Clicking the card commits the change; the control stays keyboard reachable.
+
+```tsx
+<OptionCard
+  control="switch"
+  checked={notifications}
+  onChange={setNotifications}
+  title="Email notifications"
+  description="Send a digest when a loan is due."
+/>
+```
+
+- Use `control="checkbox"`, `"switch"`, or `"radio"`.
+- Wrap radio cards in `RadioGroup` and give each card a `value`.
+- Clicking the control itself does not double-toggle; the card handles the rest of the surface.
+
+## Toolbar filters
+
+`DataTableFilter` is the filter control used above tables:
+
+- The trigger is a secondary button that shows the current selection.
+- The plus icon clears the filter without opening the popover.
+- Options are checkboxes, so a filter can hold more than one value.
+- The footer holds **Reset** and **Apply**; the selection stays local until apply.
+- It renders the same in the catalog under **Forms → Filter button**.
+
+```tsx
+<DataTableFilter
+  filter={{
+    id: "status",
+    label: "Status",
+    options: statusOptions,
+    value: filterValues,
+    onChange: setFilterValues,
+  }}
+/>
+```
 
 ## Loading
 
@@ -36,7 +117,7 @@ Use `useToast` for short confirmations and failures:
 toast({ title: "Book saved", description: "The catalog was updated.", tone: "success" })
 ```
 
-Use a toast for an action the user just performed, and an inline state for content the page could not load.
+Use a toast for an action the user just performed, and an inline state for content the page could not load. Authentication failures (sign in, setup) use toasts; alerts are reserved for persistent inline states.
 
 ## Feedback rules
 

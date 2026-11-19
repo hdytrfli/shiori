@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { Drawer, DrawerContent, DrawerFooter } from "@/components/tremor/drawer"
+import { Drawer, DrawerContent, DrawerFooter } from "@/components/overlays/drawer"
 
 export function NavDrawer({
   open,

@@ -2,9 +2,9 @@ import type { Paginated, SortDirection } from "@shiori/shared"
 import { Plus } from "lucide-react"
 import * as React from "react"
 
-import { DataTable } from "@/components/data-table/data-table"
-import type { DataTableColumn } from "@/components/data-table/types"
-import { Avatar, Badge, Button } from "@/components/ui"
+import { Avatar, Badge, Button } from "@/components"
+import { DataTable } from "@/components/tables/data-table"
+import type { DataTableColumn } from "@/components/tables/types"
 import { useToast } from "@/hooks/use-toast"
 
 type DemoStatus = "active" | "pending" | "archived"

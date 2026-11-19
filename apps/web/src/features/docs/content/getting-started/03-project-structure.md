@@ -22,10 +22,11 @@ shiori/
 │       └── router.ts         /api/v1 router
 ├── apps/web/
 │   └── src/
-│       ├── components/       layout, navigation, charts, data-table, feedback, tremor, ui
-│       ├── features/         domain pages and providers
+│       ├── components/       foundations, controls, forms, display, surfaces, navigation, overlays, tables, charts, layout
+│       ├── features/         domain pieces, providers
 │       ├── hooks/            auth, theme, toasts, events
 │       ├── lib/              api client, http, format, dates, tokens
+│       ├── pages/            route-level pages
 │       ├── app.tsx           providers and routes
 │       └── index.css         theme tokens and motion
 └── packages/shared/

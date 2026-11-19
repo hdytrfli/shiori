@@ -25,6 +25,8 @@ description: Backend and frontend rules for new code.
 
 ## Frontend
 
+- Route-level pages live in `src/pages`; domain pieces and providers live in `features/<domain>`.
+- Shared components live under the category folders in `components/` (foundations, controls, forms, display, surfaces, navigation, overlays, tables, charts, layout).
 - Custom components use `tv`.
 - Refs are normal props; no `withRef`.
 - No focus rings; focused fields only get a stronger border.
@@ -32,7 +34,9 @@ description: Backend and frontend rules for new code.
 - Variant calls are extracted before `cn`.
 - Conditional `cn` takes one object, with `className` last.
 - Use `{cond && ...}` instead of `cond ? ... : null`.
+- Pages compose `PageLayout`, `PageContent`, `ContentLayout`, and `Section`; do not add manual vertical padding.
 - Cards follow the rules in **Design system → Surfaces and cards**.
+- Icon-only buttons use the Button `tooltip` prop; groups use `GroupWrapper` with `md`/`icon` sizes.
 
 ## Scripts
 

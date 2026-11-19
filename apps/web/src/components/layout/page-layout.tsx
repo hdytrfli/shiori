@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Heading } from "@/components/ui"
-import { cn } from "@/lib/format"
+import { Heading } from "@/components/foundations/heading"
+import { PageContent } from "@/components/layout/page-content"
 
 export function PageLayout({
   eyebrow,
@@ -9,7 +9,6 @@ export function PageLayout({
   description,
   actions,
   tabs,
-  maxWidth = "full",
   children,
 }: {
   eyebrow: string
@@ -17,15 +16,20 @@ export function PageLayout({
   description?: string
   actions?: React.ReactNode
   tabs?: React.ReactNode
-  maxWidth?: "full" | "narrow"
   children: React.ReactNode
 }) {
   return (
-    <div>
-      <Heading size="page" label={eyebrow} title={title} excerpt={description} actions={actions} />
-      <div className={cn({ "max-w-5xl": maxWidth === "narrow" })}>
-        {tabs && <div className="mb-8">{tabs}</div>}
-        <div className={tabs ? "" : "space-y-10"}>{children}</div>
+    <div className="py-10">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
+        <Heading
+          size="page"
+          label={eyebrow}
+          title={title}
+          excerpt={description}
+          actions={actions}
+          className="mb-0"
+        />
+        <PageContent tabs={tabs}>{children}</PageContent>
       </div>
     </div>
   )

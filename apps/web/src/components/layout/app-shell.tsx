@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 import {
   Astroid,
-  Bolt,
+  Settings2,
   BookMarked,
   BookOpen,
   ChevronDown,
@@ -18,6 +18,10 @@ import {
 import * as React from "react"
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom"
 
+import { Button } from "@/components/controls/button"
+import { Switch } from "@/components/forms/switch"
+import { Avatar, AvatarBadge } from "@/components/foundations/avatar"
+import { NavDrawer } from "@/components/navigation/nav-drawer"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -25,9 +29,8 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/dropdown"
-import { NavDrawer } from "@/components/navigation/nav-drawer"
-import { Avatar, AvatarBadge, Button, Card, CardBody, CardFooter, Switch } from "@/components/ui"
+} from "@/components/overlays/dropdown"
+import { Card, CardBody, CardFooter } from "@/components/surfaces/card"
 import { useAuth } from "@/hooks/use-auth"
 import { useServerEvents } from "@/hooks/use-server-events"
 import { useTheme } from "@/hooks/use-theme"
@@ -37,9 +40,9 @@ const navigation = [
   { name: "Overview", href: "/", icon: LayoutGrid, end: true },
   { name: "Books", href: "/books", icon: BookOpen },
   { name: "Components", href: "/components", icon: Astroid },
-  { name: "Docs", href: "/docs", icon: BookMarked },
+  { name: "Documentation", href: "/docs", icon: BookMarked },
   { name: "Activity log", href: "/logs", icon: Scroll, admin: true },
-  { name: "Settings", href: "/settings", icon: Bolt, admin: true },
+  { name: "Settings", href: "/settings", icon: Settings2, admin: true },
 ]
 
 function SidebarContent({
@@ -80,8 +83,9 @@ function SidebarContent({
         {onClose && (
           <Button
             variant="ghost"
+            shape="icon"
             size="sm"
-            className="size-8 p-0"
+            tooltip="Close navigation"
             onClick={onClose}
             aria-label="Close navigation">
             <X className="size-4" aria-hidden="true" />
@@ -231,7 +235,7 @@ function SidebarContent({
             {user?.role === "admin" && (
               <React.Fragment>
                 <DropdownMenuItem
-                  icon={<Bolt className="size-4" />}
+                  icon={<Settings2 className="size-4" />}
                   onSelect={() => {
                     onNavigate?.()
                     navigate("/settings")
@@ -297,11 +301,11 @@ export function AppShell() {
       <div className="sticky top-0 z-30 flex h-14 items-center gap-2.5 bg-canvas px-4 lg:hidden">
         <Button
           variant="ghost"
-          size="icon"
+          shape="icon"
+          tooltip="Open navigation"
           onClick={() => {
             return setMobileOpen(true)
-          }}
-          aria-label="Open navigation">
+          }}>
           <PlantPot className="size-4" />
         </Button>
         <span className="min-w-0">
@@ -329,7 +333,7 @@ export function AppShell() {
         </nav>
 
         <main className="min-w-0 flex-1">
-          <div className="p-4 sm:px-6 sm:pt-8 sm:pb-10 lg:px-10 lg:pt-7">
+          <div className="px-4 sm:px-6 lg:px-10">
             <React.Suspense fallback={<div className="text-sm text-ink-muted">Loading…</div>}>
               <Outlet />
             </React.Suspense>
