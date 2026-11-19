@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query"
 import * as React from "react"
 import { Link } from "react-router-dom"
 
-import { Button, ErrorState, Rating, Skeleton, StatusBadge } from "@/components"
+import { Button, ErrorState, Rating, Skeleton, StatusBadge, TextLink } from "@/components"
 import { ProgressBarCard, CategoryBarCard } from "@/components/charts/dashboard-cards"
 import { MediaChartCard } from "@/components/charts/media-chart-card"
 import { ContentLayout } from "@/components/layout/content-layout"
@@ -187,9 +187,9 @@ export function OverviewPage() {
           description="Books created and updated across the last 14 days."
           splitLayout={false}
           actions={
-            <Button asChild variant="ghost" size="sm">
+            <TextLink asChild>
               <Link to="/books">View all</Link>
-            </Button>
+            </TextLink>
           }>
           {trend.isLoading && <Skeleton className="h-56" />}
           {trend.data && (
@@ -219,9 +219,9 @@ export function OverviewPage() {
           description="The five most recently changed records, ready to open in the catalog."
           splitLayout={false}
           actions={
-            <Button asChild variant="ghost" size="sm">
+            <TextLink asChild>
               <Link to="/books">View all</Link>
-            </Button>
+            </TextLink>
           }>
           {recent.isLoading && <Skeleton className="h-48" />}
           {recent.data && (

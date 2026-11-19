@@ -4,8 +4,8 @@ import { tv } from "tailwind-variants"
 const field = tv({
   slots: {
     root: "flex flex-col gap-1.5 has-[textarea]:col-span-full",
-    label: "relative flex items-center text-xs font-medium text-ink",
-    dot: "absolute top-1/2 -left-3 size-1.5 -translate-y-1/2 rounded-full bg-rose-600",
+    label: "flex items-center gap-1 text-xs font-medium text-ink",
+    required: "text-rose-600",
     hint: "text-xs text-ink-muted",
     error: "text-xs text-rose-600",
   },
@@ -27,25 +27,32 @@ export function Field({
   hint,
   error,
   required = false,
+  group = false,
   children,
 }: {
   label: React.ReactNode
   hint?: React.ReactNode
   error?: React.ReactNode
   required?: boolean
+  group?: boolean
   children: React.ReactNode
 }) {
   const styles = field()
+  const labelId = React.useId()
   const messageId = React.useId()
   const invalid = Boolean(error)
   const errorId = invalid ? messageId : undefined
   const state: FieldState = { invalid, errorId }
 
-  return (
-    <label className={styles.root()}>
-      <span className={styles.label()}>
+  const content = (
+    <React.Fragment>
+      <span id={group ? labelId : undefined} className={styles.label()}>
         {label}
-        {required && <span className={styles.dot()} aria-hidden="true" />}
+        {required && (
+          <span className={styles.required()} aria-hidden="true">
+            *
+          </span>
+        )}
       </span>
       <FieldContext.Provider value={state}>{children}</FieldContext.Provider>
       {error && (
@@ -54,6 +61,16 @@ export function Field({
         </span>
       )}
       {!error && hint && <span className={styles.hint()}>{hint}</span>}
-    </label>
+    </React.Fragment>
   )
+
+  if (group) {
+    return (
+      <div className={styles.root()} role="group" aria-labelledby={labelId}>
+        {content}
+      </div>
+    )
+  }
+
+  return <label className={styles.root()}>{content}</label>
 }

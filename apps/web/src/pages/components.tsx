@@ -9,6 +9,7 @@ import {
   FileQuestion,
   Inbox,
   Info,
+  Link2,
   OctagonAlert,
   ShieldX,
   TriangleAlert,
@@ -41,6 +42,9 @@ import {
   Field,
   GroupWrapper,
   Heading,
+  IconTile,
+  InfoList,
+  InfoListItem,
   Input,
   OptionCard,
   RadioGroup,
@@ -49,7 +53,6 @@ import {
   Skeleton,
   Slider,
   StatTile,
-  StatusBadge,
   StateMessage,
   Switch,
   Text,
@@ -124,13 +127,13 @@ import { useToast } from "@/hooks/use-toast"
 import type { AvailableChartColorsKeys } from "@/lib/chart-utils"
 
 const trend = [
-  { date: "Mon", Available: 8, Borrowed: 3 },
-  { date: "Tue", Available: 10, Borrowed: 4 },
-  { date: "Wed", Available: 9, Borrowed: 6 },
-  { date: "Thu", Available: 12, Borrowed: 5 },
-  { date: "Fri", Available: 14, Borrowed: 7 },
-  { date: "Sat", Available: 13, Borrowed: 6 },
-  { date: "Sun", Available: 16, Borrowed: 8 },
+  { date: "Mon", Created: 8, Updated: 3 },
+  { date: "Tue", Created: 10, Updated: 4 },
+  { date: "Wed", Created: 9, Updated: 6 },
+  { date: "Thu", Created: 12, Updated: 5 },
+  { date: "Fri", Created: 14, Updated: 7 },
+  { date: "Sat", Created: 13, Updated: 6 },
+  { date: "Sun", Created: 16, Updated: 8 },
 ]
 
 const statusOptions = [
@@ -145,23 +148,27 @@ const visibilityOptions = [
 ]
 
 const iconSelectOptions = [
-  { value: "books", label: "Books", icon: <BookOpen className="size-4" /> },
-  { value: "members", label: "Members", icon: <Users className="size-4" /> },
+  { value: "documents", label: "Documents", icon: <BookOpen className="size-4" /> },
+  { value: "people", label: "People", icon: <Users className="size-4" /> },
   { value: "settings", label: "Settings", icon: <Bolt className="size-4" /> },
 ]
 
 const dotSelectOptions = [
   {
-    value: "available",
-    label: "Available",
+    value: "active",
+    label: "Active",
     icon: <span className="size-1.5 rounded-full bg-emerald-500" />,
   },
   {
-    value: "borrowed",
-    label: "Borrowed",
+    value: "pending",
+    label: "Pending",
     icon: <span className="size-1.5 rounded-full bg-sky-500" />,
   },
-  { value: "lost", label: "Lost", icon: <span className="size-1.5 rounded-full bg-rose-600" /> },
+  {
+    value: "failed",
+    label: "Failed",
+    icon: <span className="size-1.5 rounded-full bg-rose-600" />,
+  },
   {
     value: "archived",
     label: "Archived",
@@ -169,21 +176,21 @@ const dotSelectOptions = [
   },
 ]
 
-const bookSelectOptions = [
-  { value: "name-of-the-wind", label: "The Name of the Wind", group: "Fantasy" },
-  { value: "piranesi", label: "Piranesi", group: "Fantasy" },
-  { value: "the-dispossessed", label: "The Dispossessed", group: "Science fiction" },
-  { value: "left-hand-of-darkness", label: "The Left Hand of Darkness", group: "Science fiction" },
-  { value: "sapiens", label: "Sapiens: A Brief History of Humankind", group: "Non-fiction" },
-  { value: "the-midnight-library", label: "The Midnight Library", group: "Fiction" },
+const recordSelectOptions = [
+  { value: "northwind", label: "Northwind", group: "Clients" },
+  { value: "contoso", label: "Contoso", group: "Clients" },
+  { value: "fabrikam", label: "Fabrikam", group: "Partners" },
+  { value: "initech", label: "Initech", group: "Partners" },
+  { value: "umbrella", label: "Umbrella", group: "Internal" },
+  { value: "acme", label: "Acme", group: "Internal" },
 ]
 
 const groupedSelectOptions = [
-  { value: "available", label: "Available", group: "Catalog" },
-  { value: "borrowed", label: "Borrowed", group: "Catalog" },
-  { value: "lost", label: "Lost", group: "Catalog" },
-  { value: "admin", label: "Administrator", group: "Access" },
-  { value: "member", label: "Member", group: "Access" },
+  { value: "active", label: "Active", group: "Status" },
+  { value: "pending", label: "Pending", group: "Status" },
+  { value: "archived", label: "Archived", group: "Status" },
+  { value: "admin", label: "Administrator", group: "Role" },
+  { value: "member", label: "Member", group: "Role" },
 ]
 
 const catalogTabs = [
@@ -225,13 +232,13 @@ function CatalogGroup({ children }: { children: React.ReactNode }) {
 }
 
 const chartTabItems = [
-  { value: "Available", label: "Available" },
-  { value: "Borrowed", label: "Borrowed" },
+  { value: "Created", label: "Created" },
+  { value: "Updated", label: "Updated" },
 ]
 
 function TabbedChartCard() {
-  const [category, setCategory] = React.useState("Available")
-  const color: AvailableChartColorsKeys = category === "Available" ? "emerald" : "blue"
+  const [category, setCategory] = React.useState("Created")
+  const color: AvailableChartColorsKeys = category === "Created" ? "emerald" : "blue"
   const footer = category + " over the last 7 days"
 
   return (
@@ -244,7 +251,7 @@ function TabbedChartCard() {
           label="Chart series"
         />
         <div className="p-4">
-          <div className="text-sm font-medium text-ink">Catalog activity</div>
+          <div className="text-sm font-medium text-ink">Activity</div>
           <LineChartSupport
             className="mt-4 h-32 text-xs"
             data={trend}
@@ -272,12 +279,12 @@ function LegendChartCard() {
   return (
     <Card>
       <CardBody>
-        <div className="text-sm font-medium text-ink">Catalog activity</div>
+        <div className="text-sm font-medium text-ink">Activity</div>
         <LineChartSupport
           className="mt-4 h-32 text-xs"
           data={trend}
           index="date"
-          categories={["Available", "Borrowed"]}
+          categories={["Created", "Updated"]}
           colors={legendChartColors}
           startEndOnly
           showYAxis={false}
@@ -291,11 +298,11 @@ function LegendChartCard() {
       <div className="flex items-center gap-4 border-x border-t border-line bg-surface px-4 py-2 text-xs text-ink-muted">
         <span className="flex items-center gap-1.5">
           <span className="size-2 rounded-full bg-emerald-500" />
-          Available
+          Created
         </span>
         <span className="flex items-center gap-1.5">
           <span className="size-2 rounded-full bg-sky-500" />
-          Borrowed
+          Updated
         </span>
       </div>
       <CardFooter className="text-xs text-ink-muted">Last 7 days</CardFooter>
@@ -322,9 +329,9 @@ const trackerData = Array.from({ length: 30 }, (_, index) => {
 })
 
 const segmentData = [
-  { title: "Available", percentage: 52, value: "52", color: "bg-emerald-500" },
-  { title: "Borrowed", percentage: 24, value: "24", color: "bg-sky-500" },
-  { title: "Lost", percentage: 10, value: "10", color: "bg-rose-600" },
+  { title: "Completed", percentage: 52, value: "52", color: "bg-emerald-500" },
+  { title: "In progress", percentage: 24, value: "24", color: "bg-sky-500" },
+  { title: "Blocked", percentage: 10, value: "10", color: "bg-rose-600" },
   { title: "Archived", percentage: 14, value: "14", color: "bg-subtle" },
 ]
 
@@ -383,7 +390,7 @@ function SegmentedMeterCard() {
           ))}
         </ul>
       </div>
-      <CardFooter className="text-xs text-ink-muted">128 books</CardFooter>
+      <CardFooter className="text-xs text-ink-muted">128 records</CardFooter>
     </Card>
   )
 }
@@ -459,7 +466,7 @@ function ContributionTrackerCard() {
   return (
     <Card>
       <CardBody>
-        <div className="text-sm font-medium text-ink">Reading activity</div>
+        <div className="text-sm font-medium text-ink">Activity</div>
         <ContributionTracker data={contributionData} className="mt-4" />
       </CardBody>
       <div className="flex items-center justify-end border-x border-t border-line bg-surface px-4 py-2">
@@ -471,16 +478,16 @@ function ContributionTrackerCard() {
 }
 
 const iconTabItems = [
-  { value: "catalog", label: "Catalog", icon: <BookOpen className="size-4" /> },
-  { value: "members", label: "Members", icon: <Users className="size-4" /> },
+  { value: "documents", label: "Documents", icon: <BookOpen className="size-4" /> },
+  { value: "people", label: "People", icon: <Users className="size-4" /> },
   { value: "settings", label: "Settings", icon: <Bolt className="size-4" /> },
 ]
 
 const overflowTabItems = [
   { value: "overview", label: "Overview" },
   { value: "activity", label: "Activity" },
-  { value: "members", label: "Members" },
-  { value: "catalog", label: "Catalog" },
+  { value: "people", label: "People" },
+  { value: "reports", label: "Reports" },
   { value: "settings", label: "Settings" },
   { value: "logs", label: "Logs" },
 ]
@@ -523,33 +530,30 @@ export function ComponentsPage() {
   const [commandOpen, setCommandOpen] = React.useState(false)
   const [confirmOpen, setConfirmOpen] = React.useState(false)
   const [navOpen, setNavOpen] = React.useState(false)
-  const [radio, setRadio] = React.useState("available")
+  const [radio, setRadio] = React.useState("active")
   const [pillTab, setPillTab] = React.useState("overview")
-  const [pillIconTab, setPillIconTab] = React.useState("catalog")
+  const [pillIconTab, setPillIconTab] = React.useState("documents")
   const [pillOverflowTab, setPillOverflowTab] = React.useState("overview")
-  const [iconTab, setIconTab] = React.useState("catalog")
+  const [iconTab, setIconTab] = React.useState("documents")
   const [overflowTab, setOverflowTab] = React.useState("overview")
-  const [iconSelect, setIconSelect] = React.useState("books")
-  const [dotSelect, setDotSelect] = React.useState("available")
-  const [groupSelect, setGroupSelect] = React.useState("available")
+  const [iconSelect, setIconSelect] = React.useState("documents")
+  const [dotSelect, setDotSelect] = React.useState("active")
+  const [groupSelect, setGroupSelect] = React.useState("active")
   const [filterValues, setFilterValues] = React.useState<string[]>(["active"])
   const [includeArchived, setIncludeArchived] = React.useState(true)
   const [includeLost, setIncludeLost] = React.useState(false)
   const [notifications, setNotifications] = React.useState(false)
-  const [catalogVisibility, setCatalogVisibility] = React.useState("public")
+  const [visibilityDemo, setVisibilityDemo] = React.useState("public")
   const [multiValues, setMultiValues] = React.useState<string[]>(["active", "pending"])
-  const [comboboxValue, setComboboxValue] = React.useState("name-of-the-wind")
-  const [multiCombobox, setMultiCombobox] = React.useState<string[]>([
-    "name-of-the-wind",
-    "sapiens",
-  ])
+  const [comboboxValue, setComboboxValue] = React.useState("northwind")
+  const [multiCombobox, setMultiCombobox] = React.useState<string[]>(["northwind", "acme"])
   const [searchField, setSearchField] = React.useState("")
 
   return (
     <PageLayout
       eyebrow="Design system"
       title="The building blocks."
-      description="Every primitive used across Shiori, grouped like settings. Each item names the component and shows the variant it owns."
+      description="Every primitive in the system, grouped like settings. Each item names the component and shows the variant it owns."
       tabs={
         <ResponsiveTabs
           items={catalogTabs.map((tab) => {
@@ -573,38 +577,38 @@ export function ComponentsPage() {
                   <CatalogItem
                     name="XS · 12px"
                     excerpt="Hints, pagination counts, and footer metadata.">
-                    <Text size="xs">The catalog keeps every edition in sync.</Text>
+                    <Text size="xs">The quick brown fox jumps over the lazy dog.</Text>
                   </CatalogItem>
                   <CatalogItem
                     name="SM · 13px"
                     excerpt="Table cells, menu items, and compact body copy.">
-                    <Text size="sm">The catalog keeps every edition in sync.</Text>
+                    <Text size="sm">The quick brown fox jumps over the lazy dog.</Text>
                   </CatalogItem>
                   <CatalogItem name="MD · 14px" excerpt="Default paragraphs and control text.">
-                    <Text size="md">The catalog keeps every edition in sync.</Text>
+                    <Text size="md">The quick brown fox jumps over the lazy dog.</Text>
                   </CatalogItem>
                   <CatalogItem name="LG · 16px" excerpt="Card titles and section headings.">
                     <Text size="lg" weight="semibold">
-                      The catalog keeps every edition in sync.
+                      The quick brown fox jumps over the lazy dog.
                     </Text>
                   </CatalogItem>
                   <CatalogItem
                     name="XL · 20px"
                     excerpt="Large values and short feature statements.">
                     <Text size="xl" weight="semibold">
-                      The catalog keeps every edition in sync.
+                      The quick brown fox jumps over the lazy dog.
                     </Text>
                   </CatalogItem>
                   <CatalogItem name="2XL · 24px" excerpt="Page titles and primary headings.">
                     <Text size="2xl" weight="semibold">
-                      The catalog keeps every edition in sync.
+                      The quick brown fox jumps over the lazy dog.
                     </Text>
                   </CatalogItem>
                   <CatalogItem
                     name="Link"
-                    excerpt="Inline links keep the body size and underline the label.">
+                    excerpt="Medium weight with a trailing arrow, no underline.">
                     <Text size="sm">
-                      Read the <TextLink href="#">catalog guide</TextLink> before editing a record.
+                      Read the <TextLink href="#">style guide</TextLink> before making changes.
                     </Text>
                   </CatalogItem>
                   <CatalogItem
@@ -625,7 +629,7 @@ export function ComponentsPage() {
             {active === "foundations" && (
               <Section
                 title="Avatars"
-                description="Avatars stand in for people or accounts. Groups overlap members and condense extras into a count.">
+                description="Avatars stand in for people or accounts. Groups overlap avatars and condense extras into a count.">
                 <CatalogGroup>
                   <CatalogItem
                     name="Avatar"
@@ -655,7 +659,7 @@ export function ComponentsPage() {
                   </CatalogItem>
                   <CatalogItem
                     name="Avatar group"
-                    excerpt="Overlapping members with a surface ring between each avatar.">
+                    excerpt="Overlapping avatars with a surface ring between each.">
                     <AvatarGroup max={4}>
                       <Avatar name="Ada Lovelace" />
                       <Avatar name="Grace Hopper" />
@@ -665,7 +669,7 @@ export function ComponentsPage() {
                   </CatalogItem>
                   <CatalogItem
                     name="Avatar with count"
-                    excerpt="Extra members collapse to a count beside the group.">
+                    excerpt="Extra avatars collapse to a count beside the group.">
                     <AvatarGroup max={3}>
                       <Avatar name="Ada Lovelace" />
                       <Avatar name="Grace Hopper" />
@@ -673,6 +677,15 @@ export function ComponentsPage() {
                       <Avatar name="Margaret Hamilton" />
                       <Avatar name="Radia Perlman" />
                     </AvatarGroup>
+                  </CatalogItem>
+                  <CatalogItem
+                    name="Icon tile"
+                    excerpt="Gives a single icon the same round footprint as an avatar.">
+                    <div className="flex items-center gap-3">
+                      <IconTile icon={Link2} />
+                      <IconTile icon={Users} />
+                      <IconTile icon={Bolt} />
+                    </div>
                   </CatalogItem>
                 </CatalogGroup>
               </Section>
@@ -686,9 +699,9 @@ export function ComponentsPage() {
                   <CatalogItem name="Page heading" excerpt="Used by pages and the docs reader.">
                     <Heading
                       size="page"
-                      label="Library"
-                      title="The catalog."
-                      excerpt="Every edition, borrower, and loan in one place."
+                      label="Workspace"
+                      title="The dashboard."
+                      excerpt="Everything your team needs, in one place."
                     />
                   </CatalogItem>
                   <CatalogItem
@@ -696,13 +709,13 @@ export function ComponentsPage() {
                     excerpt="Actions sit on the right and align to the bottom of the heading group.">
                     <Heading
                       size="page"
-                      label="Book"
-                      title="The Left Hand of Darkness"
-                      excerpt="Ursula K. Le Guin · 1969 · A science fiction novel about an envoy sent to a planet covered in ice, where the inhabitants have no fixed gender and the mission becomes a study in trust, politics, and survival."
+                      label="Project"
+                      title="Project Atlas"
+                      excerpt="A cross-functional initiative covering discovery, delivery, and launch across the next two quarters of the year."
                       actions={
                         <Button variant="ghost">
                           <ArrowLeft className="size-4" />
-                          Back to catalog
+                          Back to projects
                         </Button>
                       }
                     />
@@ -710,9 +723,9 @@ export function ComponentsPage() {
                   <CatalogItem name="Section heading" excerpt="Groups content inside a page.">
                     <Heading
                       size="section"
-                      label="Catalog"
+                      label="Workspace"
                       title="Recently added"
-                      excerpt="Books added in the last 30 days."
+                      excerpt="Items added in the last 30 days."
                     />
                   </CatalogItem>
                   <CatalogItem name="Sub heading" excerpt="A smaller heading for dense sections.">
@@ -808,7 +821,7 @@ export function ComponentsPage() {
                     excerpt="Renders as an anchor when the action navigates.">
                     <Button asChild>
                       <a href="#components">
-                        <Plus className="size-4" /> Open catalog
+                        <Plus className="size-4" /> Open workspace
                       </a>
                     </Button>
                   </CatalogItem>
@@ -825,35 +838,33 @@ export function ComponentsPage() {
                     <CatalogItem
                       name="Text field"
                       excerpt="Single-line input with a label and an optional hint.">
-                      <Field
-                        label="Book title"
-                        hint="Shown in the catalog and on the detail sheet.">
-                        <Input placeholder="The Left Hand of Darkness" />
+                      <Field label="Full name" hint="Shown on your profile and in activity.">
+                        <Input placeholder="Jane Cooper" />
                       </Field>
                     </CatalogItem>
                     <CatalogItem
                       name="Required field"
-                      excerpt="A red dot marks fields that must be completed.">
+                      excerpt="A red asterisk marks fields that must be completed.">
                       <Field
-                        label="Book title"
-                        hint="Required fields use a dot instead of an asterisk."
+                        label="Email"
+                        hint="Required fields are marked with a red asterisk."
                         required>
-                        <Input placeholder="The Left Hand of Darkness" required />
+                        <Input type="email" placeholder="jane@example.com" required />
                       </Field>
                     </CatalogItem>
                     <CatalogItem
                       name="Disabled field"
                       excerpt="The value stays readable while editing is blocked.">
-                      <Field label="ISBN">
-                        <Input placeholder="978-0-441-47812-5" disabled />
+                      <Field label="Account ID">
+                        <Input placeholder="ACC-2041" disabled />
                       </Field>
                     </CatalogItem>
                     <CatalogItem
                       name="Failed field"
                       excerpt="The error replaces the hint and switches the control to the error border.">
                       <div className="grid gap-4 sm:grid-cols-2">
-                        <Field label="ISBN" error="Enter a valid ISBN.">
-                          <Input defaultValue="978-0" />
+                        <Field label="Username" error="Use at least three characters.">
+                          <Input defaultValue="ab" />
                         </Field>
                         <Field label="Notes" error="Notes cannot exceed 500 characters.">
                           <Textarea defaultValue="A note that is too long." />
@@ -864,7 +875,7 @@ export function ComponentsPage() {
                       name="Input group"
                       excerpt="A field and its action share one border and one set of end radii.">
                       <GroupWrapper className="w-full max-w-md">
-                        <Input className="min-w-0 flex-1" placeholder="Search the catalog" />
+                        <Input className="min-w-0 flex-1" placeholder="Search records" />
                         <Button variant="secondary">Search</Button>
                       </GroupWrapper>
                     </CatalogItem>
@@ -876,7 +887,7 @@ export function ComponentsPage() {
                           <Input
                             type="search"
                             value={searchField}
-                            placeholder="Search the catalog"
+                            placeholder="Search records"
                             onChange={(event) => {
                               setSearchField(event.target.value)
                             }}
@@ -887,14 +898,14 @@ export function ComponentsPage() {
                         </Field>
                         <Field label="Copy reference">
                           <Input
-                            defaultValue="SH-2041"
+                            defaultValue="RF-2041"
                             trailingIcon={
                               <button
                                 type="button"
                                 aria-label="Copy reference"
                                 className="text-ink-muted transition-colors hover:text-ink"
                                 onClick={() => {
-                                  void navigator.clipboard.writeText("SH-2041")
+                                  void navigator.clipboard.writeText("RF-2041")
                                   toast({
                                     title: "Copied",
                                     description: "Reference copied to the clipboard.",
@@ -918,7 +929,7 @@ export function ComponentsPage() {
                     <CatalogItem
                       name="Textarea"
                       excerpt="Multi-line input for notes and longer descriptions.">
-                      <Field label="Notes" hint="Visible to administrators only.">
+                      <Field label="Notes" hint="Visible to editors only.">
                         <Textarea placeholder="Add a note about this record…" />
                       </Field>
                     </CatalogItem>
@@ -952,7 +963,7 @@ export function ComponentsPage() {
                     <CatalogItem
                       name="Select with icons"
                       excerpt="Options can carry a leading icon.">
-                      <Field label="Section">
+                      <Field label="Category">
                         <DropdownSelect
                           value={iconSelect}
                           onChange={setIconSelect}
@@ -996,22 +1007,22 @@ export function ComponentsPage() {
                     <CatalogItem
                       name="Combobox"
                       excerpt="A searchable picker for long lists; Enter chooses the first match.">
-                      <Field label="Book">
+                      <Field label="Record">
                         <Combobox
                           value={comboboxValue}
                           onChange={setComboboxValue}
-                          options={bookSelectOptions}
+                          options={recordSelectOptions}
                         />
                       </Field>
                     </CatalogItem>
                     <CatalogItem
                       name="Multi combobox"
                       excerpt="Search and toggle several values without closing the list.">
-                      <Field label="Books">
+                      <Field label="Records">
                         <MultiCombobox
                           value={multiCombobox}
                           onChange={setMultiCombobox}
-                          options={bookSelectOptions}
+                          options={recordSelectOptions}
                         />
                       </Field>
                     </CatalogItem>
@@ -1091,14 +1102,14 @@ export function ComponentsPage() {
                           checked={includeArchived}
                           onChange={setIncludeArchived}
                           title="Include archived"
-                          description="Show archived books in search results."
+                          description="Show archived items in search results."
                         />
                         <OptionCard
                           control="checkbox"
                           checked={includeLost}
                           onChange={setIncludeLost}
-                          title="Include lost"
-                          description="Keep lost copies visible in the catalog."
+                          title="Include deleted"
+                          description="Keep deleted items visible in the list."
                         />
                       </div>
                     </CatalogItem>
@@ -1110,35 +1121,35 @@ export function ComponentsPage() {
                         checked={notifications}
                         onChange={setNotifications}
                         title="Email notifications"
-                        description="Send a digest when a loan is due."
+                        description="Send a digest when items change."
                       />
                     </CatalogItem>
                     <CatalogItem
                       name="Radio cards"
                       excerpt="Each container selects its option inside a radio group.">
                       <RadioGroup
-                        value={catalogVisibility}
-                        onValueChange={setCatalogVisibility}
+                        value={visibilityDemo}
+                        onValueChange={setVisibilityDemo}
                         className="w-full space-y-2">
                         <OptionCard
                           control="radio"
                           value="public"
-                          checked={catalogVisibility === "public"}
+                          checked={visibilityDemo === "public"}
                           onChange={() => {
-                            return setCatalogVisibility("public")
+                            return setVisibilityDemo("public")
                           }}
                           title="Public"
-                          description="Anyone with access can view the catalog."
+                          description="Anyone with access can view the workspace."
                         />
                         <OptionCard
                           control="radio"
                           value="restricted"
-                          checked={catalogVisibility === "restricted"}
+                          checked={visibilityDemo === "restricted"}
                           onChange={() => {
-                            return setCatalogVisibility("restricted")
+                            return setVisibilityDemo("restricted")
                           }}
                           title="Restricted"
-                          description="Only administrators can open the catalog."
+                          description="Only administrators can open the workspace."
                         />
                       </RadioGroup>
                     </CatalogItem>
@@ -1150,8 +1161,8 @@ export function ComponentsPage() {
                   description="React Hook Form validates fields, renders inline errors, and drives the submit state.">
                   <CatalogGroup>
                     <CatalogItem
-                      name="Book form"
-                      excerpt="Required fields, pattern checks, and errors wired through Field.">
+                      name="Complex form"
+                      excerpt="Text, combobox, select, multi-select, radio cards, textarea, and switch, each with inline errors.">
                       <ValidatedFormExample />
                     </CatalogItem>
                   </CatalogGroup>
@@ -1199,19 +1210,97 @@ export function ComponentsPage() {
 
             {active === "display" && (
               <Section
-                title="States and loading"
-                description="Status badges translate book states, and skeletons hold the layout while data loads.">
+                title="Details"
+                description="Label and value pairs for data detail views. Use rows for long values, or a grid for compact metadata.">
                 <CatalogGroup>
                   <CatalogItem
-                    name="Status badge"
-                    excerpt="One mapping for every book status, with an optional dot style.">
-                    <div className="flex flex-wrap gap-2">
-                      <StatusBadge status="available" />
-                      <StatusBadge status="borrowed" />
-                      <StatusBadge status="lost" />
-                      <StatusBadge status="archived" />
-                    </div>
+                    name="Info list"
+                    excerpt="A definition list with a muted label column and dividers between rows.">
+                    <InfoList className="max-w-md">
+                      <InfoListItem label="Reference">PRJ-2041</InfoListItem>
+                      <InfoListItem label="Owner">Avery Chen</InfoListItem>
+                      <InfoListItem label="Status">
+                        <Badge variant="success" type="dot">
+                          Active
+                        </Badge>
+                      </InfoListItem>
+                      <InfoListItem label="Website">
+                        <TextLink href="#">example.com</TextLink>
+                      </InfoListItem>
+                    </InfoList>
                   </CatalogItem>
+                  <CatalogItem
+                    name="Info grid"
+                    excerpt="Two columns with the label above each value, for short metadata that should scan quickly.">
+                    <InfoList layout="grid">
+                      <InfoListItem label="Reference">PRJ-2041</InfoListItem>
+                      <InfoListItem label="Status">
+                        <Badge variant="success" type="dot">
+                          Active
+                        </Badge>
+                      </InfoListItem>
+                      <InfoListItem label="Owner">Avery Chen</InfoListItem>
+                      <InfoListItem label="Created">Nov 12, 2026</InfoListItem>
+                      <InfoListItem label="Team">Design</InfoListItem>
+                      <InfoListItem label="Priority">High</InfoListItem>
+                    </InfoList>
+                  </CatalogItem>
+                  <CatalogItem
+                    name="Three columns"
+                    excerpt="The grid adds a third column on large screens, then falls back to two on small screens.">
+                    <InfoList layout="grid" columns={3}>
+                      <InfoListItem label="Reference">PRJ-2041</InfoListItem>
+                      <InfoListItem label="Owner">Avery Chen</InfoListItem>
+                      <InfoListItem label="Status">
+                        <Badge variant="success" type="dot">
+                          Active
+                        </Badge>
+                      </InfoListItem>
+                      <InfoListItem label="Team">Design</InfoListItem>
+                      <InfoListItem label="Created">Nov 12, 2026</InfoListItem>
+                      <InfoListItem label="Priority">High</InfoListItem>
+                    </InfoList>
+                  </CatalogItem>
+                  <CatalogItem
+                    name="Without dividers"
+                    excerpt="Drop the borders when the list already sits inside a divided block.">
+                    <InfoList divided={false} className="max-w-md">
+                      <InfoListItem label="Reference">PRJ-2041</InfoListItem>
+                      <InfoListItem label="Owner">Avery Chen</InfoListItem>
+                      <InfoListItem label="Status">
+                        <Badge variant="success" type="dot">
+                          Active
+                        </Badge>
+                      </InfoListItem>
+                    </InfoList>
+                  </CatalogItem>
+                  <CatalogItem
+                    name="In a card"
+                    excerpt="The list inherits the card surface; the footer keeps the last update or an action.">
+                    <Card>
+                      <CardBody>
+                        <InfoList>
+                          <InfoListItem label="Reference">PRJ-2041</InfoListItem>
+                          <InfoListItem label="Created">Nov 12, 2026</InfoListItem>
+                          <InfoListItem label="Owner">Avery Chen</InfoListItem>
+                          <InfoListItem label="Description">
+                            A cross-functional initiative covering discovery, delivery, and launch.
+                          </InfoListItem>
+                        </InfoList>
+                      </CardBody>
+                      <CardFooter className="flex items-center justify-between text-xs text-ink-muted">
+                        <span>Updated 3 days ago</span>
+                        <TextLink href="#">View history</TextLink>
+                      </CardFooter>
+                    </Card>
+                  </CatalogItem>
+                </CatalogGroup>
+              </Section>
+            )}
+
+            {active === "display" && (
+              <Section title="Loading" description="Skeletons hold the layout while content loads.">
+                <CatalogGroup>
                   <CatalogItem
                     name="Skeleton"
                     excerpt="Muted blocks that keep the page from jumping while content loads.">
@@ -1332,13 +1421,13 @@ export function ComponentsPage() {
                       name="Basic tree"
                       excerpt="Parents expand in place; leaves stay as plain rows.">
                       <div className="w-full max-w-64">
-                        <TreeMenu aria-label="Catalog tree" defaultOpen={["catalog"]}>
-                          <TreeMenuItem value="catalog" label="Catalog">
-                            <TreeMenuItem value="books" label="Books" />
-                            <TreeMenuItem value="authors" label="Authors" />
-                            <TreeMenuItem value="genres" label="Genres" />
+                        <TreeMenu aria-label="Workspace tree" defaultOpen={["workspace"]}>
+                          <TreeMenuItem value="workspace" label="Workspace">
+                            <TreeMenuItem value="documents" label="Documents" />
+                            <TreeMenuItem value="templates" label="Templates" />
+                            <TreeMenuItem value="tags" label="Tags" />
                           </TreeMenuItem>
-                          <TreeMenuItem value="members" label="Members" />
+                          <TreeMenuItem value="people" label="People" />
                           <TreeMenuItem value="settings" label="Settings" />
                         </TreeMenu>
                       </div>
@@ -1347,17 +1436,17 @@ export function ComponentsPage() {
                       name="With icons"
                       excerpt="A leading icon makes each branch easier to scan.">
                       <div className="w-full max-w-64">
-                        <TreeMenu aria-label="Icon tree" defaultOpen={["catalog"]}>
+                        <TreeMenu aria-label="Icon tree" defaultOpen={["workspace"]}>
                           <TreeMenuItem
-                            value="catalog"
-                            label="Catalog"
+                            value="workspace"
+                            label="Workspace"
                             icon={<BookOpen className="size-4" />}>
-                            <TreeMenuItem value="books" label="Books" />
-                            <TreeMenuItem value="authors" label="Authors" />
+                            <TreeMenuItem value="documents" label="Documents" />
+                            <TreeMenuItem value="templates" label="Templates" />
                           </TreeMenuItem>
                           <TreeMenuItem
-                            value="members"
-                            label="Members"
+                            value="people"
+                            label="People"
                             icon={<Users className="size-4" />}
                           />
                           <TreeMenuItem
@@ -1372,25 +1461,25 @@ export function ComponentsPage() {
                       name="With badge counts"
                       excerpt="Counts sit at the end of a row and follow the same badge component.">
                       <div className="w-full max-w-64">
-                        <TreeMenu aria-label="Badge tree" defaultOpen={["catalog"]}>
+                        <TreeMenu aria-label="Badge tree" defaultOpen={["workspace"]}>
                           <TreeMenuItem
-                            value="catalog"
-                            label="Catalog"
+                            value="workspace"
+                            label="Workspace"
                             icon={<BookOpen className="size-4" />}
                             badge={24}>
-                            <TreeMenuItem value="books" label="Books" badge={24} />
-                            <TreeMenuItem value="authors" label="Authors" badge={8} />
-                            <TreeMenuItem value="genres" label="Genres" badge={12} />
+                            <TreeMenuItem value="documents" label="Documents" badge={24} />
+                            <TreeMenuItem value="templates" label="Templates" badge={8} />
+                            <TreeMenuItem value="tags" label="Tags" badge={12} />
                           </TreeMenuItem>
                           <TreeMenuItem
-                            value="members"
-                            label="Members"
+                            value="people"
+                            label="People"
                             icon={<Users className="size-4" />}
                             badge={5}
                           />
                           <TreeMenuItem
-                            value="overdue"
-                            label="Late returns"
+                            value="review"
+                            label="Needs review"
                             icon={<Tag className="size-4" />}
                             badge={3}
                           />
@@ -1403,10 +1492,10 @@ export function ComponentsPage() {
                       <div className="w-full max-w-64">
                         <TreeMenu
                           aria-label="Default open tree"
-                          defaultOpen={["catalog", "fiction"]}>
+                          defaultOpen={["workspace", "projects"]}>
                           <TreeMenuItem
-                            value="catalog"
-                            label="Catalog"
+                            value="workspace"
+                            label="Workspace"
                             icon={<BookOpen className="size-4" />}>
                             <TreeMenuItem value="fiction" label="Fiction">
                               <TreeMenuItem value="fantasy" label="Fantasy" />
@@ -1415,8 +1504,8 @@ export function ComponentsPage() {
                             <TreeMenuItem value="non-fiction" label="Non-fiction" />
                           </TreeMenuItem>
                           <TreeMenuItem
-                            value="members"
-                            label="Members"
+                            value="people"
+                            label="People"
                             icon={<Users className="size-4" />}
                           />
                         </TreeMenu>
@@ -1428,10 +1517,10 @@ export function ComponentsPage() {
                       <div className="w-full max-w-64">
                         <TreeMenu
                           aria-label="Multiple open tree"
-                          defaultOpen={["catalog", "fiction"]}>
-                          <TreeMenuItem value="catalog" label="Catalog">
-                            <TreeMenuItem value="books" label="Books" />
-                            <TreeMenuItem value="authors" label="Authors" />
+                          defaultOpen={["workspace", "projects"]}>
+                          <TreeMenuItem value="workspace" label="Workspace">
+                            <TreeMenuItem value="documents" label="Documents" />
+                            <TreeMenuItem value="templates" label="Templates" />
                           </TreeMenuItem>
                           <TreeMenuItem value="fiction" label="Fiction">
                             <TreeMenuItem value="fantasy" label="Fantasy" />
@@ -1448,12 +1537,12 @@ export function ComponentsPage() {
                         <TreeMenu
                           aria-label="Single open tree"
                           type="single"
-                          defaultOpen={["catalog"]}>
-                          <TreeMenuItem value="catalog" label="Catalog">
-                            <TreeMenuItem value="books" label="Books" />
-                            <TreeMenuItem value="authors" label="Authors" />
+                          defaultOpen={["workspace"]}>
+                          <TreeMenuItem value="workspace" label="Workspace">
+                            <TreeMenuItem value="documents" label="Documents" />
+                            <TreeMenuItem value="templates" label="Templates" />
                           </TreeMenuItem>
-                          <TreeMenuItem value="members" label="Members">
+                          <TreeMenuItem value="people" label="People">
                             <TreeMenuItem value="active" label="Active" />
                             <TreeMenuItem value="invited" label="Invited" />
                           </TreeMenuItem>
@@ -1470,23 +1559,23 @@ export function ComponentsPage() {
                       <div className="w-full max-w-64">
                         <TreeMenu
                           aria-label="Combined tree"
-                          activeValue="authors"
-                          defaultOpen={["catalog", "fiction"]}>
+                          activeValue="templates"
+                          defaultOpen={["workspace", "projects"]}>
                           <TreeMenuItem
-                            value="catalog"
-                            label="Catalog"
+                            value="workspace"
+                            label="Workspace"
                             icon={<BookOpen className="size-4" />}
                             badge={24}>
-                            <TreeMenuItem value="books" label="Books" badge={24} />
-                            <TreeMenuItem value="authors" label="Authors" badge={8} />
-                            <TreeMenuItem value="fiction" label="Fiction" badge={6}>
-                              <TreeMenuItem value="fantasy" label="Fantasy" badge={3} />
-                              <TreeMenuItem value="mystery" label="Mystery" badge={3} />
+                            <TreeMenuItem value="documents" label="Documents" badge={24} />
+                            <TreeMenuItem value="templates" label="Templates" badge={8} />
+                            <TreeMenuItem value="projects" label="Projects" badge={6}>
+                              <TreeMenuItem value="design" label="Design" badge={3} />
+                              <TreeMenuItem value="engineering" label="Engineering" badge={3} />
                             </TreeMenuItem>
                           </TreeMenuItem>
                           <TreeMenuItem
-                            value="members"
-                            label="Members"
+                            value="people"
+                            label="People"
                             icon={<Users className="size-4" />}
                             badge={5}
                           />
@@ -1524,7 +1613,7 @@ export function ComponentsPage() {
                     excerpt="The standard card surface. Every card closes with a footer.">
                     <Card>
                       <CardBody>
-                        <h3 className="font-medium text-ink">Catalog summary</h3>
+                        <h3 className="font-medium text-ink">Summary</h3>
                         <p className="mt-1 text-sm leading-6 text-ink-muted">
                           The body carries the main content and the footer keeps structure at the
                           edge.
@@ -1532,9 +1621,7 @@ export function ComponentsPage() {
                       </CardBody>
                       <CardFooter className="flex items-center justify-between text-xs text-ink-muted">
                         <span>Updated today</span>
-                        <Button variant="ghost" size="sm">
-                          Review
-                        </Button>
+                        <TextLink href="#">Review</TextLink>
                       </CardFooter>
                     </Card>
                   </CatalogItem>
@@ -1558,8 +1645,8 @@ export function ComponentsPage() {
                   <CatalogItem
                     name="Warning"
                     excerpt="Signals a change that may affect other records.">
-                    <Alert tone="warning" title="Check the collection">
-                      This action may affect borrowed books.
+                    <Alert tone="warning" title="Review required">
+                      This action may affect other records.
                     </Alert>
                   </CatalogItem>
                   <CatalogItem name="Error" excerpt="Explains a failed request or blocked action.">
@@ -1577,13 +1664,13 @@ export function ComponentsPage() {
                   <CatalogItem name="Empty" excerpt="No data yet, with a clear next action.">
                     <EmptyState
                       icon={Inbox}
-                      title="No books yet"
-                      description="Add the first book to start the catalog."
+                      title="No records yet"
+                      description="Create the first record to get started."
                     />
                   </CatalogItem>
                   <CatalogItem name="Error" excerpt="A failed request with a recovery action.">
                     <ErrorState
-                      description="The catalog could not be loaded. Check your connection and try again."
+                      description="The data could not be loaded. Check your connection and try again."
                       action={<Button variant="secondary">Retry</Button>}
                     />
                   </CatalogItem>
@@ -1592,7 +1679,7 @@ export function ComponentsPage() {
                       icon={FileQuestion}
                       title="Page not found"
                       description="The page you are looking for does not exist or has moved."
-                      actions={<Button variant="secondary">Back to catalog</Button>}
+                      actions={<Button variant="secondary">Go back</Button>}
                     />
                   </CatalogItem>
                   <CatalogItem
@@ -1601,7 +1688,7 @@ export function ComponentsPage() {
                     <StateMessage
                       icon={ShieldX}
                       tone="warning"
-                      title="Administrator access required"
+                      title="Access required"
                       description="Your account does not have permission to view this page."
                     />
                   </CatalogItem>
@@ -1637,30 +1724,30 @@ export function ComponentsPage() {
                           }}>
                           <div className="min-h-0 flex-1 space-y-4 overflow-y-auto pr-1">
                             <Field label="Title" required>
-                              <Input placeholder="The Name of the Wind" />
+                              <Input placeholder="Website redesign" />
                             </Field>
                             <div className="grid gap-4 sm:grid-cols-2">
-                              <Field label="Author" required>
-                                <Input placeholder="Patrick Rothfuss" />
+                              <Field label="Owner" required>
+                                <Input placeholder="Avery Chen" />
                               </Field>
-                              <Field label="ISBN">
-                                <Input placeholder="9780756404741" />
-                              </Field>
-                            </div>
-                            <div className="grid gap-4 sm:grid-cols-2">
-                              <Field label="Publisher">
-                                <Input placeholder="DAW Books" />
-                              </Field>
-                              <Field label="Published year">
-                                <Input type="number" placeholder="2007" />
+                              <Field label="Reference">
+                                <Input placeholder="PRJ-1234" />
                               </Field>
                             </div>
                             <div className="grid gap-4 sm:grid-cols-2">
-                              <Field label="Language">
-                                <Input placeholder="English" />
+                              <Field label="Team">
+                                <Input placeholder="Design" />
                               </Field>
-                              <Field label="Shelf location">
-                                <Input placeholder="A-12" />
+                              <Field label="Start year">
+                                <Input type="number" placeholder="2026" />
+                              </Field>
+                            </div>
+                            <div className="grid gap-4 sm:grid-cols-2">
+                              <Field label="Region">
+                                <Input placeholder="North America" />
+                              </Field>
+                              <Field label="Priority">
+                                <Input placeholder="High" />
                               </Field>
                             </div>
                             <div className="grid gap-4 sm:grid-cols-2">
@@ -1671,15 +1758,12 @@ export function ComponentsPage() {
                                   options={statusOptions}
                                 />
                               </Field>
-                              <Field label="Edition">
-                                <Input placeholder="First edition" />
+                              <Field label="Type">
+                                <Input placeholder="Internal" />
                               </Field>
                             </div>
                             <Field label="Notes">
-                              <Textarea
-                                rows={3}
-                                placeholder="Condition, edition, or shelf notes."
-                              />
+                              <Textarea rows={3} placeholder="Context, goals, or constraints." />
                             </Field>
                           </div>
                           <DialogFooter>
@@ -1688,7 +1772,7 @@ export function ComponentsPage() {
                             </Button>
                             <Button type="submit">
                               <ArrowUpRight className="size-4" />
-                              Save book
+                              Save project
                             </Button>
                           </DialogFooter>
                         </form>
@@ -1713,7 +1797,7 @@ export function ComponentsPage() {
                         <React.Fragment>
                           <span className="block font-medium text-ink">Delete this record?</span>
                           <span className="mt-1 block">
-                            This removes it from the catalog and cannot be undone.
+                            This removes it permanently and cannot be undone.
                           </span>
                         </React.Fragment>
                       }
@@ -1722,7 +1806,7 @@ export function ComponentsPage() {
                       onConfirm={() => {
                         return toast({
                           title: "Record deleted",
-                          description: "The demo record was removed from the catalog.",
+                          description: "The demo record was removed from the list.",
                           tone: "success",
                         })
                       }}
@@ -1737,11 +1821,11 @@ export function ComponentsPage() {
                       </DrawerTrigger>
                       <DrawerContent>
                         <DrawerHeader>
-                          <DrawerTitle>Book details</DrawerTitle>
+                          <DrawerTitle>Record details</DrawerTitle>
                         </DrawerHeader>
                         <DrawerBody>
                           <p className="text-sm text-ink-muted">
-                            Sheets are used for book and account detail edits.
+                            Sheets are used for record and account detail edits.
                           </p>
                         </DrawerBody>
                         <DrawerFooter>
@@ -1778,7 +1862,7 @@ export function ComponentsPage() {
                           </Button>
                         </div>
                         <nav className="space-y-1">
-                          {["Overview", "Books", "Components"].map((item) => (
+                          {["Overview", "Projects", "Components"].map((item) => (
                             <button
                               key={item}
                               type="button"
@@ -1801,8 +1885,8 @@ export function ComponentsPage() {
                         variant="secondary"
                         onClick={() => {
                           return toast({
-                            title: "Book added",
-                            description: "The catalog has been refreshed.",
+                            title: "Record added",
+                            description: "The list has been refreshed.",
                             tone: "success",
                           })
                         }}>
@@ -1825,8 +1909,8 @@ export function ComponentsPage() {
                         variant="secondary"
                         onClick={() => {
                           return toast({
-                            title: "Borrow limit reached",
-                            description: "Return a book before borrowing another.",
+                            title: "Limit reached",
+                            description: "Remove an item before adding another.",
                             tone: "warning",
                           })
                         }}>
@@ -1837,7 +1921,7 @@ export function ComponentsPage() {
                         variant="secondary"
                         onClick={() => {
                           return toast({
-                            title: "Could not save book",
+                            title: "Could not save record",
                             description: "The connection was interrupted. Try again.",
                             tone: "error",
                           })
@@ -1864,7 +1948,7 @@ export function ComponentsPage() {
                       <DropdownMenuContent align="start">
                         <DropdownMenuLabel>Actions</DropdownMenuLabel>
                         <DropdownMenuItem icon={<Pencil className="size-4" />}>
-                          Edit book
+                          Edit record
                         </DropdownMenuItem>
                         <DropdownMenuItem icon={<Copy className="size-4" />}>
                           Duplicate
@@ -1877,26 +1961,26 @@ export function ComponentsPage() {
                             return undefined
                           }}
                           icon={<Bell className="size-4" />}>
-                          Notify members
+                          Notify people
                         </DropdownMenuCheckboxItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuRadioGroup value={radio} onValueChange={setRadio}>
                           <DropdownMenuRadioItem
-                            value="available"
+                            value="active"
                             iconType="none"
                             icon={<span className="size-1.5 rounded-full bg-emerald-500" />}>
-                            Available
+                            Active
                           </DropdownMenuRadioItem>
                           <DropdownMenuRadioItem
-                            value="borrowed"
+                            value="pending"
                             iconType="none"
                             icon={<span className="size-1.5 rounded-full bg-sky-500" />}>
-                            Borrowed
+                            Pending
                           </DropdownMenuRadioItem>
                         </DropdownMenuRadioGroup>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem icon={<Trash2 className="size-4" />} tone="danger">
-                          Delete book
+                          Delete record
                         </DropdownMenuItem>
                         <DropdownMenuFooter>Actions apply to the selected row</DropdownMenuFooter>
                       </DropdownMenuContent>
@@ -1916,18 +2000,12 @@ export function ComponentsPage() {
                       id="component-popover"
                       content={
                         <div className="space-y-1">
-                          <p className="text-sm font-medium text-ink">The Left Hand of Darkness</p>
-                          <p className="text-xs text-ink-muted">Ursula K. Le Guin · 1969</p>
+                          <p className="text-sm font-medium text-ink">Project Atlas</p>
+                          <p className="text-xs text-ink-muted">Avery Chen · 2026</p>
                         </div>
                       }
-                      footer={<span>Available in the catalog</span>}>
-                      <TextLink
-                        href="#"
-                        onClick={(event) => {
-                          event.preventDefault()
-                        }}>
-                        The Left Hand of Darkness
-                      </TextLink>
+                      footer={<TextLink href="#">Open in workspace</TextLink>}>
+                      <Avatar name="Avery Chen" tabIndex={0} aria-label="Avery Chen" />
                     </HoverPopover>
                   </CatalogItem>
                 </CatalogGroup>
@@ -2041,12 +2119,12 @@ export function ComponentsPage() {
                     name="Chart card"
                     excerpt="Title, value, and a line chart composed as one block.">
                     <MediaChartCard
-                      title="Catalog activity"
+                      title="Activity"
                       value="42"
                       previous="38"
                       footer={<span>Last 7 days</span>}
                       data={trend}
-                      categories={["Available", "Borrowed"]}
+                      categories={["Created", "Updated"]}
                     />
                   </CatalogItem>
                   <CatalogItem
@@ -2071,7 +2149,7 @@ export function ComponentsPage() {
                     excerpt="A value, an optional delta, and a footer for the time range or hint.">
                     <div className="grid w-full gap-4 sm:grid-cols-2">
                       <StatTile
-                        label="Books"
+                        label="Records"
                         value="128"
                         delta="+12"
                         tone="positive"
@@ -2079,7 +2157,7 @@ export function ComponentsPage() {
                         footer="Added in the last 30 days"
                       />
                       <StatTile
-                        label="Late returns"
+                        label="Needs review"
                         value="3"
                         delta="+2"
                         tone="negative"

@@ -6,12 +6,13 @@ description: Form primitives, loading, empty, error, and toast patterns.
 
 ## Forms
 
-- Use `Field` for the label, hint, and error row.
+- Use `Field` for the label, hint, and error row. Required fields show a red asterisk after the label.
 - Use the shared `Input`, `Textarea`, `Switch`, and `DropdownSelect` primitives.
 - Validate on the server; show the returned message in the form.
 - Disable the submit button while a mutation is pending and use `isLoading`/`loadingText`.
 - Use `React.useState` for simple forms and `react-hook-form` when fields need rules; send a typed payload to the API client.
-- Set `error` on `Field`; inputs and textareas read the field state, switch to the error border, and link the message with `aria-describedby`.
+- Set `error` on `Field`; inputs, textareas, selects, comboboxes, and multi-selects read the field state, switch to the error border, and link the message with `aria-describedby`.
+- Use `Field group` around radio groups or any field with several controls, so the label does not forward clicks to one control.
 - Textareas always span the full row in a field grid, whether wrapped in `Field` or placed directly.
 - Wrap an input and its action in `GroupWrapper` to share one border and a single set of end radii.
 
@@ -24,13 +25,13 @@ const {
   register,
   handleSubmit,
   formState: { errors },
-} = useForm<BookFormValues>()
+} = useForm<ProjectFormValues>()
 
-<Field label="ISBN" required error={errors.isbn?.message}>
+<Field label="Reference" required error={errors.reference?.message}>
   <Input
-    {...register("isbn", {
-      required: "Enter an ISBN.",
-      pattern: { value: /^\d{10}$|^\d{13}$/, message: "Use 10 or 13 digits." },
+    {...register("reference", {
+      required: "Enter a reference.",
+      pattern: { value: /^PRJ-\d{4}$/, message: "Use the format PRJ-1234." },
     })}
   />
 </Field>
@@ -114,7 +115,7 @@ Every list and table has an empty state. Every query that can fail renders an er
 Use `useToast` for short confirmations and failures:
 
 ```ts
-toast({ title: "Book saved", description: "The catalog was updated.", tone: "success" })
+toast({ title: "Project saved", description: "The list was updated.", tone: "success" })
 ```
 
 Use a toast for an action the user just performed, and an inline state for content the page could not load. Authentication failures (sign in, setup) use toasts; alerts are reserved for persistent inline states.

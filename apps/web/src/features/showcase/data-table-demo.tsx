@@ -8,7 +8,7 @@ import type { DataTableColumn } from "@/components/tables/types"
 import { useToast } from "@/hooks/use-toast"
 
 type DemoStatus = "active" | "pending" | "archived"
-type DemoRole = "Admin" | "Reviewer" | "Member"
+type DemoRole = "Admin" | "Editor" | "Viewer"
 
 interface DemoRow {
   id: string
@@ -19,29 +19,11 @@ interface DemoRow {
 }
 
 const rows: DemoRow[] = [
-  { id: "1", name: "Ada Lovelace", email: "ada@example.com", role: "Admin", status: "active" },
-  { id: "2", name: "Grace Hopper", email: "grace@example.com", role: "Reviewer", status: "active" },
-  {
-    id: "3",
-    name: "Katherine Johnson",
-    email: "katherine@example.com",
-    role: "Member",
-    status: "pending",
-  },
-  {
-    id: "4",
-    name: "Margaret Hamilton",
-    email: "margaret@example.com",
-    role: "Admin",
-    status: "active",
-  },
-  {
-    id: "5",
-    name: "Radia Perlman",
-    email: "radia@example.com",
-    role: "Member",
-    status: "archived",
-  },
+  { id: "1", name: "Avery Chen", email: "avery@example.com", role: "Admin", status: "active" },
+  { id: "2", name: "Jordan Blake", email: "jordan@example.com", role: "Editor", status: "active" },
+  { id: "3", name: "Riley Park", email: "riley@example.com", role: "Viewer", status: "pending" },
+  { id: "4", name: "Sam Rivera", email: "sam@example.com", role: "Admin", status: "active" },
+  { id: "5", name: "Casey Morgan", email: "casey@example.com", role: "Viewer", status: "archived" },
 ]
 
 const statusOptions = [
@@ -65,7 +47,7 @@ const statusLabel: Record<DemoStatus, string> = {
 const columns: DataTableColumn<DemoRow>[] = [
   {
     id: "name",
-    header: "Member",
+    header: "Name",
     sortable: true,
     cell: (row) => (
       <div className="flex items-center gap-3">
@@ -145,7 +127,7 @@ export function DataTableDemo() {
       }}
       loading={false}
       search={search}
-      searchPlaceholder="Search member or email…"
+      searchPlaceholder="Search name or email…"
       onSearchChange={(value) => {
         setSearch(value)
         setPage(0)
@@ -201,7 +183,7 @@ export function DataTableDemo() {
             })
           }}>
           <Plus className="size-4" />
-          Add member
+          Add person
         </Button>
       }
       bulkActions={[
@@ -218,7 +200,7 @@ export function DataTableDemo() {
           },
         },
       ]}
-      emptyTitle="No members found"
+      emptyTitle="No people found"
       emptyDescription="Try changing the filters or clearing the search."
     />
   )

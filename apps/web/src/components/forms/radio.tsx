@@ -2,9 +2,23 @@ import * as RadioGroupPrimitives from "@radix-ui/react-radio-group"
 import { Check } from "lucide-react"
 import * as React from "react"
 
+import { useFieldState } from "@/components/forms/field"
 import { cn } from "@/lib/format"
 
-export const RadioGroup = RadioGroupPrimitives.Root
+export function RadioGroup({
+  className,
+  ...props
+}: React.ComponentProps<typeof RadioGroupPrimitives.Root>) {
+  const field = useFieldState()
+  return (
+    <RadioGroupPrimitives.Root
+      className={className}
+      aria-invalid={field?.invalid ? true : undefined}
+      aria-describedby={field?.errorId}
+      {...props}
+    />
+  )
+}
 
 export function RadioItem({
   className,

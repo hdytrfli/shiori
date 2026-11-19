@@ -31,6 +31,7 @@ Cards are built from three parts, and each part owns its own paint.
 - Cards that contain a table or a tab rail use `CardBody className="p-0"` and let the content be full-bleed.
 - A section between the body and footer uses `border-x border-t border-line bg-surface`, so the enclosure stays continuous.
 - Every card closes with a footer.
+- Footer navigation such as “View all” or “View history” uses `TextLink`; reserve `Button` for actions that change state.
 
 ## Sections
 

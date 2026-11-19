@@ -28,7 +28,7 @@ export type AvatarStatus = NonNullable<VariantProps<typeof avatarBadge>["status"
 const avatarGroup = tv({
   slots: {
     root: "flex items-center gap-2",
-    stack: "flex items-center -space-x-4",
+    stack: "flex items-center -space-x-3",
     item: "inline-flex rounded-full ring-2 ring-surface",
     overflow: "text-sm font-medium text-ink-muted",
   },
@@ -49,15 +49,16 @@ export function Avatar({
   name,
   src,
   className,
-}: {
+  ref,
+  ...props
+}: React.ComponentProps<"span"> & {
   name: string
   src?: string
-  className?: string
 }) {
   const [failed, setFailed] = React.useState(false)
 
   return (
-    <span title={name} className={avatar({ class: className })}>
+    <span ref={ref} title={name} className={avatar({ class: className })} {...props}>
       {src && !failed ? (
         <img
           src={src}

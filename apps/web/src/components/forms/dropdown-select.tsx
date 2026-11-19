@@ -2,6 +2,7 @@ import { ChevronDown } from "lucide-react"
 import * as React from "react"
 
 import { Button } from "@/components/controls/button"
+import { useFieldState } from "@/components/forms/field"
 import {
   DropdownMenu,
   DropdownMenuFooter,
@@ -24,6 +25,8 @@ export function DropdownSelect<T extends string>({
   options: Array<{ value: T; label: string; icon?: React.ReactNode; group?: string }>
   className?: string
 }) {
+  const field = useFieldState()
+  const invalid = field?.invalid ?? false
   const selected = options.find((option) => {
     return option.value === value
   })
@@ -32,8 +35,11 @@ export function DropdownSelect<T extends string>({
       <DropdownMenuTrigger asChild>
         <Button
           variant="secondary"
+          aria-invalid={invalid ? true : undefined}
+          aria-describedby={field?.errorId}
           className={cn(
             "w-full justify-between font-normal focus-visible:border-subtle",
+            { "border-rose-600": invalid },
             className,
           )}>
           <span className="flex min-w-0 items-center gap-2">

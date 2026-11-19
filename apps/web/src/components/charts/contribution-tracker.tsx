@@ -15,10 +15,10 @@ const contributionTracker = tv({
 
 const levelClasses = [
   "bg-surface-muted",
-  "bg-emerald-200",
-  "bg-emerald-300",
-  "bg-emerald-400",
-  "bg-emerald-500",
+  "bg-emerald-200 dark:bg-emerald-900",
+  "bg-emerald-300 dark:bg-emerald-800",
+  "bg-emerald-400 dark:bg-emerald-700",
+  "bg-emerald-500 dark:bg-emerald-600",
 ]
 
 function levelFor(count: number, max: number): number {

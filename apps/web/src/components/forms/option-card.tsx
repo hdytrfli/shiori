@@ -53,7 +53,12 @@ export function OptionCard({
   }
 
   return (
-    <div className={styles} onClick={activate}>
+    <div
+      className={styles}
+      onClick={(event) => {
+        event.stopPropagation()
+        activate()
+      }}>
       <div className="min-w-0">
         <div id={titleId} className="text-sm font-medium text-ink">
           {title}

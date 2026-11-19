@@ -37,7 +37,7 @@ Light values live in `@theme`; `[data-theme="dark"]` overrides only the tokens t
 
 ## Inline styles
 
-- Links use `TextLink`: `font-medium text-ink underline decoration-dotted decoration-2 underline-offset-4`.
+- Links use `TextLink`: `font-medium text-ink` with a trailing arrow-up-right icon, and no underline or text decoration.
 - Inline code uses `rounded-md bg-surface-muted px-1 py-0.5 font-mono text-xs text-ink`.
 - Multiline code lives in a `Card`, never in the type scale.
 

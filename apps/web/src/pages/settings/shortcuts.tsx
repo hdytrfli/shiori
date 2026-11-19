@@ -1,9 +1,9 @@
 import type { Shortcut } from "@shiori/shared"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { ArrowUpRight, MoreHorizontal, Trash2 } from "lucide-react"
+import { ArrowUpRight, Link2, MoreHorizontal, Trash2 } from "lucide-react"
 import * as React from "react"
 
-import { Avatar, Badge, Button, Field, Input, Skeleton, Switch } from "@/components"
+import { Badge, Button, Field, IconTile, Input, Skeleton, Switch } from "@/components"
 import { ContentLayout } from "@/components/layout/content-layout"
 import { ConfirmDialog } from "@/components/overlays/confirm-dialog"
 import {
@@ -194,7 +194,7 @@ export function ShortcutsPage() {
                         rel={external ? "noreferrer" : undefined}
                         className="shrink-0"
                         aria-label={"Open " + shortcut.title}>
-                        <Avatar name={shortcut.title} />
+                        <IconTile icon={Link2} />
                       </a>
                       <div className="min-w-0">
                         <p className="truncate text-sm font-medium text-ink">{shortcut.title}</p>

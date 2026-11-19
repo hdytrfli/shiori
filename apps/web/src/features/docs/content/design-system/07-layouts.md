@@ -43,7 +43,7 @@ Pages call it once and put a page content component inside.
 - Carries `title`, `description`, optional `actions`, and the content.
 
 ```tsx
-<Section title="Library" description="Defaults for the catalog.">
+<Section title="Workspace" description="Defaults for the team.">
   ...
 </Section>
 ```

@@ -1,7 +1,7 @@
 import { MoreHorizontal } from "lucide-react"
 import * as React from "react"
 
-import { Badge, Button, Card, CardBody, CardFooter, Heading } from "@/components"
+import { Badge, Button, Card, CardBody, CardFooter, Heading, TextLink } from "@/components"
 import { ContentLayout } from "@/components/layout/content-layout"
 import { Section } from "@/components/surfaces/section"
 import {
@@ -17,15 +17,20 @@ import { DataTableDemo } from "@/features/showcase/data-table-demo"
 
 const sampleRows = [
   {
-    title: "The Left Hand of Darkness",
-    author: "Ursula K. Le Guin",
+    name: "Website redesign",
+    owner: "Avery Chen",
     status: "Active",
     variant: "success" as const,
   },
-  { title: "Piranesi", author: "Susanna Clarke", status: "Pending", variant: "warning" as const },
   {
-    title: "The Dispossessed",
-    author: "Ursula K. Le Guin",
+    name: "Mobile onboarding",
+    owner: "Jordan Blake",
+    status: "Pending",
+    variant: "warning" as const,
+  },
+  {
+    name: "Billing migration",
+    owner: "Riley Park",
     status: "Archived",
     variant: "neutral" as const,
   },
@@ -42,8 +47,8 @@ function TableSample({
     <Table size={size}>
       <TableHead>
         <TableRow className="border-b border-line">
-          <TableHeaderCell>Title</TableHeaderCell>
-          <TableHeaderCell>Author</TableHeaderCell>
+          <TableHeaderCell>Name</TableHeaderCell>
+          <TableHeaderCell>Owner</TableHeaderCell>
           <TableHeaderCell>Status</TableHeaderCell>
           {actions && (
             <TableHeaderCell size="icon">
@@ -54,9 +59,9 @@ function TableSample({
       </TableHead>
       <TableBody>
         {sampleRows.map((row) => (
-          <TableRow key={row.title}>
-            <TableCell className="font-medium text-ink">{row.title}</TableCell>
-            <TableCell>{row.author}</TableCell>
+          <TableRow key={row.name}>
+            <TableCell className="font-medium text-ink">{row.name}</TableCell>
+            <TableCell>{row.owner}</TableCell>
             <TableCell>
               <Badge variant={row.variant} type="dot">
                 {row.status}
@@ -64,7 +69,7 @@ function TableSample({
             </TableCell>
             {actions && (
               <TableCell size="icon">
-                <Button variant="ghost" shape="icon" size="sm" tooltip={"Actions for " + row.title}>
+                <Button variant="ghost" shape="icon" size="sm" tooltip={"Actions for " + row.name}>
                   <MoreHorizontal className="size-4" />
                 </Button>
               </TableCell>
@@ -113,16 +118,16 @@ export function TablesTab() {
               <Table className="border-b-0">
                 <TableHead>
                   <TableRow className="border-b border-line">
-                    <TableHeaderCell>Title</TableHeaderCell>
-                    <TableHeaderCell>Author</TableHeaderCell>
+                    <TableHeaderCell>Name</TableHeaderCell>
+                    <TableHeaderCell>Owner</TableHeaderCell>
                     <TableHeaderCell>Status</TableHeaderCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
                   {sampleRows.map((row) => (
-                    <TableRow key={row.title}>
-                      <TableCell className="font-medium text-ink">{row.title}</TableCell>
-                      <TableCell>{row.author}</TableCell>
+                    <TableRow key={row.name}>
+                      <TableCell className="font-medium text-ink">{row.name}</TableCell>
+                      <TableCell>{row.owner}</TableCell>
                       <TableCell>
                         <Badge variant={row.variant} type="dot">
                           {row.status}
@@ -135,16 +140,14 @@ export function TablesTab() {
             </CardBody>
             <CardFooter className="flex items-center justify-between text-xs text-ink-muted">
               <span>{sampleRows.length} records</span>
-              <Button variant="ghost" size="sm">
-                View all
-              </Button>
+              <TextLink href="#">View all</TextLink>
             </CardFooter>
           </Card>
         </Section>
 
         <Section
           title="Data table"
-          description="Search, filters, sorting, selection, and pagination on the shared table shell. This is the same component used by the books and activity log pages."
+          description="Search, filters, sorting, selection, and pagination on the shared table shell. Use it for any list that needs search, sorting, and selection."
           splitLayout={false}>
           <DataTableDemo />
         </Section>

@@ -93,10 +93,10 @@ export function Card({ className, ref, ...props }: React.ComponentProps<"div">) 
 
 | Folder                   | Components                                                                                                                                |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `components/foundations` | Avatar, Heading, Text, TextLink                                                                                                           |
+| `components/foundations` | Avatar, Heading, IconTile, Text, TextLink                                                                                                 |
 | `components/controls`    | Button, GroupWrapper, Rating                                                                                                              |
 | `components/forms`       | Checkbox, Combobox, DropdownSelect, Field, Input, MultiCombobox, MultiSelect, OptionCard, RadioGroup, RadioItem, Slider, Switch, Textarea |
-| `components/display`     | Badge, Divider, Skeleton, StatusBadge                                                                                                     |
+| `components/display`     | Badge, Divider, InfoList, Skeleton, StatusBadge                                                                                           |
 | `components/surfaces`    | Alert, Card, EmptyState, ErrorState, Section, StateMessage                                                                                |
 | `components/navigation`  | NavDrawer, PillTabs, ResponsiveTabs, TabNavigation, TreeMenu                                                                              |
 | `components/overlays`    | CommandBar, ConfirmDialog, Dialog, Drawer, Dropdown, HoverPopover, Popover, Toast, Tooltip                                                |
@@ -104,7 +104,7 @@ export function Card({ className, ref, ...props }: React.ComponentProps<"div">) 
 | `components/charts`      | Category bar, ContributionTracker, LineChart, MediaChartCard, ProgressBar, ProgressCircle, Sparkline, StatTile, Tracker                   |
 | `components/layout`      | AppShell, AuthLayout, ContentLayout, ErrorBoundary, PageContent, PageLayout, StatePage                                                    |
 
-Before shipping a new component or variant, add it to the matching tab in `/components` so the catalog stays the reference.
+Before shipping a new component or variant, add it to the matching tab in `/components` so the catalog stays the reference. Catalog examples use generic copy (records, projects, people, documents), never app-specific domain terms.
 
 ## State components
 

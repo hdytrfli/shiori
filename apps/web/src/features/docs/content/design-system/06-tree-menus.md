@@ -9,12 +9,12 @@ description: One collapsible tree for nested navigation, with single or multiple
 ## Anatomy
 
 ```tsx
-<TreeMenu aria-label="Catalog tree" defaultOpen={["catalog"]}>
-  <TreeMenuItem value="catalog" label="Catalog" icon={<BookOpen className="size-4" />}>
-    <TreeMenuItem value="books" label="Books" />
-    <TreeMenuItem value="authors" label="Authors" />
+<TreeMenu aria-label="Workspace tree" defaultOpen={["workspace"]}>
+  <TreeMenuItem value="workspace" label="Workspace" icon={<BookOpen className="size-4" />}>
+    <TreeMenuItem value="documents" label="Documents" />
+    <TreeMenuItem value="templates" label="Templates" />
   </TreeMenuItem>
-  <TreeMenuItem value="members" label="Members" />
+  <TreeMenuItem value="people" label="People" />
 </TreeMenu>
 ```
 

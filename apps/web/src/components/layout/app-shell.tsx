@@ -21,6 +21,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-do
 import { Button } from "@/components/controls/button"
 import { Switch } from "@/components/forms/switch"
 import { Avatar, AvatarBadge } from "@/components/foundations/avatar"
+import { TextLink } from "@/components/foundations/text-link"
 import { NavDrawer } from "@/components/navigation/nav-drawer"
 import {
   DropdownMenu,
@@ -196,11 +197,11 @@ function SidebarContent({
             </div>
           </CardBody>
           <CardFooter className="flex items-center justify-end">
-            <Button asChild variant="secondary" size="sm">
+            <TextLink asChild className="text-sm">
               <Link to="/settings" onClick={onNavigate}>
                 Settings
               </Link>
-            </Button>
+            </TextLink>
           </CardFooter>
         </Card>
 

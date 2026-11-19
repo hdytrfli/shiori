@@ -2,6 +2,7 @@ import { ChevronDown } from "lucide-react"
 import * as React from "react"
 
 import { Button } from "@/components/controls/button"
+import { useFieldState } from "@/components/forms/field"
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -32,6 +33,8 @@ export function MultiSelect<T extends string>({
   placeholder?: string
   className?: string
 }) {
+  const field = useFieldState()
+  const invalid = field?.invalid ?? false
   const labels = options
     .filter((option) => {
       return value.includes(option.value)
@@ -63,7 +66,13 @@ export function MultiSelect<T extends string>({
       <DropdownMenuTrigger asChild>
         <Button
           variant="secondary"
-          className={cn("w-full justify-between gap-2 font-normal", className)}>
+          aria-invalid={invalid ? true : undefined}
+          aria-describedby={field?.errorId}
+          className={cn(
+            "w-full justify-between gap-2 font-normal",
+            { "border-rose-600": invalid },
+            className,
+          )}>
           <span className="min-w-0 truncate text-left">{summary}</span>
           <ChevronDown className="size-4 shrink-0 text-ink-muted" />
         </Button>

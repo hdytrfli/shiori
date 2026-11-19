@@ -2,6 +2,7 @@ import { Check, ChevronsUpDown } from "lucide-react"
 import * as React from "react"
 
 import { Button } from "@/components/controls/button"
+import { useFieldState } from "@/components/forms/field"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/overlays/popover"
 import { Card, CardBody, CardFooter } from "@/components/surfaces/card"
 import { cn } from "@/lib/format"
@@ -34,6 +35,8 @@ function ComboboxShell<T extends string>({
   onSelect,
   onClear,
 }: ComboboxShellProps<T>) {
+  const field = useFieldState()
+  const invalid = field?.invalid ?? false
   const [open, setOpen] = React.useState(false)
   const [search, setSearch] = React.useState("")
 
@@ -74,7 +77,13 @@ function ComboboxShell<T extends string>({
           variant="secondary"
           role="combobox"
           aria-expanded={open}
-          className={cn("w-full justify-between gap-2 font-normal", className)}>
+          aria-invalid={invalid ? true : undefined}
+          aria-describedby={field?.errorId}
+          className={cn(
+            "w-full justify-between gap-2 font-normal",
+            { "border-rose-600": invalid },
+            className,
+          )}>
           <span
             className={cn("min-w-0 truncate text-left", {
               "text-ink-muted": selected.length === 0,
