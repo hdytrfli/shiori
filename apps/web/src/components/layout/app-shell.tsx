@@ -196,8 +196,8 @@ function SidebarContent({
               </div>
             </div>
           </CardBody>
-          <CardFooter className="flex items-center justify-end">
-            <TextLink asChild className="text-sm">
+          <CardFooter className="flex items-center justify-end text-xs">
+            <TextLink asChild>
               <Link to="/settings" onClick={onNavigate}>
                 Settings
               </Link>
