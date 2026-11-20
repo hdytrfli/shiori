@@ -88,3 +88,5 @@ features/books/
 ## Page contract
 
 Pages use `PageLayout` for page padding, the global max width, the eyebrow, title, description, actions, and tabs. Heading actions sit on the right and align to the bottom; use them for a back link (“Back to catalog”) or one page-level action. Page overviews clamp to two lines with an ellipsis; keep the essential context in the first sentence. Content uses `PageContent`, `ContentLayout`, and `Section` instead of ad hoc wrappers. `ContentLayout` owns the `gap-8` and optional dividers; `Section` only provides the split (`splitLayout`) or stacked layout. See **Design system → Layouts**.
+
+Pages should be almost entirely composition. Use the shared components with their built-in styles and props; do not repaint them with one-off classes. Add a class only for placement or width when the component has no prop for it. If the same override appears twice, move it into the component.

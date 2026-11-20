@@ -8,6 +8,7 @@ import {
   LayoutGrid,
   Link2,
   LogOut,
+  Menu,
   Moon,
   PlantPot,
   Scroll,
@@ -46,6 +47,23 @@ const navigation = [
   { name: "Settings", href: "/settings", icon: Settings2, admin: true },
 ]
 
+function AppBrand({ action }: { action?: React.ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-2 px-2 py-1.5">
+      <div className="flex items-center gap-2.5">
+        <span className="flex size-9 items-center justify-center rounded-md bg-canvas text-ink">
+          <PlantPot className="size-5" />
+        </span>
+        <span>
+          <span className="block text-sm font-semibold text-ink">Shiori</span>
+          <span className="block text-xs text-ink-muted">book workspace</span>
+        </span>
+      </div>
+      {action}
+    </div>
+  )
+}
+
 function SidebarContent({
   onNavigate,
   onClose,
@@ -71,28 +89,21 @@ function SidebarContent({
 
   return (
     <div className="flex h-full flex-col gap-y-6">
-      <div className="flex items-center justify-between gap-2 px-2 py-1.5">
-        <div className="flex items-center gap-2.5">
-          <span className="flex size-9 items-center justify-center rounded-md bg-canvas text-ink">
-            <PlantPot className="size-5" />
-          </span>
-          <span>
-            <span className="block text-sm font-semibold text-ink">Shiori</span>
-            <span className="block text-xs text-ink-muted">book workspace</span>
-          </span>
-        </div>
-        {onClose && (
-          <Button
-            variant="ghost"
-            shape="icon"
-            size="sm"
-            tooltip="Close navigation"
-            onClick={onClose}
-            aria-label="Close navigation">
-            <X className="size-4" aria-hidden="true" />
-          </Button>
-        )}
-      </div>
+      <AppBrand
+        action={
+          onClose ? (
+            <Button
+              variant="ghost"
+              shape="icon"
+              size="sm"
+              tooltip="Close navigation"
+              onClick={onClose}
+              aria-label="Close navigation">
+              <X className="size-4" aria-hidden="true" />
+            </Button>
+          ) : undefined
+        }
+      />
 
       <div className="flex flex-1 flex-col space-y-8">
         <ul role="list" className="space-y-0.5">
@@ -299,20 +310,21 @@ export function AppShell() {
 
   return (
     <div className="mx-auto min-h-screen max-w-7xl">
-      <div className="sticky top-0 z-30 flex h-14 items-center gap-2.5 bg-canvas px-4 lg:hidden">
-        <Button
-          variant="ghost"
-          shape="icon"
-          tooltip="Open navigation"
-          onClick={() => {
-            return setMobileOpen(true)
-          }}>
-          <PlantPot className="size-4" />
-        </Button>
-        <span className="min-w-0">
-          <span className="block text-sm font-semibold text-ink">Shiori</span>
-          <span className="block text-xs text-ink-muted">book workspace</span>
-        </span>
+      <div className="sticky top-0 z-30 bg-canvas p-4 lg:hidden">
+        <AppBrand
+          action={
+            <Button
+              variant="ghost"
+              shape="icon"
+              size="sm"
+              tooltip="Open navigation"
+              onClick={() => {
+                return setMobileOpen(true)
+              }}>
+              <Menu className="size-4" aria-hidden="true" />
+            </Button>
+          }
+        />
       </div>
 
       <NavDrawer open={mobileOpen} onOpenChange={setMobileOpen}>

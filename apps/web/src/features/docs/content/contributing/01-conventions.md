@@ -35,6 +35,7 @@ description: Backend and frontend rules for new code.
 - Conditional `cn` takes one object, with `className` last.
 - Use `{cond && ...}` instead of `cond ? ... : null`.
 - Pages compose `PageLayout`, `PageContent`, `ContentLayout`, and `Section`; do not add manual vertical padding.
+- Pages stay almost unstyled. Use components as plug-and-play pieces; add classes only for placement or width when the component API has no prop for it.
 - Cards follow the rules in **Design system → Surfaces and cards**.
 - Icon-only buttons use the Button `tooltip` prop; groups use `GroupWrapper` with `md`/`icon` sizes.
 

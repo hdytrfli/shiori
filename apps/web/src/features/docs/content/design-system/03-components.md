@@ -84,6 +84,7 @@ export function Card({ className, ref, ...props }: React.ComponentProps<"div">) 
 ## Composition
 
 - Categories mirror the catalog tabs, so a folder always answers "where does this live?".
+- Components are plug-and-play. Pages compose them with props and layout classes, not one-off restyling; repeated overrides belong in the component.
 - Primitives stay free of domain rules; composed controls combine them with the design system.
 - Wrap same-height controls in `GroupWrapper`; it collapses shared borders and keeps radii on the ends only.
 - Only `md` buttons (text or `shape="icon"`) belong in a group. `sm` and `xs` are shorter and break the shared height.
