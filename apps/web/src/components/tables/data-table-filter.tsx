@@ -1,16 +1,133 @@
-import { ChevronDown, Plus } from "lucide-react"
+import { Check, ChevronDown, Plus } from "lucide-react"
 import * as React from "react"
 
 import { Button } from "@/components/controls/button"
 import { Checkbox } from "@/components/forms/checkbox"
-import { PopoverClose } from "@/components/overlays/popover"
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuFooter,
+  DropdownMenuTrigger,
+} from "@/components/overlays/dropdown"
+import {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/overlays/popover"
+import { Card, CardBody, CardFooter } from "@/components/surfaces/card"
 import { TablePopover } from "@/components/tables/table-popover"
-import { cn } from "@/lib/format"
+import { cn, summarizeSelection } from "@/lib/format"
 
 import type { DataTableFilterConfig } from "./types"
 
-export function DataTableFilter({ filter }: { filter: DataTableFilterConfig }) {
+function FilterTrigger({
+  label,
+  active,
+  labelText,
+  invalid,
+  onReset,
+  ref,
+  ...props
+}: {
+  label: string
+  active: boolean
+  labelText: string
+  invalid: boolean
+  onReset: () => void
+  ref?: React.Ref<HTMLButtonElement>
+} & React.ComponentProps<typeof Button>) {
+  return (
+    <Button
+      {...props}
+      ref={ref}
+      type="button"
+      variant="secondary"
+      data-select-trigger
+      aria-invalid={invalid ? true : undefined}
+      className={cn("w-full justify-between gap-x-1.5 font-normal sm:w-fit", {
+        "border-rose-600": invalid,
+        "border-dashed text-ink-muted": !active && !invalid,
+      })}>
+      <span className="flex min-w-0 items-center gap-x-1.5">
+        <span
+          aria-hidden="true"
+          data-input-action
+          onPointerDown={(event) => {
+            if (!active) return
+            event.preventDefault()
+            event.stopPropagation()
+            onReset()
+          }}
+          onClick={(event) => {
+            if (!active) return
+            event.stopPropagation()
+          }}>
+          <Plus
+            className={cn("size-4 shrink-0 transition", active && "rotate-45 hover:text-rose-600")}
+            aria-hidden="true"
+          />
+        </span>
+        {active ? (
+          <React.Fragment>
+            <span>{label}</span>
+            <span className="h-4 w-px bg-line" aria-hidden="true" />
+            <span className="truncate font-medium text-ink">{labelText}</span>
+          </React.Fragment>
+        ) : (
+          <span>{label}</span>
+        )}
+      </span>
+      <ChevronDown
+        data-select-indicator
+        className="size-4 shrink-0 text-ink-muted"
+        aria-hidden="true"
+      />
+    </Button>
+  )
+}
+
+function FilterCheckboxList({
+  options,
+  selected,
+  onToggle,
+}: {
+  options: DataTableFilterConfig["options"]
+  selected: string[]
+  onToggle: (value: string, checked: boolean) => void
+}) {
+  return (
+    <div className="space-y-2">
+      {options.map((option) => {
+        return (
+          <label key={option.value} className="flex items-center gap-2">
+            <Checkbox
+              checked={selected.includes(option.value)}
+              onCheckedChange={(checked) => {
+                onToggle(option.value, checked === true)
+              }}
+            />
+            <span className="text-sm text-ink">{option.label}</span>
+          </label>
+        )
+      })}
+    </div>
+  )
+}
+
+export function DataTableFilter({
+  filter,
+  invalid = false,
+  variant = "checkbox",
+}: {
+  filter: DataTableFilterConfig
+  invalid?: boolean
+  variant?: "checkbox" | "multi" | "combobox"
+}) {
   const [selected, setSelected] = React.useState<string[]>(filter.value)
+  const [search, setSearch] = React.useState("")
+  const [open, setOpen] = React.useState(false)
 
   React.useEffect(() => {
     setSelected(filter.value)
@@ -24,54 +141,179 @@ export function DataTableFilter({ filter }: { filter: DataTableFilterConfig }) {
       })?.label ?? value
     )
   })
-  const labelText =
-    labels.length < 3 ? labels.join(", ") : labels[0] + " and " + (labels.length - 1) + " more"
+  const labelText = summarizeSelection(labels)
+  const filteredOptions = filter.options.filter((option) => {
+    return option.label.toLowerCase().includes(search.trim().toLowerCase())
+  })
+
+  const toggleOption = (value: string, checked: boolean) => {
+    setSelected((current) => {
+      if (checked) return [...current, value]
+      return current.filter((item) => {
+        return item !== value
+      })
+    })
+  }
 
   const reset = () => {
     setSelected([])
+    setSearch("")
     filter.onChange([])
+  }
+
+  if (variant === "multi") {
+    return (
+      <DropdownMenu open={open} onOpenChange={setOpen}>
+        <DropdownMenuTrigger asChild>
+          <FilterTrigger
+            label={filter.label}
+            active={active}
+            labelText={labelText}
+            invalid={invalid}
+            onReset={reset}
+          />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent
+          align="start"
+          className="w-auto max-w-md min-w-72"
+          footer={
+            <DropdownMenuFooter className="flex items-center gap-2">
+              {selected.length > 0 && (
+                <Button variant="ghost" size="sm" type="button" onClick={reset}>
+                  Reset
+                </Button>
+              )}
+              <Button
+                type="button"
+                size="sm"
+                className="ml-auto"
+                onClick={() => {
+                  filter.onChange(selected)
+                  setOpen(false)
+                }}>
+                Apply
+              </Button>
+            </DropdownMenuFooter>
+          }>
+          {filter.options.map((option) => {
+            return (
+              <DropdownMenuCheckboxItem
+                key={option.value}
+                checked={selected.includes(option.value)}
+                icon={option.icon}
+                onSelect={(event) => {
+                  event.preventDefault()
+                }}
+                onCheckedChange={(checked) => {
+                  toggleOption(option.value, checked)
+                }}>
+                {option.label}
+              </DropdownMenuCheckboxItem>
+            )
+          })}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    )
+  }
+
+  if (variant === "combobox") {
+    return (
+      <Popover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger asChild>
+          <FilterTrigger
+            label={filter.label}
+            active={active}
+            labelText={labelText}
+            invalid={invalid}
+            onReset={reset}
+          />
+        </PopoverTrigger>
+        <PopoverContent
+          align="start"
+          className="w-auto max-w-md min-w-72 border-0 bg-transparent p-0">
+          <Card className="flex max-h-60 flex-col">
+            <CardBody className="flex min-h-0 flex-1 flex-col p-0">
+              <div className="shrink-0 border-b border-line">
+                <input
+                  value={search}
+                  placeholder={"Search " + filter.label.toLowerCase() + "…"}
+                  aria-label={"Search " + filter.label}
+                  className="w-full bg-transparent px-3 py-2.5 text-sm text-ink outline-none placeholder:text-ink-muted"
+                  onChange={(event) => {
+                    setSearch(event.target.value)
+                  }}
+                />
+              </div>
+              <div className="min-h-0 flex-1 overflow-y-auto p-1.5">
+                {filteredOptions.map((option, index) => {
+                  const previous = filteredOptions[index - 1]
+                  const showGroup = option.group !== undefined && option.group !== previous?.group
+                  const selectedOption = selected.includes(option.value)
+
+                  return (
+                    <React.Fragment key={option.value}>
+                      {showGroup && (
+                        <div className="px-2 py-1 text-xs font-medium text-ink-muted">
+                          {option.group}
+                        </div>
+                      )}
+                      <button
+                        type="button"
+                        aria-pressed={selectedOption}
+                        onClick={() => {
+                          toggleOption(option.value, !selectedOption)
+                        }}
+                        className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm text-ink transition hover:bg-surface-muted">
+                        {option.icon}
+                        <span className="truncate">{option.label}</span>
+                        {selectedOption && (
+                          <Check className="ml-auto size-4 shrink-0 text-ink" aria-hidden="true" />
+                        )}
+                      </button>
+                    </React.Fragment>
+                  )
+                })}
+                {filteredOptions.length === 0 && (
+                  <div className="px-2 py-6 text-center text-xs text-ink-muted">No matches</div>
+                )}
+              </div>
+            </CardBody>
+            <CardFooter className="flex items-center gap-2 text-xs text-ink-muted">
+              {selected.length > 0 && (
+                <Button variant="ghost" size="sm" type="button" onClick={reset}>
+                  Reset
+                </Button>
+              )}
+              <Button
+                type="button"
+                size="sm"
+                className="ml-auto"
+                onClick={() => {
+                  filter.onChange(selected)
+                  setOpen(false)
+                }}>
+                Apply
+              </Button>
+            </CardFooter>
+          </Card>
+        </PopoverContent>
+      </Popover>
+    )
   }
 
   return (
     <TablePopover
       align="start"
       label={"Filter by " + filter.label}
-      className="max-w-(--radix-popover-trigger-width) min-w-(--radix-popover-trigger-width) sm:max-w-56 sm:min-w-56"
+      className="w-auto max-w-md min-w-72"
       trigger={
-        <Button
-          type="button"
-          variant="secondary"
-          className={cn("w-full justify-between gap-x-1.5 font-normal sm:w-fit", {
-            "border-dashed text-ink-muted": !active,
-          })}>
-          <span className="flex min-w-0 items-center gap-x-1.5">
-            <span
-              aria-hidden="true"
-              onClick={(event) => {
-                if (!active) return
-                event.stopPropagation()
-                reset()
-              }}>
-              <Plus
-                className={cn(
-                  "size-4 shrink-0 transition",
-                  active && "rotate-45 hover:text-rose-600",
-                )}
-                aria-hidden="true"
-              />
-            </span>
-            {active ? (
-              <React.Fragment>
-                <span>{filter.label}</span>
-                <span className="h-4 w-px bg-line" aria-hidden="true" />
-                <span className="truncate font-medium text-ink">{labelText}</span>
-              </React.Fragment>
-            ) : (
-              <span>{filter.label}</span>
-            )}
-          </span>
-          <ChevronDown className="size-4 shrink-0 text-ink-muted" aria-hidden="true" />
-        </Button>
+        <FilterTrigger
+          label={filter.label}
+          active={active}
+          labelText={labelText}
+          invalid={invalid}
+          onReset={reset}
+        />
       }
       actions={
         <React.Fragment>
@@ -93,23 +335,8 @@ export function DataTableFilter({ filter }: { filter: DataTableFilterConfig }) {
           </PopoverClose>
         </React.Fragment>
       }>
-      <div className="space-y-2 overflow-y-auto px-2 py-1 sm:max-h-36">
-        {filter.options.map((option) => (
-          <label key={option.value} className="flex items-center gap-2">
-            <Checkbox
-              checked={selected.includes(option.value)}
-              onCheckedChange={(checked) => {
-                setSelected((current) => {
-                  if (checked) return [...current, option.value]
-                  return current.filter((value) => {
-                    return value !== option.value
-                  })
-                })
-              }}
-            />
-            <span className="text-sm text-ink">{option.label}</span>
-          </label>
-        ))}
+      <div className="px-2 py-1">
+        <FilterCheckboxList options={filter.options} selected={selected} onToggle={toggleOption} />
       </div>
     </TablePopover>
   )

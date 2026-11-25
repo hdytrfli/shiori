@@ -1,6 +1,8 @@
 import * as React from "react"
 import { tv } from "tailwind-variants"
 
+import { cn } from "@/lib/format"
+
 const field = tv({
   slots: {
     root: "flex flex-col gap-1.5 has-[textarea]:col-span-full",
@@ -28,6 +30,8 @@ export function Field({
   error,
   required = false,
   group = false,
+  full = false,
+  className,
   children,
 }: {
   label: React.ReactNode
@@ -35,9 +39,12 @@ export function Field({
   error?: React.ReactNode
   required?: boolean
   group?: boolean
+  full?: boolean
+  className?: string
   children: React.ReactNode
 }) {
   const styles = field()
+  const root = styles.root({ class: cn({ "col-span-full": full }, className) })
   const labelId = React.useId()
   const messageId = React.useId()
   const invalid = Boolean(error)
@@ -66,11 +73,11 @@ export function Field({
 
   if (group) {
     return (
-      <div className={styles.root()} role="group" aria-labelledby={labelId}>
+      <div className={root} role="group" aria-labelledby={labelId}>
         {content}
       </div>
     )
   }
 
-  return <label className={styles.root()}>{content}</label>
+  return <label className={root}>{content}</label>
 }

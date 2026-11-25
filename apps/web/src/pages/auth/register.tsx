@@ -3,7 +3,7 @@ import * as React from "react"
 import { Navigate, useNavigate } from "react-router-dom"
 
 import { Button, Field, Input } from "@/components"
-import { AuthLayout } from "@/components/layout/auth-layout"
+import { AuthLayout } from "@/features/auth/auth-layout"
 import { useAuth } from "@/hooks/use-auth"
 import { useToast } from "@/hooks/use-toast"
 

@@ -18,7 +18,6 @@ import {
 } from "recharts"
 import type { AxisDomain } from "recharts/types/util/types"
 
-import { useOnWindowResize } from "@/hooks/use-on-window-resize"
 import {
   AvailableChartColors,
   constructCategoryColors,
@@ -28,6 +27,7 @@ import {
 } from "@/lib/chart-utils"
 import type { AvailableChartColorsKeys } from "@/lib/chart-utils"
 import { cn } from "@/lib/format"
+import { useOnWindowResize } from "@/lib/use-on-window-resize"
 
 interface LegendItemProps {
   name: string

@@ -25,7 +25,7 @@ description: Responsive tabs, pill tabs, table primitives, and the data table sh
 
 ## Tables
 
-`components/tables/table.tsx` provides `Table`, `TableHead`, `TableBody`, `TableRow`, `TableHeaderCell`, and `TableCell`. Text cells use `h-10 px-4 py-2` (`h-8` in the small variant); icon cells are fixed `40×40` with `p-1`. Rows add no padding or height of their own.
+`components/tables/table.tsx` provides `Table`, `TableHead`, `TableBody`, `TableRow`, `TableHeaderCell`, and `TableCell`. Text cells use `h-12 px-4 py-2` (`h-10` in the small variant); icon cells are fixed `40×40` with `p-1`. Rows add no padding or height of their own.
 
 ```tsx
 <Table>
@@ -48,7 +48,7 @@ description: Responsive tabs, pill tabs, table primitives, and the data table sh
 - The plus icon clears the filter; the popover commits with **Apply**.
 - Active filters list their labels in the trigger and keep the popover footer honest.
 - `TablePagination` owns the page, page size, and range text; its page controls are a `GroupWrapper`.
-- Text cells share `px-4 py-2`; heights differ: `h-10` by default and `h-8` for the small variant. Icon cells are the square exception at `40×40` with a 4px inset.
+- Text cells share `px-4 py-2`; heights differ: `h-12` by default and `h-10` for the small variant. Icon cells are the square exception at `40×40` with a 4px inset.
 - Bulk actions live in the command bar above the table, not in the toolbar row.
 
 ## Data table
@@ -57,7 +57,7 @@ description: Responsive tabs, pill tabs, table primitives, and the data table sh
 
 - Search, filters, sorting, and selection.
 - Column visibility and pagination.
-- Loading, empty, and error states.
+- Loading uses `TableSkeleton` rows, which inherit the table row size; empty and error states keep their dedicated layouts.
 - A command bar for bulk actions.
 
 When a table sits in a card, use `CardBody className="p-0"` and drop the table's bottom border so the footer owns the divider.

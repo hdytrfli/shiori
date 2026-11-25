@@ -3,9 +3,29 @@ import { tv } from "tailwind-variants"
 
 const groupWrapper = tv({
   base: "torii-group",
+  variants: {
+    invalid: {
+      true: "[&_input]:border-rose-600 [&_textarea]:border-rose-600 [&>button]:border-rose-600",
+      false: "",
+    },
+  },
+  defaultVariants: { invalid: false },
 })
 
-export function GroupWrapper({ className, role = "group", ...props }: React.ComponentProps<"div">) {
-  const styles = groupWrapper({ class: className })
-  return <div role={role} className={styles} {...props} />
+export function GroupWrapper({
+  className,
+  role = "group",
+  invalid = false,
+  ...props
+}: React.ComponentProps<"div"> & { invalid?: boolean }) {
+  const styles = groupWrapper({ invalid, class: className })
+  return (
+    <div
+      role={role}
+      aria-invalid={invalid ? true : undefined}
+      data-invalid={invalid ? true : undefined}
+      className={styles}
+      {...props}
+    />
+  )
 }

@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query"
 import * as React from "react"
 import { Link } from "react-router-dom"
 
-import { Button, ErrorState, Rating, Skeleton, StatusBadge, TextLink } from "@/components"
+import { Button, ErrorState, Rating, Skeleton, TextLink } from "@/components"
 import { ProgressBarCard, CategoryBarCard } from "@/components/charts/dashboard-cards"
 import { MediaChartCard } from "@/components/charts/media-chart-card"
 import { ContentLayout } from "@/components/layout/content-layout"
@@ -16,6 +16,7 @@ import {
   TableHeaderCell,
   TableRow,
 } from "@/components/tables/table"
+import { StatusBadge } from "@/features/books/status-badge"
 import { api } from "@/lib/api"
 
 export function OverviewPage() {

@@ -2,7 +2,7 @@ import type { Role, UpdateUserInput, User } from "@shiori/shared"
 import { ArrowUpRight, MoreHorizontal, Trash2 } from "lucide-react"
 import * as React from "react"
 
-import { Button, Field, Input, OptionCard } from "@/components"
+import { Button, Field, FormGrid, Input, OptionCard } from "@/components"
 import { ConfirmDialog } from "@/components/overlays/confirm-dialog"
 import {
   Drawer,
@@ -88,45 +88,48 @@ export function UserSheet({
           <DrawerTitle>Account details</DrawerTitle>
         </DrawerHeader>
         <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
-          <DrawerBody className="-mx-6 space-y-4 overflow-y-auto border-t border-line px-6">
-            <Field label="Name" required>
-              <Input
-                value={form.name}
-                onChange={(event) => {
-                  return update("name", event.target.value)
+          <DrawerBody className="-mx-6 overflow-y-auto border-t border-line px-6">
+            <FormGrid>
+              <Field label="Name" required>
+                <Input
+                  value={form.name}
+                  onChange={(event) => {
+                    return update("name", event.target.value)
+                  }}
+                  required
+                />
+              </Field>
+              <Field label="Email" required>
+                <Input
+                  type="email"
+                  value={form.email}
+                  onChange={(event) => {
+                    return update("email", event.target.value)
+                  }}
+                  required
+                />
+              </Field>
+              <Field label="New password" hint="Leave blank to keep the current password." full>
+                <Input
+                  type="password"
+                  autoComplete="new-password"
+                  value={form.password}
+                  onChange={(event) => {
+                    return update("password", event.target.value)
+                  }}
+                />
+              </Field>
+              <OptionCard
+                className="col-span-full"
+                control="switch"
+                checked={form.role === "admin"}
+                onChange={(checked) => {
+                  return update("role", checked ? "admin" : "member")
                 }}
-                required
+                title="Administrator"
+                description="Can manage members, settings, and access."
               />
-            </Field>
-            <Field label="Email" required>
-              <Input
-                type="email"
-                value={form.email}
-                onChange={(event) => {
-                  return update("email", event.target.value)
-                }}
-                required
-              />
-            </Field>
-            <Field label="New password" hint="Leave blank to keep the current password.">
-              <Input
-                type="password"
-                autoComplete="new-password"
-                value={form.password}
-                onChange={(event) => {
-                  return update("password", event.target.value)
-                }}
-              />
-            </Field>
-            <OptionCard
-              control="switch"
-              checked={form.role === "admin"}
-              onChange={(checked) => {
-                return update("role", checked ? "admin" : "member")
-              }}
-              title="Administrator"
-              description="Can manage members, settings, and access."
-            />
+            </FormGrid>
           </DrawerBody>
           <DrawerFooter>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end">
@@ -146,7 +149,14 @@ export function UserSheet({
                       <MoreHorizontal className="size-4" />
                     </Button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-56">
+                  <DropdownMenuContent
+                    align="end"
+                    className="w-56"
+                    footer={
+                      <DropdownMenuFooter>
+                        Removes the account and signs the user out.
+                      </DropdownMenuFooter>
+                    }>
                     <DropdownMenuItem
                       icon={<Trash2 className="size-4" />}
                       tone="danger"
@@ -156,9 +166,6 @@ export function UserSheet({
                       }}>
                       Delete user
                     </DropdownMenuItem>
-                    <DropdownMenuFooter>
-                      Removes the account and signs the user out.
-                    </DropdownMenuFooter>
                   </DropdownMenuContent>
                 </DropdownMenu>
               )}

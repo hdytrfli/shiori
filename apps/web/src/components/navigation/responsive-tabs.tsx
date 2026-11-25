@@ -114,7 +114,9 @@ export function ResponsiveTabs({
                 <Ellipsis className="size-4" aria-hidden="true" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
+            <DropdownMenuContent
+              align="end"
+              footer={<DropdownMenuFooter>More sections</DropdownMenuFooter>}>
               {overflowItems.map((item) => (
                 <DropdownMenuItem
                   key={item.value}
@@ -125,7 +127,6 @@ export function ResponsiveTabs({
                   {item.label}
                 </DropdownMenuItem>
               ))}
-              <DropdownMenuFooter>More sections</DropdownMenuFooter>
             </DropdownMenuContent>
           </DropdownMenu>
         </li>

@@ -233,7 +233,14 @@ function SidebarContent({
               <ChevronDown className="size-4 shrink-0 text-ink-muted" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="w-64">
+          <DropdownMenuContent
+            align="start"
+            className="w-64"
+            footer={
+              <DropdownMenuFooter>
+                {user?.role === "admin" ? "Administrator" : "Member"}
+              </DropdownMenuFooter>
+            }>
             <div className="flex items-center gap-3 p-2">
               <AvatarBadge status="online">
                 <Avatar name={user?.name ?? "User"} />
@@ -273,9 +280,6 @@ function SidebarContent({
               }}>
               Sign out
             </DropdownMenuItem>
-            <DropdownMenuFooter>
-              {user?.role === "admin" ? "Administrator" : "Member"}
-            </DropdownMenuFooter>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
@@ -327,7 +331,7 @@ export function AppShell() {
         />
       </div>
 
-      <NavDrawer open={mobileOpen} onOpenChange={setMobileOpen}>
+      <NavDrawer open={mobileOpen} onOpenChange={setMobileOpen} footer="Shiori · book workspace">
         <SidebarContent
           onNavigate={() => {
             return setMobileOpen(false)

@@ -1,15 +1,2 @@
-import * as React from "react"
-
-export type ToastTone = "success" | "warning" | "error" | "info"
-
-export interface ToastInput {
-  title: string
-  description: string
-  tone?: ToastTone
-}
-
-export const ToastContext = React.createContext<(input: ToastInput) => void>(() => {})
-
-export function useToast() {
-  return React.useContext(ToastContext)
-}
+export { ToastContext, useToast } from "@/components/overlays/toast"
+export type { ToastInput, ToastTone } from "@/components/overlays/toast"

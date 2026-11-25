@@ -29,6 +29,7 @@ export function OptionCard({
   description,
   value,
   disabled = false,
+  className,
 }: {
   control?: "checkbox" | "switch" | "radio"
   checked: boolean
@@ -37,8 +38,9 @@ export function OptionCard({
   description?: string
   value?: string
   disabled?: boolean
+  className?: string
 }) {
-  const styles = optionCard({ checked, disabled })
+  const styles = optionCard({ checked, disabled, class: className })
   const titleId = React.useId()
   const descriptionId = React.useId()
   const describedBy = description ? descriptionId : undefined

@@ -1,7 +1,7 @@
-import { Bolt, BookOpen, Tag, Users } from "lucide-react"
+import { Bolt, BookOpen, Folder, Home, Tag, Users } from "lucide-react"
 import * as React from "react"
 
-import { Card, CardBody, CardFooter } from "@/components"
+import { Breadcrumbs, Card, CardBody, CardFooter } from "@/components"
 import { ContentLayout } from "@/components/layout/content-layout"
 import { PillTabs } from "@/components/navigation/pill-tabs"
 import { ResponsiveTabs } from "@/components/navigation/responsive-tabs"
@@ -129,6 +129,59 @@ export function NavigationPage() {
               value={pillOverflowTab}
               onChange={setPillOverflowTab}
               label="Pill tabs with overflow"
+            />
+          </CatalogItem>
+        </CatalogGroup>
+      </Section>
+
+      <Section
+        title="Breadcrumbs"
+        description="Show where the current page sits in the hierarchy. The root, previous page, and current page stay visible; deeper trails collapse the middle.">
+        <CatalogGroup>
+          <CatalogItem
+            name="Default"
+            excerpt="Root, parent, and current page with the default chevron separator.">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "#" },
+                { label: "Projects", href: "#" },
+                { label: "Project Atlas" },
+              ]}
+            />
+          </CatalogItem>
+          <CatalogItem name="With icons" excerpt="A leading icon makes each level easier to scan.">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "#", icon: <Home className="size-3.5" /> },
+                { label: "Projects", href: "#", icon: <Folder className="size-3.5" /> },
+                { label: "Project Atlas" },
+              ]}
+            />
+          </CatalogItem>
+          <CatalogItem
+            name="Text separator"
+            excerpt="Any node can be a separator, including a simple character.">
+            <Breadcrumbs
+              separator={<span className="text-ink-muted">/</span>}
+              items={[
+                { label: "Home", href: "#" },
+                { label: "Projects", href: "#" },
+                { label: "Project Atlas" },
+              ]}
+            />
+          </CatalogItem>
+          <CatalogItem
+            name="Collapsed"
+            excerpt="Trails longer than four items keep the root, previous page, and current page; the middle becomes an ellipsis.">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "#" },
+                { label: "Workspace", href: "#" },
+                { label: "Projects", href: "#" },
+                { label: "Design", href: "#" },
+                { label: "Reviews", href: "#" },
+                { label: "Project Atlas" },
+              ]}
             />
           </CatalogItem>
         </CatalogGroup>

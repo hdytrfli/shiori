@@ -65,6 +65,27 @@ const statusOptions = [
   { value: "archived", label: "Archived" },
 ]
 
+const longMenuItems = [
+  "Open",
+  "Edit",
+  "Duplicate",
+  "Share",
+  "Export",
+  "Print",
+  "Move",
+  "Copy link",
+  "Download",
+  "Add to favorites",
+  "Rename",
+  "Archive",
+  "Restore",
+  "Merge",
+  "Split",
+  "Assign",
+  "Notify",
+  "Delete",
+]
+
 export function OverlaysPage() {
   const toast = useToast()
   const [status, setStatus] = React.useState("active")
@@ -222,7 +243,7 @@ export function OverlaysPage() {
               }}>
               Open navigation
             </Button>
-            <NavDrawer open={navOpen} onOpenChange={setNavOpen}>
+            <NavDrawer open={navOpen} onOpenChange={setNavOpen} footer="Workspace links">
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-semibold text-ink">Navigation</span>
@@ -321,7 +342,9 @@ export function OverlaysPage() {
               <DropdownMenuTrigger asChild>
                 <Button variant="secondary">Open menu</Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="start">
+              <DropdownMenuContent
+                align="start"
+                footer={<DropdownMenuFooter>Actions apply to the selected row</DropdownMenuFooter>}>
                 <DropdownMenuLabel>Actions</DropdownMenuLabel>
                 <DropdownMenuItem icon={<Pencil className="size-4" />}>
                   Edit record
@@ -356,7 +379,24 @@ export function OverlaysPage() {
                 <DropdownMenuItem icon={<Trash2 className="size-4" />} tone="danger">
                   Delete record
                 </DropdownMenuItem>
-                <DropdownMenuFooter>Actions apply to the selected row</DropdownMenuFooter>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </CatalogItem>
+          <CatalogItem
+            name="Long menu"
+            excerpt="Long menus cap their height, scroll the actions, and keep the footer visible.">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="secondary">Open long menu</Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="start"
+                footer={<DropdownMenuFooter>{longMenuItems.length} actions</DropdownMenuFooter>}>
+                <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                {longMenuItems.map((item) => {
+                  return <DropdownMenuItem key={item}>{item}</DropdownMenuItem>
+                })}
+                <DropdownMenuSeparator />
               </DropdownMenuContent>
             </DropdownMenu>
           </CatalogItem>

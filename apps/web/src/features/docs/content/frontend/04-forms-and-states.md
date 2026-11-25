@@ -13,6 +13,8 @@ description: Form primitives, loading, empty, error, and toast patterns.
 - Use `React.useState` for simple forms and `react-hook-form` when fields need rules; send a typed payload to the API client.
 - Set `error` on `Field`; inputs, textareas, selects, comboboxes, and multi-selects read the field state, switch to the error border, and link the message with `aria-describedby`.
 - Use `Field group` around radio groups or any field with several controls, so the label does not forward clicks to one control.
+- Use `FormGrid` for form layout. It renders a two-column grid from `sm` up; mark long fields with `Field full`, and textareas span automatically.
+- Multi-select, multi-combobox, and filter triggers share `summarizeSelection`: one label, two labels separated by commas, then “First and N more”.
 - Use `OptionCard control="switch"` for a standalone boolean setting; the whole card is clickable, unlike a bare `Switch` and label.
 - Textareas always span the full row in a field grid, whether wrapped in `Field` or placed directly.
 - Wrap an input and its action in `GroupWrapper` to share one border and a single set of end radii.

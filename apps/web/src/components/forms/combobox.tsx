@@ -5,7 +5,7 @@ import { Button } from "@/components/controls/button"
 import { useFieldState } from "@/components/forms/field"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/overlays/popover"
 import { Card, CardBody, CardFooter } from "@/components/surfaces/card"
-import { cn } from "@/lib/format"
+import { cn, summarizeSelection } from "@/lib/format"
 
 export interface ComboboxOption<T extends string> {
   value: T
@@ -48,9 +48,7 @@ function ComboboxShell<T extends string>({
   })
   let summary = placeholder
   if (multiple) {
-    if (labels.length === 1) summary = labels[0] ?? placeholder
-    if (labels.length === 2) summary = labels.join(", ")
-    if (labels.length > 2) summary = labels.length + " selected"
+    if (labels.length > 0) summary = summarizeSelection(labels)
   } else {
     summary = labels[0] ?? placeholder
   }
@@ -75,12 +73,13 @@ function ComboboxShell<T extends string>({
       <PopoverTrigger asChild>
         <Button
           variant="secondary"
+          data-select-trigger
           role="combobox"
           aria-expanded={open}
           aria-invalid={invalid ? true : undefined}
           aria-describedby={field?.errorId}
           className={cn(
-            "w-full justify-between gap-2 font-normal",
+            "w-full justify-between gap-2 font-normal disabled:bg-surface-muted disabled:text-ink-muted",
             { "border-rose-600": invalid },
             className,
           )}>
@@ -90,21 +89,21 @@ function ComboboxShell<T extends string>({
             })}>
             {summary}
           </span>
-          <ChevronsUpDown className="size-4 shrink-0 text-ink-muted" />
+          <ChevronsUpDown data-select-indicator className="size-4 shrink-0 text-ink-muted" />
         </Button>
       </PopoverTrigger>
       <PopoverContent
         align="start"
         className="w-(--radix-popover-trigger-width) border-0 bg-transparent p-0">
-        <Card>
-          <CardBody className="p-0">
-            <div className="border-b border-line p-2">
+        <Card className="flex max-h-60 flex-col">
+          <CardBody className="flex min-h-0 flex-1 flex-col p-0">
+            <div className="shrink-0 border-b border-line">
               <input
                 autoFocus
                 value={search}
                 placeholder={searchPlaceholder}
                 aria-label={searchPlaceholder}
-                className="w-full bg-transparent px-2 py-1.5 text-sm text-ink outline-none placeholder:text-ink-muted"
+                className="w-full bg-transparent px-3 py-2.5 text-sm text-ink outline-none placeholder:text-ink-muted"
                 onChange={(event) => {
                   setSearch(event.target.value)
                 }}
@@ -118,7 +117,7 @@ function ComboboxShell<T extends string>({
                 }}
               />
             </div>
-            <div className="max-h-56 overflow-y-auto p-1.5">
+            <div className="min-h-0 flex-1 overflow-y-auto p-1.5">
               {filtered.map((option, index) => {
                 const previous = filtered[index - 1]
                 const showGroup = option.group !== undefined && option.group !== previous?.group

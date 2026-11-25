@@ -1,5 +1,14 @@
-import type { Paginated, SortDirection } from "@shiori/shared"
 import * as React from "react"
+
+export type SortDirection = "asc" | "desc"
+
+export interface Paginated<Row> {
+  items: Row[]
+  total: number
+  page: number
+  pageSize: number
+  pages: number
+}
 
 export interface DataTableColumn<Row> {
   id: string
@@ -15,6 +24,8 @@ export interface DataTableColumn<Row> {
 export interface DataTableFilterOption {
   value: string
   label: string
+  icon?: React.ReactNode
+  group?: string
 }
 
 export interface DataTableFilterConfig {

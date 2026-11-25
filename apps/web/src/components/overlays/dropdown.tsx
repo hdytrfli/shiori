@@ -55,7 +55,7 @@ function DropdownMenuSubMenuContent({
         className={cn(
           "relative z-50 rounded-lg border border-line bg-surface p-1.5",
           "min-w-32",
-          "max-h-(--radix-dropdown-menu-content-available-height) overflow-y-auto",
+          "max-h-60 overflow-y-auto",
           "bg-surface dark:bg-surface",
           "text-ink dark:text-ink",
           "border-line",
@@ -70,21 +70,22 @@ function DropdownMenuSubMenuContent({
 
 function DropdownMenuContent({
   className,
+  footer,
+  children,
   sideOffset = 8,
   collisionPadding = 8,
   align = "center",
   loop = true,
   ref: forwardedRef,
   ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitives.Content>) {
+}: React.ComponentProps<typeof DropdownMenuPrimitives.Content> & { footer?: React.ReactNode }) {
   return (
     <DropdownMenuPrimitives.Portal>
       <DropdownMenuPrimitives.Content
         ref={forwardedRef}
         className={cn(
-          "relative z-50 rounded-lg border border-line bg-surface p-1.5",
+          "relative z-50 flex max-h-60 flex-col overflow-hidden rounded-lg border border-line bg-surface p-1.5",
           "min-w-56",
-          "max-h-(--radix-dropdown-menu-content-available-height) overflow-y-auto",
           "bg-surface dark:bg-surface",
           "text-ink dark:text-ink",
           "border-line",
@@ -95,8 +96,10 @@ function DropdownMenuContent({
         align={align}
         collisionPadding={collisionPadding}
         loop={loop}
-        {...props}
-      />
+        {...props}>
+        <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">{children}</div>
+        {footer}
+      </DropdownMenuPrimitives.Content>
     </DropdownMenuPrimitives.Portal>
   )
 }

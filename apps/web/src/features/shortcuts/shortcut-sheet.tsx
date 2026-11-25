@@ -2,7 +2,7 @@ import type { Shortcut } from "@shiori/shared"
 import { ArrowUpRight } from "lucide-react"
 import * as React from "react"
 
-import { Button, Field, Input, OptionCard } from "@/components"
+import { Button, Field, FormGrid, Input, OptionCard } from "@/components"
 import {
   Drawer,
   DrawerBody,
@@ -61,42 +61,44 @@ export function ShortcutSheet({
           <DrawerTitle>Edit shortcut</DrawerTitle>
         </DrawerHeader>
         <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
-          <DrawerBody className="-mx-6 space-y-4 overflow-y-auto border-t border-line px-6">
-            <Field label="Title" required>
-              <Input
-                value={form.title}
-                onChange={(event) => {
+          <DrawerBody className="-mx-6 overflow-y-auto border-t border-line px-6">
+            <FormGrid columns={1}>
+              <Field label="Title" required>
+                <Input
+                  value={form.title}
+                  onChange={(event) => {
+                    return setForm((current) => {
+                      return { ...current, title: event.target.value }
+                    })
+                  }}
+                  placeholder="Catalog"
+                  required
+                />
+              </Field>
+              <Field label="URL" hint="Use an https:// URL or an app-relative path." required>
+                <Input
+                  value={form.url}
+                  onChange={(event) => {
+                    return setForm((current) => {
+                      return { ...current, url: event.target.value }
+                    })
+                  }}
+                  placeholder="/books or https://example.com"
+                  required
+                />
+              </Field>
+              <OptionCard
+                control="switch"
+                checked={form.adminOnly}
+                onChange={(checked) => {
                   return setForm((current) => {
-                    return { ...current, title: event.target.value }
+                    return { ...current, adminOnly: checked }
                   })
                 }}
-                placeholder="Catalog"
-                required
+                title="Administrators only"
+                description="Only administrators can see this link in the sidebar."
               />
-            </Field>
-            <Field label="URL" hint="Use an https:// URL or an app-relative path." required>
-              <Input
-                value={form.url}
-                onChange={(event) => {
-                  return setForm((current) => {
-                    return { ...current, url: event.target.value }
-                  })
-                }}
-                placeholder="/books or https://example.com"
-                required
-              />
-            </Field>
-            <OptionCard
-              control="switch"
-              checked={form.adminOnly}
-              onChange={(checked) => {
-                return setForm((current) => {
-                  return { ...current, adminOnly: checked }
-                })
-              }}
-              title="Administrators only"
-              description="Only administrators can see this link in the sidebar."
-            />
+            </FormGrid>
           </DrawerBody>
           <DrawerFooter>
             <DrawerClose asChild>

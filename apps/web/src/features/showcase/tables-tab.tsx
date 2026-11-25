@@ -13,6 +13,7 @@ import {
   TableRow,
   type TableSize,
 } from "@/components/tables/table"
+import { TableSkeleton } from "@/components/tables/table-skeleton"
 import { DataTableDemo } from "@/features/showcase/data-table-demo"
 
 const sampleRows = [
@@ -87,24 +88,66 @@ export function TablesTab() {
       <ContentLayout>
         <Section
           title="Table sizes"
-          description="Default rows are 40px tall and small rows are 32px. Icon cells stay square at 40×40 so action columns never shift."
+          description="Default rows are 48px tall and small rows are 40px. Icon cells stay square at 40×40 so action columns never shift."
           splitLayout={false}>
           <div className="space-y-8">
             <div>
-              <Heading size="sub" title="Default" excerpt="Standard 40px rows for most tables." />
+              <Heading size="sub" title="Default" excerpt="Standard 48px rows for most tables." />
               <TableSample />
             </div>
             <div>
               <Heading
                 size="sub"
                 title="Small"
-                excerpt="32px rows for dense views and long lists."
+                excerpt="40px rows for dense views and long lists."
               />
               <TableSample size="small" />
             </div>
             <div>
               <Heading size="sub" title="Icon" excerpt="40×40 action cells that stay square." />
               <TableSample actions />
+            </div>
+          </div>
+        </Section>
+
+        <Section
+          title="Loading"
+          description="Skeleton rows keep the table height while data loads. They inherit the row size from the table."
+          splitLayout={false}>
+          <div className="space-y-8">
+            <div>
+              <Heading
+                size="sub"
+                title="Default"
+                excerpt="48px skeleton rows for the default table."
+              />
+              <Table>
+                <TableHead>
+                  <TableRow className="border-b border-line">
+                    <TableHeaderCell>Name</TableHeaderCell>
+                    <TableHeaderCell>Owner</TableHeaderCell>
+                    <TableHeaderCell>Status</TableHeaderCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  <TableSkeleton columns={3} rows={4} />
+                </TableBody>
+              </Table>
+            </div>
+            <div>
+              <Heading size="sub" title="Small" excerpt="40px skeleton rows for dense tables." />
+              <Table size="small">
+                <TableHead>
+                  <TableRow className="border-b border-line">
+                    <TableHeaderCell>Name</TableHeaderCell>
+                    <TableHeaderCell>Owner</TableHeaderCell>
+                    <TableHeaderCell>Status</TableHeaderCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  <TableSkeleton columns={3} rows={4} />
+                </TableBody>
+              </Table>
             </div>
           </div>
         </Section>

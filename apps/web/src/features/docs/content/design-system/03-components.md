@@ -62,6 +62,7 @@ const buttonVariants = tv({
 - Collapses shared borders and keeps the radius on the ends only.
 - Works for buttons and form controls (for example an input with its search action).
 - Buttons inside use `md` (text or `shape="icon"`); the group is not a card and needs no footer.
+- Pass `invalid` to color the whole group, including the nested input and the action button.
 
 ## Refs
 
@@ -97,13 +98,13 @@ export function Card({ className, ref, ...props }: React.ComponentProps<"div">) 
 | `components/foundations` | Avatar, Heading, IconTile, Text, TextLink                                                                                                 |
 | `components/controls`    | Button, GroupWrapper, Rating                                                                                                              |
 | `components/forms`       | Checkbox, Combobox, DropdownSelect, Field, Input, MultiCombobox, MultiSelect, OptionCard, RadioGroup, RadioItem, Slider, Switch, Textarea |
-| `components/display`     | Badge, Divider, Skeleton, StatusBadge                                                                                                     |
+| `components/display`     | Badge, Divider, Skeleton                                                                                                                  |
 | `components/surfaces`    | Alert, Card, EmptyState, ErrorState, Section, StateMessage                                                                                |
-| `components/navigation`  | NavDrawer, PillTabs, ResponsiveTabs, TabNavigation, TreeMenu                                                                              |
+| `components/navigation`  | Breadcrumbs, NavDrawer, PillTabs, ResponsiveTabs, TabNavigation, TreeMenu                                                                 |
 | `components/overlays`    | CommandBar, ConfirmDialog, Dialog, Drawer, Dropdown, HoverPopover, Popover, Toast, Tooltip                                                |
-| `components/tables`      | DataTable, DataTableFilter, Table, TablePagination, TablePopover                                                                          |
+| `components/tables`      | DataTable, DataTableFilter, Table, TablePagination, TablePopover, TableSkeleton                                                           |
 | `components/charts`      | Category bar, ContributionTracker, LineChart, MediaChartCard, ProgressBar, ProgressCircle, Sparkline, StatTile, Tracker                   |
-| `components/layout`      | AppShell, AuthLayout, ContentLayout, ErrorBoundary, InfoList, List, PageContent, PageLayout, StatePage                                    |
+| `components/layout`      | ContentLayout, ErrorBoundary, InfoList, List, PageContent, PageLayout, StatePage                                                          |
 
 Before shipping a new component or variant, add it to the matching tab in `/components` so the catalog stays the reference. Catalog examples use generic copy (records, projects, people, documents), never app-specific domain terms.
 

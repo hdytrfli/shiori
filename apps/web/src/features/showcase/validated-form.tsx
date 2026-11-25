@@ -6,6 +6,7 @@ import {
   Combobox,
   DropdownSelect,
   Field,
+  FormGrid,
   Input,
   MultiSelect,
   OptionCard,
@@ -13,6 +14,7 @@ import {
   Switch,
   Textarea,
 } from "@/components"
+import { FormPreviewContext } from "@/features/showcase/form-preview"
 import { useToast } from "@/hooks/use-toast"
 
 interface ProjectFormValues {
@@ -50,11 +52,14 @@ const labelOptions = [
 
 export function ValidatedFormExample() {
   const toast = useToast()
+  const previewState = React.useContext(FormPreviewContext)
   const {
     register,
     control,
     handleSubmit,
     reset,
+    trigger,
+    clearErrors,
     formState: { errors, isSubmitting },
   } = useForm<ProjectFormValues>({
     defaultValues: {
@@ -70,6 +75,36 @@ export function ValidatedFormExample() {
     },
   })
 
+  React.useEffect(() => {
+    if (previewState === "filled") {
+      reset({
+        name: "Project Atlas",
+        owner: "avery-chen",
+        reference: "PRJ-2041",
+        startYear: "2026",
+        status: "active",
+        labels: ["design", "engineering"],
+        description:
+          "A cross-functional initiative covering discovery, delivery, and launch across the next two quarters.",
+        visibility: "public",
+        featured: true,
+      })
+      return
+    }
+
+    if (previewState === "empty" || previewState === "default") {
+      reset()
+      return
+    }
+
+    if (previewState === "error") {
+      void trigger()
+      return
+    }
+
+    clearErrors()
+  }, [previewState, reset, trigger, clearErrors])
+
   const onSubmit = async (values: ProjectFormValues) => {
     await new Promise<void>((resolve) => {
       window.setTimeout(resolve, 500)
@@ -84,7 +119,7 @@ export function ValidatedFormExample() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="w-full max-w-xl space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
+      <FormGrid>
         <Field label="Name" required error={errors.name?.message}>
           <Input
             {...register("name", {
@@ -177,70 +212,77 @@ export function ValidatedFormExample() {
             }}
           />
         </Field>
-      </div>
-      <Field
-        label="Description"
-        hint="Visible to team members only."
-        required
-        error={errors.description?.message}>
-        <Textarea
-          rows={3}
-          {...register("description", {
-            required: "Add a short description.",
-            minLength: { value: 10, message: "Use at least ten characters." },
-          })}
-        />
-      </Field>
-      <Field label="Visibility" required group error={errors.visibility?.message}>
-        <Controller
-          control={control}
-          name="visibility"
-          rules={{ required: "Choose who can see this project." }}
-          render={({ field }) => {
-            return (
-              <RadioGroup
-                value={field.value}
-                onValueChange={field.onChange}
-                className="grid gap-2 sm:grid-cols-2">
-                <OptionCard
-                  control="radio"
-                  value="public"
-                  checked={field.value === "public"}
-                  onChange={() => {
-                    return field.onChange("public")
-                  }}
-                  title="Public"
-                  description="Everyone with access can view it."
-                />
-                <OptionCard
-                  control="radio"
-                  value="restricted"
-                  checked={field.value === "restricted"}
-                  onChange={() => {
-                    return field.onChange("restricted")
-                  }}
-                  title="Restricted"
-                  description="Only administrators can view it."
-                />
-              </RadioGroup>
-            )
-          }}
-        />
-      </Field>
-      <Field label="Featured">
-        <Controller
-          control={control}
-          name="featured"
-          render={({ field }) => {
-            return (
-              <label className="flex items-center gap-2 text-sm text-ink">
-                <Switch checked={field.value} onChange={field.onChange} />
-                Show this project on the overview
-              </label>
-            )
-          }}
-        />
-      </Field>
+        <Field
+          full
+          label="Description"
+          hint="Visible to team members only."
+          required
+          error={errors.description?.message}>
+          <Textarea
+            rows={3}
+            {...register("description", {
+              required: "Add a short description.",
+              minLength: { value: 10, message: "Use at least ten characters." },
+            })}
+          />
+        </Field>
+        <Field full label="Visibility" required group error={errors.visibility?.message}>
+          <Controller
+            control={control}
+            name="visibility"
+            rules={{ required: "Choose who can see this project." }}
+            render={({ field }) => {
+              return (
+                <RadioGroup
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  className="grid gap-2 sm:grid-cols-2">
+                  <OptionCard
+                    control="radio"
+                    value="public"
+                    checked={field.value === "public"}
+                    onChange={() => {
+                      return field.onChange("public")
+                    }}
+                    title="Public"
+                    description="Everyone with access can view it."
+                  />
+                  <OptionCard
+                    control="radio"
+                    value="restricted"
+                    checked={field.value === "restricted"}
+                    onChange={() => {
+                      return field.onChange("restricted")
+                    }}
+                    title="Restricted"
+                    description="Only administrators can view it."
+                  />
+                </RadioGroup>
+              )
+            }}
+          />
+        </Field>
+        <Field full label="Featured" error={errors.featured?.message}>
+          <Controller
+            control={control}
+            name="featured"
+            rules={{
+              validate: (value) => {
+                if (previewState !== "error") return true
+                return value || "Feature this project to continue."
+              },
+            }}
+            render={({ field }) => {
+              return (
+                <label className="flex items-center gap-2 text-sm text-ink">
+                  <Switch checked={field.value} onChange={field.onChange} />
+                  Show this project on the overview
+                </label>
+              )
+            }}
+          />
+        </Field>
+      </FormGrid>
       <div className="flex justify-end pt-1">
         <Button type="submit" isLoading={isSubmitting} loadingText="Saving…">
           Save project

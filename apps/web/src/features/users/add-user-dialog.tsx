@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { ArrowUpRight, Plus } from "lucide-react"
 import * as React from "react"
 
-import { Button, Field, Input, OptionCard } from "@/components"
+import { Button, Field, FormGrid, Input, OptionCard } from "@/components"
 import {
   Dialog,
   DialogClose,
@@ -78,7 +78,7 @@ export function AddUserDialog() {
             <DialogDescription>
               Create a local account that can sign in immediately.
             </DialogDescription>
-            <div className="mt-4">
+            <FormGrid columns={1} className="mt-4">
               <Field label="Name" required>
                 <Input
                   value={form.name}
@@ -89,8 +89,6 @@ export function AddUserDialog() {
                   required
                 />
               </Field>
-            </div>
-            <div className="mt-4">
               <Field label="Email" required>
                 <Input
                   type="email"
@@ -102,8 +100,6 @@ export function AddUserDialog() {
                   required
                 />
               </Field>
-            </div>
-            <div className="mt-4">
               <Field label="Password" hint="At least 8 characters." required>
                 <Input
                   type="password"
@@ -114,8 +110,6 @@ export function AddUserDialog() {
                   required
                 />
               </Field>
-            </div>
-            <div className="mt-4">
               <OptionCard
                 control="switch"
                 checked={form.role === "admin"}
@@ -125,7 +119,7 @@ export function AddUserDialog() {
                 title="Administrator"
                 description="Can manage members, settings, and access."
               />
-            </div>
+            </FormGrid>
             {error && <p className="mt-3 text-xs text-rose-600">{error}</p>}
           </DialogHeader>
           <DialogFooter>

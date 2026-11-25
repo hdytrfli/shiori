@@ -8,7 +8,7 @@ import {
 import { ArrowUpRight, MoreHorizontal, Trash2 } from "lucide-react"
 import * as React from "react"
 
-import { Button, Field, Input, RatingInput } from "@/components"
+import { Button, Field, FormGrid, Input, RatingInput } from "@/components"
 import { DropdownSelect } from "@/components/forms/dropdown-select"
 import {
   Drawer,
@@ -123,26 +123,26 @@ export function BookSheet({
           <DrawerTitle>{book ? "Edit book" : "Add a book"}</DrawerTitle>
         </DrawerHeader>
         <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
-          <DrawerBody className="-mx-6 space-y-4 overflow-y-auto border-t border-line px-6">
-            <Field label="Title" required>
-              <Input
-                value={form.title}
-                onChange={(event) => {
-                  return update("title", event.target.value)
-                }}
-                required
-              />
-            </Field>
-            <Field label="Author" required>
-              <Input
-                value={form.author}
-                onChange={(event) => {
-                  return update("author", event.target.value)
-                }}
-                required
-              />
-            </Field>
-            <div className="grid gap-4 sm:grid-cols-2">
+          <DrawerBody className="-mx-6 overflow-y-auto border-t border-line px-6">
+            <FormGrid>
+              <Field label="Title" required full>
+                <Input
+                  value={form.title}
+                  onChange={(event) => {
+                    return update("title", event.target.value)
+                  }}
+                  required
+                />
+              </Field>
+              <Field label="Author" required full>
+                <Input
+                  value={form.author}
+                  onChange={(event) => {
+                    return update("author", event.target.value)
+                  }}
+                  required
+                />
+              </Field>
               <Field label="ISBN" hint="Optional">
                 <Input
                   value={form.isbn}
@@ -162,8 +162,6 @@ export function BookSheet({
                   }}
                 />
               </Field>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Status">
                 <DropdownSelect
                   value={form.status}
@@ -181,7 +179,7 @@ export function BookSheet({
                   }}
                 />
               </Field>
-            </div>
+            </FormGrid>
           </DrawerBody>
           <DrawerFooter>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end">
@@ -201,7 +199,12 @@ export function BookSheet({
                       <MoreHorizontal className="size-4" />
                     </Button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-56">
+                  <DropdownMenuContent
+                    align="end"
+                    className="w-56"
+                    footer={
+                      <DropdownMenuFooter>Removes the book from the catalog.</DropdownMenuFooter>
+                    }>
                     <DropdownMenuItem
                       icon={<Trash2 className="size-4" />}
                       tone="danger"
@@ -209,7 +212,6 @@ export function BookSheet({
                       onSelect={onDelete}>
                       {deleting ? "Deleting…" : "Delete book"}
                     </DropdownMenuItem>
-                    <DropdownMenuFooter>Removes the book from the catalog.</DropdownMenuFooter>
                   </DropdownMenuContent>
                 </DropdownMenu>
               )}

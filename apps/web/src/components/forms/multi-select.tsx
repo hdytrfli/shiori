@@ -11,7 +11,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/overlays/dropdown"
-import { cn } from "@/lib/format"
+import { cn, summarizeSelection } from "@/lib/format"
 
 export interface MultiSelectOption<T extends string> {
   value: T
@@ -42,12 +42,7 @@ export function MultiSelect<T extends string>({
     .map((option) => {
       return option.label
     })
-  const summary =
-    labels.length === 0
-      ? placeholder
-      : labels.length > 2
-        ? labels.length + " selected"
-        : labels.join(", ")
+  const summary = labels.length === 0 ? placeholder : summarizeSelection(labels)
 
   const toggle = (optionValue: T, checked: boolean) => {
     if (checked) {
@@ -66,18 +61,26 @@ export function MultiSelect<T extends string>({
       <DropdownMenuTrigger asChild>
         <Button
           variant="secondary"
+          data-select-trigger
           aria-invalid={invalid ? true : undefined}
           aria-describedby={field?.errorId}
           className={cn(
-            "w-full justify-between gap-2 font-normal",
+            "w-full justify-between gap-2 font-normal disabled:bg-surface-muted disabled:text-ink-muted",
             { "border-rose-600": invalid },
             className,
           )}>
           <span className="min-w-0 truncate text-left">{summary}</span>
-          <ChevronDown className="size-4 shrink-0 text-ink-muted" />
+          <ChevronDown data-select-indicator className="size-4 shrink-0 text-ink-muted" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-(--radix-dropdown-menu-trigger-width)">
+      <DropdownMenuContent
+        align="start"
+        className="w-(--radix-dropdown-menu-trigger-width)"
+        footer={
+          <DropdownMenuFooter>
+            {value.length > 0 ? value.length + " selected" : "No selection"}
+          </DropdownMenuFooter>
+        }>
         {options.map((option, index) => {
           const previous = options[index - 1]
           const showGroup = option.group !== undefined && option.group !== previous?.group
@@ -98,9 +101,6 @@ export function MultiSelect<T extends string>({
             </React.Fragment>
           )
         })}
-        <DropdownMenuFooter>
-          {value.length > 0 ? value.length + " selected" : "No selection"}
-        </DropdownMenuFooter>
       </DropdownMenuContent>
     </DropdownMenu>
   )

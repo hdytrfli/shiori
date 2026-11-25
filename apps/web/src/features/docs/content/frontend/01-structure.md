@@ -54,9 +54,16 @@ pages/
 `src/features/<domain>` holds the domain pieces a page composes:
 
 ```text
-features/books/
-  book-sheet.tsx
-  columns.tsx
+features/
+  app/
+    app-shell.tsx
+  auth/
+    auth-layout.tsx
+    auth-provider.tsx
+  books/
+    book-sheet.tsx
+    columns.tsx
+    status-badge.tsx
 ```
 
 - Feature-specific components stay in the feature folder.
@@ -65,18 +72,18 @@ features/books/
 
 ## Component layers
 
-| Folder                   | Purpose                                           |
-| ------------------------ | ------------------------------------------------- |
-| `components/foundations` | Typography, headings, avatars                     |
-| `components/controls`    | Buttons and ratings                               |
-| `components/forms`       | Fields, inputs, selects, toggles, ranges          |
-| `components/display`     | Badges, status, skeletons, dividers               |
-| `components/surfaces`    | Cards, alerts, state blocks                       |
-| `components/navigation`  | Tabs, trees, navigation drawer                    |
-| `components/overlays`    | Dialogs, drawers, menus, popovers, toasts         |
-| `components/tables`      | Table primitives, data table, filters, pagination |
-| `components/charts`      | Charts, trackers, stat tiles                      |
-| `components/layout`      | App shell and page layouts                        |
+| Folder                   | Purpose                                            |
+| ------------------------ | -------------------------------------------------- |
+| `components/foundations` | Typography, headings, avatars                      |
+| `components/controls`    | Buttons and ratings                                |
+| `components/forms`       | Fields, inputs, selects, toggles, ranges           |
+| `components/display`     | Badges, status, skeletons, dividers                |
+| `components/surfaces`    | Cards, alerts, state blocks                        |
+| `components/navigation`  | Tabs, trees, navigation drawer                     |
+| `components/overlays`    | Dialogs, drawers, menus, popovers, toasts          |
+| `components/tables`      | Table primitives, data table, filters, pagination  |
+| `components/charts`      | Charts, trackers, stat tiles                       |
+| `components/layout`      | Page layouts, form grids, lists, and detail blocks |
 
 ## Supporting modules
 

@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { ArrowUpRight } from "lucide-react"
 import * as React from "react"
 
-import { Button, Card, CardBody, CardFooter, Field, Input, Skeleton } from "@/components"
+import { Button, Card, CardBody, CardFooter, Field, FormGrid, Input, Skeleton } from "@/components"
 import { DropdownSelect } from "@/components/forms/dropdown-select"
 import { ContentLayout } from "@/components/layout/content-layout"
 import { Section } from "@/components/surfaces/section"
@@ -64,8 +64,8 @@ export function SettingsPage() {
         <Section
           title="Library"
           description="Defaults for the catalog. Changes are stored in SQLite and published to every open session.">
-          <div className="space-y-4">
-            <Field label="Library name" required>
+          <FormGrid>
+            <Field label="Library name" required full>
               <Input
                 value={form.libraryName}
                 onChange={(event) => {
@@ -99,7 +99,8 @@ export function SettingsPage() {
             <Field
               label="Date format"
               hint="Used across tables, activity, and account details."
-              required>
+              required
+              full>
               <DropdownSelect
                 value={form.dateFormat}
                 onChange={(value) => {
@@ -108,12 +109,12 @@ export function SettingsPage() {
                 options={dateFormatOptions}
               />
             </Field>
-            <div className="flex justify-end pt-1">
-              <Button type="submit" isLoading={save.isPending} loadingText="Saving…">
-                <ArrowUpRight className="size-4" />
-                Save changes
-              </Button>
-            </div>
+          </FormGrid>
+          <div className="mt-4 flex justify-end">
+            <Button type="submit" isLoading={save.isPending} loadingText="Saving…">
+              <ArrowUpRight className="size-4" />
+              Save changes
+            </Button>
           </div>
         </Section>
 

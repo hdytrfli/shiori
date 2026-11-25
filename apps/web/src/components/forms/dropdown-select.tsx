@@ -18,11 +18,13 @@ export function DropdownSelect<T extends string>({
   value,
   onChange,
   options,
+  placeholder = "Select an option",
   className,
 }: {
   value: T
   onChange: (value: T) => void
   options: Array<{ value: T; label: string; icon?: React.ReactNode; group?: string }>
+  placeholder?: string
   className?: string
 }) {
   const field = useFieldState()
@@ -35,21 +37,25 @@ export function DropdownSelect<T extends string>({
       <DropdownMenuTrigger asChild>
         <Button
           variant="secondary"
+          data-select-trigger
           aria-invalid={invalid ? true : undefined}
           aria-describedby={field?.errorId}
           className={cn(
-            "w-full justify-between font-normal focus-visible:border-subtle",
+            "w-full justify-between font-normal focus-visible:border-subtle disabled:bg-surface-muted disabled:text-ink-muted",
             { "border-rose-600": invalid },
             className,
           )}>
-          <span className="flex min-w-0 items-center gap-2">
+          <span className={cn("flex min-w-0 items-center gap-2", { "text-ink-muted": !selected })}>
             {selected?.icon}
-            <span className="truncate">{selected?.label ?? value}</span>
+            <span className="truncate">{selected?.label ?? placeholder}</span>
           </span>
-          <ChevronDown className="size-4 shrink-0 text-ink-muted" />
+          <ChevronDown data-select-indicator className="size-4 shrink-0 text-ink-muted" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-(--radix-dropdown-menu-trigger-width)">
+      <DropdownMenuContent
+        align="start"
+        className="w-(--radix-dropdown-menu-trigger-width)"
+        footer={<DropdownMenuFooter>Choose an option</DropdownMenuFooter>}>
         <DropdownMenuRadioGroup
           value={value}
           onValueChange={(next) => {
@@ -71,7 +77,6 @@ export function DropdownSelect<T extends string>({
             )
           })}
         </DropdownMenuRadioGroup>
-        <DropdownMenuFooter>Choose an option</DropdownMenuFooter>
       </DropdownMenuContent>
     </DropdownMenu>
   )

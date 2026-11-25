@@ -8,11 +8,15 @@ import {
   Card,
   CardBody,
   CardFooter,
+  Field,
+  FormGrid,
   InfoList,
   InfoListItem,
+  Input,
   List,
   ListItem,
   TextLink,
+  Textarea,
 } from "@/components"
 import { ContentLayout } from "@/components/layout/content-layout"
 import { Section } from "@/components/surfaces/section"
@@ -48,6 +52,31 @@ export function PageLayoutsPage() {
           </CatalogItem>
         </CatalogGroup>
       </Section>
+      <Section
+        title="Form layout"
+        description="Use FormGrid for forms with two columns. Fields that need the full row, like textareas and option groups, use the full prop.">
+        <CatalogGroup>
+          <CatalogItem
+            name="Form grid"
+            excerpt="Two columns on small screens and up; long fields span the full row.">
+            <FormGrid>
+              <Field label="First name">
+                <Input placeholder="Avery" />
+              </Field>
+              <Field label="Last name">
+                <Input placeholder="Chen" />
+              </Field>
+              <Field label="Email" full>
+                <Input type="email" placeholder="avery@example.com" />
+              </Field>
+              <Field label="Notes">
+                <Textarea placeholder="Add a note about this record…" />
+              </Field>
+            </FormGrid>
+          </CatalogItem>
+        </CatalogGroup>
+      </Section>
+
       <Section
         title="Details"
         description="Label and value pairs for data detail views. Use rows for long values, or a grid for compact metadata.">

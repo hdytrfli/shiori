@@ -1,8 +1,9 @@
 import type { Book } from "@shiori/shared"
 import * as React from "react"
 
-import { Rating, StatusBadge } from "@/components"
+import { Rating } from "@/components"
 import type { DataTableColumn } from "@/components/tables/types"
+import { StatusBadge } from "@/features/books/status-badge"
 
 export function bookColumns({
   formatDate,

@@ -31,6 +31,19 @@ export function ControlsPage() {
             <Button variant="danger">Delete record</Button>
           </CatalogItem>
           <CatalogItem
+            name="Disabled"
+            excerpt="Disabled actions keep their shape; icon-only buttons still show their tooltip.">
+            <div className="flex flex-wrap items-center gap-2">
+              <Button disabled>Primary disabled</Button>
+              <Button variant="secondary" disabled>
+                Secondary disabled
+              </Button>
+              <Button variant="ghost" shape="icon" tooltip="More actions" disabled>
+                <MoreHorizontal className="size-4" />
+              </Button>
+            </div>
+          </CatalogItem>
+          <CatalogItem
             name="Sizes"
             excerpt="Default, compact, and inline controls for dense surfaces.">
             <div className="flex flex-wrap items-center gap-2">

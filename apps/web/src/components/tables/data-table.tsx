@@ -1,4 +1,3 @@
-import type { SortDirection } from "@shiori/shared"
 import { ChevronDown, ChevronUp, Settings2 } from "lucide-react"
 import * as React from "react"
 
@@ -24,11 +23,12 @@ import {
   TableRow,
 } from "@/components/tables/table"
 import { TablePagination } from "@/components/tables/table-pagination"
+import { TableSkeleton } from "@/components/tables/table-skeleton"
 import { cn } from "@/lib/format"
 
 import { DataTableFilter } from "./data-table-filter"
 import { TablePopover } from "./table-popover"
-import type { DataTableColumn, DataTableProps } from "./types"
+import type { DataTableColumn, DataTableProps, SortDirection } from "./types"
 
 function DataTableHeader<Row>({
   column,
@@ -218,6 +218,9 @@ export function DataTable<Row>({
               onChange={(event) => {
                 return onSearchChange(event.target.value)
               }}
+              onClear={() => {
+                return onSearchChange("")
+              }}
               placeholder={searchPlaceholder}
             />
           </div>
@@ -301,13 +304,11 @@ export function DataTable<Row>({
             </TableHead>
             <TableBody>
               {loading && !data && (
-                <TableRow>
-                  <TableCell
-                    colSpan={visibleColumns.length + 1}
-                    className="h-24 text-center text-ink-muted">
-                    Loading…
-                  </TableCell>
-                </TableRow>
+                <TableSkeleton
+                  rows={Math.min(size, 10)}
+                  columns={visibleColumns.length}
+                  leading={onSelectedChange ? 1 : 0}
+                />
               )}
               {!loading && items.length === 0 && (
                 <TableRow>

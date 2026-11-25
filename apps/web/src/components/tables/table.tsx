@@ -7,8 +7,8 @@ export type TableSize = "default" | "small" | "icon"
 const TableSizeContext = React.createContext<TableSize>("default")
 
 const cellSize: Record<TableSize, string> = {
-  default: "h-10 px-4 py-2",
-  small: "h-8 px-4 py-2 text-xs",
+  default: "h-12 px-4 py-2",
+  small: "h-10 px-4 py-2 text-xs",
   icon: "size-10 min-w-10 p-1 text-center",
 }
 

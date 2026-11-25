@@ -54,6 +54,12 @@ Pages call it once and put a page content component inside.
 </Section>
 ```
 
+## FormGrid
+
+- Two columns from `sm` up; `columns={1}` keeps a single column.
+- `Field full` spans both columns; textareas span automatically.
+- Use it inside `Section` content so forms share the same field rhythm.
+
 ## Rhythm
 
 | Layer           | Owns                                     |

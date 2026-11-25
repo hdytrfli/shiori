@@ -44,6 +44,7 @@ export function Input({
   onClear,
   onChange,
   type,
+  disabled,
   ref,
   ...props
 }: InputProps) {
@@ -58,7 +59,7 @@ export function Input({
   const isSearch = type === "search"
   const isControlled = props.value !== undefined
   const currentSearchValue = isControlled ? String(props.value) : searchValue
-  const showClear = isSearch && currentSearchValue.length > 0
+  const showClear = !disabled && isSearch && currentSearchValue.length > 0
   const hasLeadingIcon = isSearch || Boolean(leadingIcon)
   const hasTrailingIcon = Boolean(trailingIcon)
 
@@ -84,6 +85,7 @@ export function Input({
       <input
         ref={setRef}
         type={type}
+        disabled={disabled}
         onChange={(event) => {
           if (!isControlled) setSearchValue(event.target.value)
           onChange?.(event)
@@ -105,6 +107,7 @@ export function Input({
           <button
             type="button"
             aria-label="Clear search"
+            data-input-action
             className="absolute bottom-0 left-2 flex h-full items-center text-ink-muted transition-colors hover:text-ink"
             onClick={clearSearch}>
             <X className="size-4 shrink-0" aria-hidden="true" />
@@ -122,7 +125,13 @@ export function Input({
         )
       )}
       {trailingIcon && (
-        <div className="absolute right-0 bottom-0 flex h-full items-center justify-center px-3 text-ink-muted">
+        <div
+          aria-disabled={disabled ? true : undefined}
+          data-input-action
+          className={cn(
+            "absolute right-0 bottom-0 flex h-full items-center justify-center px-3 text-ink-muted",
+            { "pointer-events-none opacity-50": disabled },
+          )}>
           {trailingIcon}
         </div>
       )}

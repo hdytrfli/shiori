@@ -217,7 +217,14 @@ export function ShortcutsPage() {
                               <MoreHorizontal className="size-4" />
                             </Button>
                           </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end" className="w-56">
+                          <DropdownMenuContent
+                            align="end"
+                            className="w-56"
+                            footer={
+                              <DropdownMenuFooter className="max-w-56 truncate">
+                                {shortcut.url}
+                              </DropdownMenuFooter>
+                            }>
                             <DropdownMenuItem
                               onSelect={() => {
                                 return setSelected(shortcut)
@@ -233,9 +240,6 @@ export function ShortcutsPage() {
                               }}>
                               Delete shortcut
                             </DropdownMenuItem>
-                            <DropdownMenuFooter className="max-w-56 truncate">
-                              {shortcut.url}
-                            </DropdownMenuFooter>
                           </DropdownMenuContent>
                         </DropdownMenu>
                       </React.Fragment>
