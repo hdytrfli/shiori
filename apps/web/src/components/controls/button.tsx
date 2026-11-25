@@ -15,8 +15,9 @@ const buttonVariants = tv({
   base: "relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border px-3 py-2 text-center text-sm font-medium transition-colors duration-100 ease-in-out disabled:pointer-events-none border-transparent",
   variants: {
     variant: {
-      primary: "bg-ink text-canvas hover:brightness-90 disabled:bg-line",
-      secondary: "border-line text-ink bg-surface hover:bg-surface-muted disabled:text-ink-muted",
+      primary: "bg-ink text-canvas hover:brightness-90 disabled:bg-line disabled:text-ink-muted",
+      secondary:
+        "border-line text-ink bg-surface hover:bg-surface-muted disabled:border-line disabled:bg-surface-muted disabled:text-ink-muted",
       light: "text-ink bg-line hover:bg-line disabled:bg-surface-muted disabled:text-ink-muted",
       ghost: "text-ink bg-transparent hover:bg-surface-muted disabled:text-ink-muted",
       danger: "bg-rose-600 text-on-dark hover:brightness-90 disabled:bg-line",

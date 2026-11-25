@@ -4,20 +4,38 @@ import { tv } from "tailwind-variants"
 import { Checkbox } from "@/components/forms/checkbox"
 import { RadioItem } from "@/components/forms/radio"
 import { Switch } from "@/components/forms/switch"
+import { cn } from "@/lib/format"
 
 const optionCard = tv({
-  base: "flex cursor-pointer items-start justify-between gap-4 rounded-lg p-4 transition hover:bg-surface-muted",
+  base: "flex items-start justify-between gap-4 rounded-lg p-4 transition",
   variants: {
     checked: {
       true: "bg-surface-muted",
     },
     disabled: {
-      true: "pointer-events-none opacity-60",
+      true: "cursor-default",
+    },
+    readOnly: {
+      true: "cursor-default",
     },
   },
+  compoundVariants: [
+    {
+      readOnly: false,
+      disabled: false,
+      class: "cursor-pointer hover:bg-surface-muted",
+    },
+    {
+      readOnly: true,
+      disabled: false,
+      checked: false,
+      class: "border border-dashed border-line",
+    },
+  ],
   defaultVariants: {
     checked: false,
     disabled: false,
+    readOnly: false,
   },
 })
 
@@ -29,6 +47,7 @@ export function OptionCard({
   description,
   value,
   disabled = false,
+  readOnly = false,
   className,
 }: {
   control?: "checkbox" | "switch" | "radio"
@@ -38,15 +57,16 @@ export function OptionCard({
   description?: string
   value?: string
   disabled?: boolean
+  readOnly?: boolean
   className?: string
 }) {
-  const styles = optionCard({ checked, disabled, class: className })
+  const styles = optionCard({ checked, disabled, readOnly, class: className })
   const titleId = React.useId()
   const descriptionId = React.useId()
   const describedBy = description ? descriptionId : undefined
 
   const activate = () => {
-    if (disabled) return
+    if (disabled || readOnly) return
     if (control === "radio") {
       onChange(true)
       return
@@ -56,6 +76,7 @@ export function OptionCard({
 
   return (
     <div
+      aria-readonly={readOnly ? true : undefined}
       className={styles}
       onClick={(event) => {
         event.stopPropagation()
@@ -72,7 +93,7 @@ export function OptionCard({
         )}
       </div>
       <div
-        className="flex shrink-0 items-center"
+        className={cn("flex shrink-0 items-center", { "pointer-events-none": readOnly })}
         onClick={(event) => {
           event.stopPropagation()
         }}>

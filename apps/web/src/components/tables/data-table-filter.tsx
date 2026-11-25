@@ -27,6 +27,7 @@ function FilterTrigger({
   active,
   labelText,
   invalid,
+  disabled = false,
   onReset,
   ref,
   ...props
@@ -35,6 +36,7 @@ function FilterTrigger({
   active: boolean
   labelText: string
   invalid: boolean
+  disabled?: boolean
   onReset: () => void
   ref?: React.Ref<HTMLButtonElement>
 } & React.ComponentProps<typeof Button>) {
@@ -44,11 +46,12 @@ function FilterTrigger({
       ref={ref}
       type="button"
       variant="secondary"
+      disabled={disabled}
       data-select-trigger
       aria-invalid={invalid ? true : undefined}
       className={cn("w-full justify-between gap-x-1.5 font-normal sm:w-fit", {
         "border-rose-600": invalid,
-        "border-dashed text-ink-muted": !active && !invalid,
+        "border-dashed text-ink-muted": !active && !invalid && !disabled,
       })}>
       <span className="flex min-w-0 items-center gap-x-1.5">
         <span
@@ -73,7 +76,13 @@ function FilterTrigger({
           <React.Fragment>
             <span>{label}</span>
             <span className="h-4 w-px bg-line" aria-hidden="true" />
-            <span className="truncate font-medium text-ink">{labelText}</span>
+            <span
+              className={cn("truncate font-medium", {
+                "text-ink": !disabled,
+                "text-ink-muted": disabled,
+              })}>
+              {labelText}
+            </span>
           </React.Fragment>
         ) : (
           <span>{label}</span>
@@ -119,10 +128,14 @@ function FilterCheckboxList({
 export function DataTableFilter({
   filter,
   invalid = false,
+  readOnly = false,
+  disabled = false,
   variant = "checkbox",
 }: {
   filter: DataTableFilterConfig
   invalid?: boolean
+  readOnly?: boolean
+  disabled?: boolean
   variant?: "checkbox" | "multi" | "combobox"
 }) {
   const [selected, setSelected] = React.useState<string[]>(filter.value)
@@ -161,6 +174,26 @@ export function DataTableFilter({
     filter.onChange([])
   }
 
+  if (readOnly) {
+    return (
+      <div
+        aria-readonly="true"
+        className="flex w-full items-center justify-between gap-x-1.5 rounded-md border border-dashed border-line bg-surface px-3 py-2 text-sm font-normal sm:w-fit">
+        <span className="flex min-w-0 items-center gap-x-1.5">
+          {active ? (
+            <React.Fragment>
+              <span>{filter.label}</span>
+              <span className="h-4 w-px bg-line" aria-hidden="true" />
+              <span className="truncate font-medium text-ink">{labelText}</span>
+            </React.Fragment>
+          ) : (
+            <span>{filter.label}</span>
+          )}
+        </span>
+      </div>
+    )
+  }
+
   if (variant === "multi") {
     return (
       <DropdownMenu open={open} onOpenChange={setOpen}>
@@ -170,6 +203,7 @@ export function DataTableFilter({
             active={active}
             labelText={labelText}
             invalid={invalid}
+            disabled={disabled}
             onReset={reset}
           />
         </DropdownMenuTrigger>
@@ -225,6 +259,7 @@ export function DataTableFilter({
             active={active}
             labelText={labelText}
             invalid={invalid}
+            disabled={disabled}
             onReset={reset}
           />
         </PopoverTrigger>
@@ -312,6 +347,7 @@ export function DataTableFilter({
           active={active}
           labelText={labelText}
           invalid={invalid}
+          disabled={disabled}
           onReset={reset}
         />
       }

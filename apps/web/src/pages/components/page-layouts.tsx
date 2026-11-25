@@ -61,16 +61,16 @@ export function PageLayoutsPage() {
             excerpt="Two columns on small screens and up; long fields span the full row.">
             <FormGrid>
               <Field label="First name">
-                <Input placeholder="Avery" />
+                <Input placeholder="Enter first name" />
               </Field>
               <Field label="Last name">
-                <Input placeholder="Chen" />
+                <Input placeholder="Enter last name" />
               </Field>
               <Field label="Email" full>
-                <Input type="email" placeholder="avery@example.com" />
+                <Input type="email" placeholder="Enter email address" />
               </Field>
               <Field label="Notes">
-                <Textarea placeholder="Add a note about this record…" />
+                <Textarea placeholder="Enter a note" />
               </Field>
             </FormGrid>
           </CatalogItem>

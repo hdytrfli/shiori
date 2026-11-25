@@ -30,7 +30,7 @@ export function Textarea({ className, hasError, rows = 4, ref, ...props }: Texta
     <textarea
       ref={ref}
       rows={rows}
-      className={cn(style, className)}
+      className={cn(style, { "border-dashed": props.readOnly && !props.disabled }, className)}
       {...props}
       aria-invalid={ariaInvalid}
       aria-describedby={describedBy}

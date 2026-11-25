@@ -21,6 +21,8 @@ interface ComboboxShellProps<T extends string> {
   searchPlaceholder: string
   className?: string
   multiple: boolean
+  readOnly?: boolean
+  disabled?: boolean
   onSelect: (option: ComboboxOption<T>) => void
   onClear?: () => void
 }
@@ -32,6 +34,8 @@ function ComboboxShell<T extends string>({
   searchPlaceholder,
   className,
   multiple,
+  readOnly = false,
+  disabled = false,
   onSelect,
   onClear,
 }: ComboboxShellProps<T>) {
@@ -63,6 +67,24 @@ function ComboboxShell<T extends string>({
     setSearch("")
   }, [open])
 
+  if (readOnly) {
+    return (
+      <div
+        aria-readonly="true"
+        className={cn(
+          "flex w-full items-center rounded-md border border-dashed border-line bg-surface px-3 py-2 text-sm",
+          className,
+        )}>
+        <span
+          className={cn("min-w-0 truncate text-left", {
+            "text-ink-muted": selected.length === 0,
+          })}>
+          {summary}
+        </span>
+      </div>
+    )
+  }
+
   const choose = (option: ComboboxOption<T>) => {
     onSelect(option)
     if (!multiple) setOpen(false)
@@ -75,6 +97,7 @@ function ComboboxShell<T extends string>({
           variant="secondary"
           data-select-trigger
           role="combobox"
+          disabled={disabled}
           aria-expanded={open}
           aria-invalid={invalid ? true : undefined}
           aria-describedby={field?.errorId}
@@ -171,6 +194,8 @@ export function Combobox<T extends string>({
   options,
   placeholder = "Select an option",
   searchPlaceholder = "Search…",
+  readOnly = false,
+  disabled = false,
   className,
 }: {
   value: T
@@ -178,6 +203,8 @@ export function Combobox<T extends string>({
   options: ComboboxOption<T>[]
   placeholder?: string
   searchPlaceholder?: string
+  readOnly?: boolean
+  disabled?: boolean
   className?: string
 }) {
   return (
@@ -188,6 +215,8 @@ export function Combobox<T extends string>({
       searchPlaceholder={searchPlaceholder}
       className={className}
       multiple={false}
+      readOnly={readOnly}
+      disabled={disabled}
       onSelect={(option) => {
         onChange(option.value)
       }}
@@ -201,6 +230,8 @@ export function MultiCombobox<T extends string>({
   options,
   placeholder = "Select options",
   searchPlaceholder = "Search…",
+  readOnly = false,
+  disabled = false,
   className,
 }: {
   value: T[]
@@ -208,6 +239,8 @@ export function MultiCombobox<T extends string>({
   options: ComboboxOption<T>[]
   placeholder?: string
   searchPlaceholder?: string
+  readOnly?: boolean
+  disabled?: boolean
   className?: string
 }) {
   return (
@@ -218,6 +251,8 @@ export function MultiCombobox<T extends string>({
       searchPlaceholder={searchPlaceholder}
       className={className}
       multiple
+      readOnly={readOnly}
+      disabled={disabled}
       onSelect={(option) => {
         if (value.includes(option.value)) {
           onChange(

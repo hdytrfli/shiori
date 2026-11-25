@@ -121,30 +121,30 @@ export function OverlaysPage() {
                   }}>
                   <div className="min-h-0 flex-1 space-y-4 overflow-y-auto pr-1">
                     <Field label="Title" required>
-                      <Input placeholder="Website redesign" />
+                      <Input placeholder="Enter a project name" />
                     </Field>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <Field label="Owner" required>
-                        <Input placeholder="Avery Chen" />
+                        <Input placeholder="Choose an owner" />
                       </Field>
                       <Field label="Reference">
-                        <Input placeholder="PRJ-1234" />
+                        <Input placeholder="Enter a reference" />
                       </Field>
                     </div>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <Field label="Team">
-                        <Input placeholder="Design" />
+                        <Input placeholder="Choose a team" />
                       </Field>
                       <Field label="Start year">
-                        <Input type="number" placeholder="2026" />
+                        <Input type="number" placeholder="Enter a start year" />
                       </Field>
                     </div>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <Field label="Region">
-                        <Input placeholder="North America" />
+                        <Input placeholder="Choose a region" />
                       </Field>
                       <Field label="Priority">
-                        <Input placeholder="High" />
+                        <Input placeholder="Choose a priority" />
                       </Field>
                     </div>
                     <div className="grid gap-4 sm:grid-cols-2">
@@ -156,7 +156,7 @@ export function OverlaysPage() {
                         />
                       </Field>
                       <Field label="Type">
-                        <Input placeholder="Internal" />
+                        <Input placeholder="Choose a type" />
                       </Field>
                     </div>
                     <Field label="Notes">

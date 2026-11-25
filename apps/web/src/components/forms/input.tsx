@@ -45,6 +45,7 @@ export function Input({
   onChange,
   type,
   disabled,
+  readOnly,
   ref,
   ...props
 }: InputProps) {
@@ -59,7 +60,7 @@ export function Input({
   const isSearch = type === "search"
   const isControlled = props.value !== undefined
   const currentSearchValue = isControlled ? String(props.value) : searchValue
-  const showClear = !disabled && isSearch && currentSearchValue.length > 0
+  const showClear = !disabled && !readOnly && isSearch && currentSearchValue.length > 0
   const hasLeadingIcon = isSearch || Boolean(leadingIcon)
   const hasTrailingIcon = Boolean(trailingIcon)
 
@@ -86,6 +87,7 @@ export function Input({
         ref={setRef}
         type={type}
         disabled={disabled}
+        readOnly={readOnly}
         onChange={(event) => {
           if (!isControlled) setSearchValue(event.target.value)
           onChange?.(event)
@@ -93,6 +95,7 @@ export function Input({
         className={cn(
           inputStyles({ hasError: invalid, enableStepper }),
           {
+            "border-dashed": readOnly && !disabled,
             "pl-8": hasLeadingIcon,
             "pr-10": hasTrailingIcon,
           },
@@ -126,11 +129,10 @@ export function Input({
       )}
       {trailingIcon && (
         <div
-          aria-disabled={disabled ? true : undefined}
-          data-input-action
+          aria-disabled={disabled || readOnly ? true : undefined}
           className={cn(
             "absolute right-0 bottom-0 flex h-full items-center justify-center px-3 text-ink-muted",
-            { "pointer-events-none opacity-50": disabled },
+            { "pointer-events-none opacity-50": disabled || readOnly },
           )}>
           {trailingIcon}
         </div>

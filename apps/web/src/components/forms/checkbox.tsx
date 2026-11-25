@@ -6,14 +6,18 @@ import { cn } from "@/lib/format"
 function Checkbox({
   className,
   checked,
+  readOnly = false,
+  onCheckedChange,
   ref: forwardedRef,
   ...props
-}: React.ComponentProps<typeof CheckboxPrimitives.Root>) {
+}: React.ComponentProps<typeof CheckboxPrimitives.Root> & { readOnly?: boolean }) {
   return (
     <CheckboxPrimitives.Root
       ref={forwardedRef}
       {...props}
       checked={checked}
+      aria-readonly={readOnly ? true : undefined}
+      onCheckedChange={readOnly ? undefined : onCheckedChange}
       className={cn(
         "relative inline-flex size-4 shrink-0 appearance-none items-center justify-center rounded border border-line transition duration-100 ease-in-out enabled:cursor-pointer",
         "text-canvas",
@@ -21,6 +25,7 @@ function Checkbox({
         "data-disabled:border-line data-disabled:bg-surface-muted data-disabled:text-ink-muted",
         "enabled:data-[state=checked]:border-ink enabled:data-[state=checked]:bg-ink",
         "enabled:data-[state=indeterminate]:border-ink enabled:data-[state=indeterminate]:bg-ink",
+        { "border-dashed": readOnly && !props.disabled },
         className,
       )}
       tremor-id="tremor-raw">
