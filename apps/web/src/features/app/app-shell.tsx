@@ -33,10 +33,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/overlays/dropdown"
 import { Card, CardBody, CardFooter } from "@/components/surfaces/card"
+import { LoadingState } from "@/components/surfaces/loading-state"
 import { useAuth } from "@/hooks/use-auth"
 import { useServerEvents } from "@/hooks/use-server-events"
 import { useTheme } from "@/hooks/use-theme"
 import { api } from "@/lib/api"
+import { cn } from "@/lib/format"
+import { states } from "@/lib/shared-styles"
 
 const navigation = [
   { name: "Overview", href: "/", icon: LayoutGrid, end: true },
@@ -46,6 +49,9 @@ const navigation = [
   { name: "Activity log", href: "/logs", icon: Scroll, admin: true },
   { name: "Settings", href: "/settings", icon: Settings2, admin: true },
 ]
+
+const navItem = "flex items-center gap-x-2.5 rounded-md px-2 py-1.5 text-sm font-medium transition"
+const sidebarLabel = "px-2 text-xs leading-6 font-medium text-ink-muted"
 
 function AppBrand({ action }: { action?: React.ReactNode }) {
   return (
@@ -76,9 +82,11 @@ function SidebarContent({
   const navigate = useNavigate()
   const shortcutsQuery = useQuery({ queryKey: ["shortcuts"], queryFn: api.shortcuts.list })
   const statsQuery = useQuery({ queryKey: ["book-stats"], queryFn: api.books.stats })
-  const availableBooks = statsQuery.data?.available ?? 0
-  const borrowedBooks = statsQuery.data?.borrowed ?? 0
-  const overdueBooks = statsQuery.data?.overdue ?? 0
+  const libraryStats = [
+    { label: "Available", value: statsQuery.data?.available ?? 0, dot: "bg-emerald-500" },
+    { label: "Borrowed", value: statsQuery.data?.borrowed ?? 0, dot: "bg-sky-500" },
+    { label: "Late to return", value: statsQuery.data?.overdue ?? 0, dot: "bg-rose-600" },
+  ]
 
   const links = navigation.filter((item) => {
     return !item.admin || user?.role === "admin"
@@ -99,7 +107,7 @@ function SidebarContent({
               tooltip="Close navigation"
               onClick={onClose}
               aria-label="Close navigation">
-              <X className="size-4" aria-hidden="true" />
+              <X className="" aria-hidden="true" />
             </Button>
           ) : undefined
         }
@@ -114,10 +122,7 @@ function SidebarContent({
                 end={"end" in item ? item.end : false}
                 onClick={onNavigate}
                 className={({ isActive }) => {
-                  return (
-                    "flex items-center gap-x-2.5 rounded-md px-2 py-1.5 text-sm font-medium transition hover:bg-surface-muted " +
-                    (isActive ? "text-ink" : "text-ink-muted")
-                  )
+                  return cn(navItem, states.hover.surface, isActive ? "text-ink" : "text-ink-muted")
                 }}>
                 <item.icon className="size-4 shrink-0" aria-hidden="true" />
                 {item.name}
@@ -127,16 +132,15 @@ function SidebarContent({
         </ul>
 
         <div>
-          <span className="px-2 text-xs leading-6 font-medium text-ink-muted">Shortcuts</span>
+          <span className={sidebarLabel}>Shortcuts</span>
           <ul aria-label="shortcuts" role="list" className="mt-1 space-y-0.5">
             {shortcuts.map((shortcut) => {
               const external =
                 shortcut.url.startsWith("http://") || shortcut.url.startsWith("https://")
-              const className =
-                "flex items-center gap-x-2.5 rounded-md px-2 py-1.5 text-sm font-medium text-ink-muted transition hover:bg-surface-muted hover:text-ink"
+              const className = cn(navItem, "text-ink-muted", states.hover.emphasis)
               const content = (
                 <React.Fragment>
-                  <Link2 className="size-4 shrink-0" aria-hidden="true" />
+                  <Link2 className="shrink-0" aria-hidden="true" />
                   {shortcut.title}
                 </React.Fragment>
               )
@@ -163,10 +167,10 @@ function SidebarContent({
         </div>
 
         <div>
-          <span className="px-2 text-xs leading-6 font-medium text-ink-muted">Actions</span>
-          <div className="mt-1 flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm font-medium text-ink-muted">
+          <span className={sidebarLabel}>Actions</span>
+          <div className={cn(navItem, "mt-1 justify-between text-ink-muted")}>
             <span className="flex items-center gap-x-2.5">
-              {theme === "dark" ? <Moon className="size-4" /> : <Sun className="size-4" />}
+              {theme === "dark" ? <Moon className="" /> : <Sun className="" />}
               Dark mode
             </span>
             <Switch
@@ -184,27 +188,17 @@ function SidebarContent({
           <CardBody>
             <div className="text-xs font-medium text-ink-muted">Library</div>
             <div className="mt-3 space-y-1.5 text-xs">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-ink-muted">
-                  <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-                  Available
-                </span>
-                <span className="text-ink tabular-nums">{availableBooks}</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-ink-muted">
-                  <span className="size-1.5 rounded-full bg-sky-500" aria-hidden="true" />
-                  Borrowed
-                </span>
-                <span className="text-ink tabular-nums">{borrowedBooks}</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-ink-muted">
-                  <span className="size-1.5 rounded-full bg-rose-600" aria-hidden="true" />
-                  Late to return
-                </span>
-                <span className="text-ink tabular-nums">{overdueBooks}</span>
-              </div>
+              {libraryStats.map((stat) => {
+                return (
+                  <div key={stat.label} className="flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 text-ink-muted">
+                      <span className={cn("size-1.5 rounded-full", stat.dot)} aria-hidden="true" />
+                      {stat.label}
+                    </span>
+                    <span className="text-ink tabular-nums">{stat.value}</span>
+                  </div>
+                )
+              })}
             </div>
           </CardBody>
           <CardFooter className="flex items-center justify-end text-xs">
@@ -230,7 +224,7 @@ function SidebarContent({
                   {user?.role === "admin" ? "Administrator" : "Member"}
                 </span>
               </span>
-              <ChevronDown className="size-4 shrink-0 text-ink-muted" />
+              <ChevronDown className="shrink-0 text-ink-muted" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent
@@ -254,7 +248,7 @@ function SidebarContent({
             {user?.role === "admin" && (
               <React.Fragment>
                 <DropdownMenuItem
-                  icon={<Settings2 className="size-4" />}
+                  icon={<Settings2 className="" />}
                   onSelect={() => {
                     onNavigate?.()
                     navigate("/settings")
@@ -262,7 +256,7 @@ function SidebarContent({
                   Settings
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  icon={<Users className="size-4" />}
+                  icon={<Users className="" />}
                   onSelect={() => {
                     onNavigate?.()
                     navigate("/settings/users")
@@ -273,7 +267,7 @@ function SidebarContent({
               </React.Fragment>
             )}
             <DropdownMenuItem
-              icon={<LogOut className="size-4" />}
+              icon={<LogOut className="" />}
               onSelect={() => {
                 onNavigate?.()
                 void logout()
@@ -325,7 +319,7 @@ export function AppShell() {
               onClick={() => {
                 return setMobileOpen(true)
               }}>
-              <Menu className="size-4" aria-hidden="true" />
+              <Menu className="" aria-hidden="true" />
             </Button>
           }
         />
@@ -351,7 +345,7 @@ export function AppShell() {
 
         <main className="min-w-0 flex-1">
           <div className="px-4 sm:px-6 lg:px-10">
-            <React.Suspense fallback={<div className="text-sm text-ink-muted">Loading…</div>}>
+            <React.Suspense fallback={<LoadingState title="Loading…" />}>
               <Outlet />
             </React.Suspense>
           </div>

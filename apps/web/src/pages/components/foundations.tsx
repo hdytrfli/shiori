@@ -148,7 +148,7 @@ export function FoundationsPage() {
               excerpt="A cross-functional initiative covering discovery, delivery, and launch across the next two quarters of the year."
               actions={
                 <Button variant="ghost">
-                  <ArrowLeft className="size-4" />
+                  <ArrowLeft className="" />
                   Back to projects
                 </Button>
               }

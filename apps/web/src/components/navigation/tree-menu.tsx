@@ -3,13 +3,17 @@ import * as React from "react"
 import { tv } from "tailwind-variants"
 
 import { Badge } from "@/components/display/badge"
+import { cn } from "@/lib/format"
+import { states } from "@/lib/shared-styles"
 
 const tree = tv({
   slots: {
     root: "space-y-0.5",
     group: "mt-0.5 ml-3.5 space-y-0.5 border-l border-line pl-2",
-    button:
-      "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm text-ink-muted transition outline-none select-none hover:bg-surface-muted hover:text-ink",
+    button: cn(
+      "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm text-ink-muted transition outline-none select-none",
+      states.hover.emphasis,
+    ),
     chevron: "size-4 shrink-0 text-ink-muted transition-transform duration-150",
     spacer: "size-4 shrink-0",
     label: "min-w-0 flex-1 truncate",

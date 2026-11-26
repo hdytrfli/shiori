@@ -10,6 +10,7 @@ import {
   DrawerClose,
   DrawerContent,
   DrawerFooter,
+  DrawerForm,
   DrawerHeader,
   DrawerTitle,
 } from "@/components/overlays/drawer"
@@ -83,12 +84,12 @@ export function UserSheet({
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent className="sm:max-w-xl">
+      <DrawerContent size="xl">
         <DrawerHeader>
           <DrawerTitle>Account details</DrawerTitle>
         </DrawerHeader>
-        <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
-          <DrawerBody className="-mx-6 overflow-y-auto border-t border-line px-6">
+        <DrawerForm onSubmit={submit}>
+          <DrawerBody>
             <FormGrid>
               <Field label="Name" required>
                 <Input
@@ -109,7 +110,10 @@ export function UserSheet({
                   required
                 />
               </Field>
-              <Field label="New password" hint="Leave blank to keep the current password." full>
+              <Field
+                label="New password"
+                hint="Leave blank to keep the current password."
+                span="full">
                 <Input
                   type="password"
                   autoComplete="new-password"
@@ -132,46 +136,43 @@ export function UserSheet({
             </FormGrid>
           </DrawerBody>
           <DrawerFooter>
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end">
-              <DrawerClose asChild>
-                <Button type="button" variant="secondary" disabled={pending || deleting}>
-                  Cancel
-                </Button>
-              </DrawerClose>
-              <Button type="submit" isLoading={pending} loadingText="Saving…">
-                <ArrowUpRight className="size-4" />
-                Save changes
+            <DrawerClose asChild>
+              <Button type="button" variant="secondary" disabled={pending || deleting}>
+                Cancel
               </Button>
-              {onDelete && (
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button type="button" variant="ghost" shape="icon" tooltip="More user actions">
-                      <MoreHorizontal className="size-4" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent
-                    align="end"
-                    className="w-56"
-                    footer={
-                      <DropdownMenuFooter>
-                        Removes the account and signs the user out.
-                      </DropdownMenuFooter>
-                    }>
-                    <DropdownMenuItem
-                      icon={<Trash2 className="size-4" />}
-                      tone="danger"
-                      disabled={deleting}
-                      onSelect={() => {
-                        return setConfirmDeleteOpen(true)
-                      }}>
-                      Delete user
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              )}
-            </div>
+            </DrawerClose>
+            <Button type="submit" isLoading={pending} loadingText="Saving…">
+              <ArrowUpRight className="" />
+              Save changes
+            </Button>
+            {onDelete && (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button type="button" variant="ghost" shape="icon" tooltip="More user actions">
+                    <MoreHorizontal className="" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  align="end"
+                  footer={
+                    <DropdownMenuFooter>
+                      Removes the account and signs the user out.
+                    </DropdownMenuFooter>
+                  }>
+                  <DropdownMenuItem
+                    icon={<Trash2 className="" />}
+                    tone="danger"
+                    disabled={deleting}
+                    onSelect={() => {
+                      return setConfirmDeleteOpen(true)
+                    }}>
+                    Delete user
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
           </DrawerFooter>
-        </form>
+        </DrawerForm>
         <ConfirmDialog
           open={confirmDeleteOpen}
           onOpenChange={setConfirmDeleteOpen}

@@ -10,22 +10,27 @@ import {
   TooltipTrigger,
 } from "@/components/overlays/tooltip"
 import { cn } from "@/lib/format"
+import { height, radius, square, states } from "@/lib/shared-styles"
 
 const buttonVariants = tv({
-  base: "relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border px-3 py-2 text-center text-sm font-medium transition-colors duration-100 ease-in-out disabled:pointer-events-none border-transparent",
+  base: [
+    "relative inline-flex items-center justify-center gap-2 whitespace-nowrap border px-3 py-2 text-center text-sm font-medium text-ink transition-colors duration-100 ease-in-out disabled:pointer-events-none border-transparent",
+    radius.control,
+    height.control,
+    states.disabled.native,
+  ],
   variants: {
     variant: {
-      primary: "bg-ink text-canvas hover:brightness-90 disabled:bg-line disabled:text-ink-muted",
-      secondary:
-        "border-line text-ink bg-surface hover:bg-surface-muted disabled:border-line disabled:bg-surface-muted disabled:text-ink-muted",
-      light: "text-ink bg-line hover:bg-line disabled:bg-surface-muted disabled:text-ink-muted",
-      ghost: "text-ink bg-transparent hover:bg-surface-muted disabled:text-ink-muted",
-      danger: "bg-rose-600 text-on-dark hover:brightness-90 disabled:bg-line",
+      primary: "bg-ink text-canvas hover:brightness-90",
+      secondary: cn("border-line bg-surface", states.hover.surface),
+      light: "bg-line hover:bg-line",
+      ghost: cn("bg-transparent", states.hover.surface),
+      danger: "bg-rose-600 text-on-dark hover:brightness-90",
     },
     size: {
       md: "",
-      sm: "px-2 py-1 text-xs",
-      xs: "gap-1 px-1.5 py-0.5 text-xs",
+      sm: height.small + " px-2 py-1 text-xs",
+      xs: height.tiny + " gap-1 px-1.5 py-0.5 text-xs",
     },
     shape: {
       default: "",
@@ -33,9 +38,9 @@ const buttonVariants = tv({
     },
   },
   compoundVariants: [
-    { shape: "icon", size: "md", class: "size-9.5 p-2" },
-    { shape: "icon", size: "sm", class: "size-8 p-1.5" },
-    { shape: "icon", size: "xs", class: "size-8 p-1.5" },
+    { shape: "icon", size: "md", class: square.control + " p-2" },
+    { shape: "icon", size: "sm", class: square.small + " p-1.5" },
+    { shape: "icon", size: "xs", class: square.small + " p-1.5" },
   ],
   defaultVariants: {
     variant: "primary",
@@ -83,7 +88,7 @@ export function Button({
       aria-label={label}>
       {isLoading ? (
         <React.Fragment>
-          <Loader className="size-4 shrink-0 animate-spin" aria-hidden="true" />
+          <Loader className="shrink-0 animate-spin" aria-hidden="true" />
           {shape !== "icon" && (loadingText ?? "Loading...")}
         </React.Fragment>
       ) : (

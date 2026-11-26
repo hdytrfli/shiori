@@ -248,7 +248,7 @@ function Legend({ ref, ...props }: LegendProps) {
         })}>
         {categories.map((category, index) => (
           <LegendItem
-            key={`item-${index}`}
+            key={"item-" + index}
             name={category}
             color={colors[index] as AvailableChartColorsKeys}
             onClick={onClickLegendItem}
@@ -366,7 +366,7 @@ const ChartTooltip = ({ active, payload, valueFormatter }: ChartTooltipProps) =>
         </div>
         <div className={cn("space-y-1 bg-on-dark-soft px-4 py-2")}>
           {legendPayload.map(({ value, category, color }, index) => (
-            <div key={`id-${index}`} className="flex items-center justify-between space-x-8">
+            <div key={"id-" + index} className="flex items-center justify-between space-x-8">
               <div className="flex items-center space-x-2">
                 <span
                   aria-hidden="true"
@@ -461,7 +461,7 @@ function CustomCursor({ cursorIndex, ...cursorProps }: any) {
         height={height}
         className={cursorClassName}
       />
-      <g transform={`translate(${translateX}, ${y + height + 6})`}>
+      <g transform={"translate(" + translateX + ", " + (y + height + 6) + ")"}>
         <rect
           className="fill-line dark:fill-line"
           width={textWidth + 2 * padding}

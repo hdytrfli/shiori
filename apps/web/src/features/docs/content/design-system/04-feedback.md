@@ -32,7 +32,8 @@ Use a toast after an action the user just completed. Do not use it for page-load
 ## Dialogs and drawers
 
 - `DialogContent` is centered, scrolls when tall, and ends with `DialogFooter`.
-- `DrawerContent` is a right-side sheet on desktop and full-width on mobile, and ends with `DrawerFooter`.
+- `DrawerContent` is a right-side sheet on desktop and full-width on mobile, accepts a `size` (`lg`, `xl`, `2xl`), and ends with `DrawerFooter`.
+- `DrawerBody` owns edge alignment and scrolling; use `DrawerForm` for the standard full-height form layout.
 - Footers reach the container edge and own the bottom radius.
 - Dialogs cap at `max-h-svh`; dropdowns and popovers use the Radix available height with `overflow-y-auto`, so long content scrolls instead of overflowing.
 

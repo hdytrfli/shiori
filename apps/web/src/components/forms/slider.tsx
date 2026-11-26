@@ -2,6 +2,7 @@ import * as React from "react"
 import { tv } from "tailwind-variants"
 
 import { cn } from "@/lib/format"
+import { states } from "@/lib/shared-styles"
 
 const slider = tv({
   slots: {
@@ -10,7 +11,24 @@ const slider = tv({
     rail: "pointer-events-none absolute inset-0 rounded-full bg-surface-muted",
     fill: "torii-slider-fill pointer-events-none absolute inset-y-0 left-0 rounded-full bg-ink",
     input:
-      "torii-slider absolute inset-0 h-full w-full cursor-pointer appearance-none bg-transparent disabled:cursor-default disabled:opacity-50",
+      "torii-slider absolute inset-0 h-full w-full cursor-pointer appearance-none bg-transparent",
+  },
+  variants: {
+    disabled: {
+      true: {
+        root: states.disabled.soft,
+        input: "cursor-default opacity-50",
+      },
+    },
+    readOnly: {
+      true: {
+        input: "cursor-default",
+      },
+    },
+  },
+  defaultVariants: {
+    disabled: false,
+    readOnly: false,
   },
 })
 
@@ -34,8 +52,8 @@ export function Slider({
   const lowest = Number(min)
   const highest = Number(max)
   const percent = highest === lowest ? 0 : ((value - lowest) / (highest - lowest)) * 100
-  const styles = slider()
-  const root = cn(styles.root(), { "opacity-50": disabled }, className)
+  const styles = slider({ disabled })
+  const root = cn(styles.root(), className)
 
   return (
     <div className={root}>
@@ -56,7 +74,7 @@ export function Slider({
             if (readOnly || disabled) return
             return onChange(Number(event.target.value))
           }}
-          className={cn(styles.input(), { "cursor-default": readOnly })}
+          className={styles.input({ readOnly })}
           {...props}
         />
       </div>

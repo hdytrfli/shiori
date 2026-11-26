@@ -18,6 +18,7 @@ import {
 import { DataTable } from "@/components/tables/data-table"
 import { logColumns } from "@/features/logs/columns"
 import { useDateFormat } from "@/hooks/use-date-format"
+import { useSet } from "@/hooks/use-set"
 import { useToast } from "@/hooks/use-toast"
 import { api } from "@/lib/api"
 import { cn } from "@/lib/format"
@@ -47,7 +48,7 @@ export function LogsPage() {
     { history: "replace", scroll: false },
   )
   const [selectedLog, setSelectedLog] = React.useState<LogRow | null>(null)
-  const [selected, setSelected] = React.useState<Set<string>>(new Set())
+  const selection = useSet<string>()
   const [wrap, setWrap] = React.useState(true)
   const deferredSearch = React.useDeferredValue(query.keyword)
   const levels = query.level.filter((value): value is LogLevel => {
@@ -74,7 +75,7 @@ export function LogsPage() {
       return api.logs.delete(ids)
     },
     onSuccess: () => {
-      setSelected(new Set())
+      selection.clear()
       void queryClient.invalidateQueries({ queryKey: ["logs"] })
       toast({
         title: "Selected events deleted",
@@ -109,7 +110,7 @@ export function LogsPage() {
         searchPlaceholder="Search events…"
         onSearchChange={(value) => {
           void setQuery({ keyword: value, page: 1 })
-          setSelected(new Set())
+          selection.clear()
         }}
         filters={[
           {
@@ -124,7 +125,7 @@ export function LogsPage() {
             value: levels,
             onChange: (value) => {
               void setQuery({ level: value, page: 1 })
-              setSelected(new Set())
+              selection.clear()
             },
           },
         ]}
@@ -137,14 +138,14 @@ export function LogsPage() {
         size={query.size}
         onPageChange={(next) => {
           void setQuery({ page: next + 1 })
-          setSelected(new Set())
+          selection.clear()
         }}
         onPageSizeChange={(size) => {
           void setQuery({ size, page: 1 })
-          setSelected(new Set())
+          selection.clear()
         }}
-        selected={selected}
-        onSelectedChange={setSelected}
+        selected={selection.values}
+        onSelectedChange={selection.replace}
         onRowClick={(log) => {
           return setSelectedLog(log)
         }}
@@ -154,9 +155,9 @@ export function LogsPage() {
             shortcut: "d",
             disabled: removeMany.isPending,
             onAction: () => {
-              const confirmed = window.confirm("Delete " + selected.size + " selected event(s)?")
+              const confirmed = window.confirm("Delete " + selection.size + " selected event(s)?")
               if (!confirmed) return
-              const ids = [...selected].map(Number)
+              const ids = [...selection.values].map(Number)
               removeMany.mutate(ids)
             },
           },
@@ -171,11 +172,11 @@ export function LogsPage() {
         onOpenChange={(open) => {
           if (!open) setSelectedLog(null)
         }}>
-        <DrawerContent className="sm:max-w-2xl">
+        <DrawerContent size="2xl">
           <DrawerHeader>
             <DrawerTitle>Log #{selectedLog?.id}</DrawerTitle>
           </DrawerHeader>
-          <DrawerBody className="-mx-6 space-y-4 overflow-y-auto border-t border-line px-6">
+          <DrawerBody className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <div className="text-xs font-medium text-ink-muted">Time</div>

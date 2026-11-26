@@ -56,8 +56,8 @@ Pages call it once and put a page content component inside.
 
 ## FormGrid
 
-- Two columns from `sm` up; `columns={1}` keeps a single column.
-- `Field full` spans both columns; textareas span automatically.
+- `columns` sets the `--column-size` custom property used by the responsive grid template, so `columns={1}` keeps a single column.
+- `Field span="full"` spans the row; `span={n}` spans multiple columns. Textareas span automatically.
 - Use it inside `Section` content so forms share the same field rhythm.
 
 ## Rhythm

@@ -6,6 +6,7 @@ import { Check, ChevronRight, CircleDot } from "lucide-react"
 import * as React from "react"
 
 import { cn } from "@/lib/format"
+import { menu, overlay, surface } from "@/lib/shared-styles"
 
 const DropdownMenu = DropdownMenuPrimitives.Root
 
@@ -26,17 +27,10 @@ function DropdownMenuSubMenuTrigger({
   return (
     <DropdownMenuPrimitives.SubTrigger
       ref={forwardedRef}
-      className={cn(
-        "relative flex cursor-default items-center rounded-lg px-2 py-1.5 text-sm font-normal transition-colors outline-none select-none",
-        "text-ink dark:text-ink",
-        "data-disabled:pointer-events-none data-disabled:text-ink-muted data-disabled:hover:bg-none dark:data-disabled:text-ink-muted",
-        "focus-visible:bg-surface-muted data-[state=open]:bg-surface-muted focus-visible:dark:bg-surface-muted data-[state=open]:dark:bg-surface-muted",
-        "hover:bg-surface-muted hover:dark:bg-surface-muted",
-        className,
-      )}
+      className={cn(menu.item, "cursor-default", "data-[state=open]:bg-surface-muted", className)}
       {...props}>
       {children}
-      <ChevronRight className="ml-auto size-4 shrink-0 text-ink-muted" aria-hidden="true" />
+      <ChevronRight className="ml-auto shrink-0 text-ink-muted" aria-hidden="true" />
     </DropdownMenuPrimitives.SubTrigger>
   )
 }
@@ -53,12 +47,11 @@ function DropdownMenuSubMenuContent({
         ref={forwardedRef}
         collisionPadding={collisionPadding}
         className={cn(
-          "relative z-50 rounded-lg border border-line bg-surface p-1.5",
+          surface.panel,
+          "relative z-50 p-1.5",
           "min-w-32",
           "max-h-60 overflow-y-auto",
-          "bg-surface dark:bg-surface",
           "text-ink dark:text-ink",
-          "border-line",
           "torii-dropdown",
           className,
         )}
@@ -84,11 +77,10 @@ function DropdownMenuContent({
       <DropdownMenuPrimitives.Content
         ref={forwardedRef}
         className={cn(
-          "relative z-50 flex max-h-60 flex-col overflow-hidden rounded-lg border border-line bg-surface p-1.5",
+          surface.panel,
+          "relative z-50 flex max-h-60 flex-col overflow-hidden p-1.5",
           "min-w-56",
-          "bg-surface dark:bg-surface",
           "text-ink dark:text-ink",
-          "border-line",
           "torii-dropdown",
           className,
         )}
@@ -147,14 +139,7 @@ function DropdownMenuItem({
   return (
     <DropdownMenuPrimitives.Item
       ref={forwardedRef}
-      className={cn(
-        "group/DropdownMenuItem relative flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-normal transition-colors outline-none select-none",
-        "text-ink dark:text-ink",
-        "data-disabled:pointer-events-none data-disabled:text-ink-muted data-disabled:hover:bg-none dark:data-disabled:text-ink-muted",
-        "focus-visible:bg-surface-muted focus-visible:dark:bg-surface-muted",
-        "hover:bg-surface-muted hover:dark:bg-surface-muted",
-        className,
-      )}
+      className={cn(menu.item, "group/DropdownMenuItem cursor-pointer gap-2", className)}
       {...props}>
       {children}
       <DropdownMenuTrailing hint={hint} shortcut={shortcut} icon={icon} tone={tone} />
@@ -179,14 +164,7 @@ function DropdownMenuCheckboxItem({
   return (
     <DropdownMenuPrimitives.CheckboxItem
       ref={forwardedRef}
-      className={cn(
-        "group/DropdownMenuCheckboxItem relative flex cursor-pointer items-center gap-x-2 rounded-lg px-2 py-1.5 text-sm font-normal transition-colors outline-none select-none",
-        "text-ink dark:text-ink",
-        "data-disabled:pointer-events-none data-disabled:text-ink-muted data-disabled:hover:bg-none dark:data-disabled:text-ink-muted",
-        "focus-visible:bg-surface-muted focus-visible:dark:bg-surface-muted",
-        "hover:bg-surface-muted hover:dark:bg-surface-muted",
-        className,
-      )}
+      className={cn(menu.item, "group/DropdownMenuCheckboxItem cursor-pointer gap-2", className)}
       checked={checked}
       {...props}>
       {children}
@@ -202,7 +180,7 @@ function DropdownMenuCheckboxItem({
             )}
             <Check
               aria-hidden="true"
-              className="hidden size-4 shrink-0 text-ink group-data-[state=checked]/DropdownMenuCheckboxItem:block"
+              className="hidden shrink-0 text-ink group-data-[state=checked]/DropdownMenuCheckboxItem:block"
             />
           </React.Fragment>
         }
@@ -229,14 +207,7 @@ function DropdownMenuRadioItem({
   return (
     <DropdownMenuPrimitives.RadioItem
       ref={forwardedRef}
-      className={cn(
-        "group/DropdownMenuRadioItem relative flex cursor-pointer items-center gap-x-2 rounded-lg px-2 py-1.5 text-sm font-normal transition-colors outline-none select-none",
-        "text-ink dark:text-ink",
-        "data-disabled:pointer-events-none data-disabled:text-ink-muted data-disabled:hover:bg-none dark:data-disabled:text-ink-muted",
-        "focus-visible:bg-surface-muted focus-visible:dark:bg-surface-muted",
-        "hover:bg-surface-muted hover:dark:bg-surface-muted",
-        className,
-      )}
+      className={cn(menu.item, "group/DropdownMenuRadioItem cursor-pointer gap-2", className)}
       {...props}>
       {children}
       <DropdownMenuTrailing
@@ -256,13 +227,13 @@ function DropdownMenuRadioItem({
             {iconType === "radio" && (
               <CircleDot
                 aria-hidden="true"
-                className="hidden size-4 shrink-0 text-ink group-data-[state=checked]/DropdownMenuRadioItem:block"
+                className="hidden shrink-0 text-ink group-data-[state=checked]/DropdownMenuRadioItem:block"
               />
             )}
             {iconType === "check" && (
               <Check
                 aria-hidden="true"
-                className="hidden size-4 shrink-0 text-ink group-data-[state=checked]/DropdownMenuRadioItem:block"
+                className="hidden shrink-0 text-ink group-data-[state=checked]/DropdownMenuRadioItem:block"
               />
             )}
           </React.Fragment>
@@ -280,11 +251,7 @@ function DropdownMenuLabel({
   return (
     <DropdownMenuPrimitives.Label
       ref={forwardedRef}
-      className={cn(
-        "px-2 py-2 text-xs font-normal tracking-wide",
-        "text-ink-muted dark:text-ink-muted",
-        className,
-      )}
+      className={cn(menu.label, className)}
       {...props}
     />
   )
@@ -313,7 +280,8 @@ function DropdownMenuFooter({
     <div
       ref={forwardedRef}
       className={cn(
-        "-mx-1.5 mt-1.5 -mb-1.5 rounded-b-lg border-t border-line bg-surface-muted px-3 py-2 text-xs font-normal text-ink-muted",
+        overlay.footer,
+        "-mx-1.5 mt-1.5 -mb-1.5 px-3 py-2 text-xs font-normal text-ink-muted",
         className,
       )}
       {...props}

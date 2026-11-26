@@ -21,7 +21,7 @@ export function ProgressCircle({
     <svg
       width={radius * 2}
       height={radius * 2}
-      viewBox={`0 0 ${radius * 2} ${radius * 2}`}
+      viewBox={"0 0 " + radius * 2 + " " + radius * 2}
       className={cn("-rotate-90 transform", className)}
       role="progressbar"
       aria-valuenow={value}
@@ -41,7 +41,7 @@ export function ProgressCircle({
         cx={radius}
         cy={radius}
         strokeWidth={strokeWidth}
-        strokeDasharray={`${circumference} ${circumference}`}
+        strokeDasharray={circumference + " " + circumference}
         strokeDashoffset={offset}
         fill="transparent"
         strokeLinecap="round"

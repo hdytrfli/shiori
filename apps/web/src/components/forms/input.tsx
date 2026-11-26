@@ -4,21 +4,22 @@ import { tv, type VariantProps } from "tailwind-variants"
 
 import { useFieldState } from "@/components/forms/field"
 import { cn } from "@/lib/format"
+import { field, height, states } from "@/lib/shared-styles"
 
-const focusInput = "focus-visible:border-subtle"
-const hasErrorInput = "border-rose-600"
+const hasErrorInput = states.invalid
 
 const inputStyles = tv({
   base: [
-    "relative block w-full min-w-0 appearance-none truncate rounded-md border px-2.5 py-2 transition sm:text-sm",
-    "border-line text-ink placeholder:text-ink-muted bg-surface",
-    "disabled:border-line disabled:bg-surface-muted disabled:text-ink-muted",
-    "file:-my-2 file:-ml-2.5 file:cursor-pointer file:rounded-l-md file:rounded-r-none file:border-0 file:px-3 file:py-2 file:outline-none file:border-solid file:border-line file:bg-surface-muted file:text-ink-muted file:hover:bg-surface-muted",
-    focusInput,
+    "relative block w-full min-w-0 appearance-none truncate transition",
+    field.base,
+    height.control,
+    states.readOnly.native,
+    "file:-my-2 file:-ml-3 file:cursor-pointer file:rounded-l-md file:rounded-r-none file:border-0 file:px-3 file:py-2 file:outline-none file:border-solid file:border-line file:bg-surface-muted file:text-ink-muted file:hover:bg-surface-muted",
     "[&::--webkit-search-cancel-button]:hidden [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden",
   ],
   variants: {
     hasError: { true: hasErrorInput },
+    disabled: { true: states.disabled.native },
     enableStepper: {
       false:
         "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",
@@ -93,9 +94,12 @@ export function Input({
           onChange?.(event)
         }}
         className={cn(
-          inputStyles({ hasError: invalid, enableStepper }),
+          inputStyles({
+            hasError: invalid,
+            enableStepper,
+            disabled,
+          }),
           {
-            "border-dashed": readOnly && !disabled,
             "pl-8": hasLeadingIcon,
             "pr-10": hasTrailingIcon,
           },
@@ -113,11 +117,11 @@ export function Input({
             data-input-action
             className="absolute bottom-0 left-2 flex h-full items-center text-ink-muted transition-colors hover:text-ink"
             onClick={clearSearch}>
-            <X className="size-4 shrink-0" aria-hidden="true" />
+            <X className="shrink-0" aria-hidden="true" />
           </button>
         ) : (
           <div className="pointer-events-none absolute bottom-0 left-2 flex h-full items-center justify-center text-ink-muted">
-            <Search className="size-4 shrink-0" aria-hidden="true" />
+            <Search className="shrink-0" aria-hidden="true" />
           </div>
         )
       ) : (
@@ -132,7 +136,7 @@ export function Input({
           aria-disabled={disabled || readOnly ? true : undefined}
           className={cn(
             "absolute right-0 bottom-0 flex h-full items-center justify-center px-3 text-ink-muted",
-            { "pointer-events-none opacity-50": disabled || readOnly },
+            { [states.disabled.soft]: disabled || readOnly },
           )}>
           {trailingIcon}
         </div>

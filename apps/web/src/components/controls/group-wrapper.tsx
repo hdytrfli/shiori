@@ -1,11 +1,19 @@
 import * as React from "react"
 import { tv } from "tailwind-variants"
 
+import { states } from "@/lib/shared-styles"
+
 const groupWrapper = tv({
   base: "torii-group",
   variants: {
     invalid: {
-      true: "[&_input]:border-rose-600 [&_textarea]:border-rose-600 [&>button]:border-rose-600",
+      true:
+        "[&_input]:" +
+        states.invalid +
+        " [&_textarea]:" +
+        states.invalid +
+        " [&>button]:" +
+        states.invalid,
       false: "",
     },
   },

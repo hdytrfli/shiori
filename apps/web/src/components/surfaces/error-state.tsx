@@ -18,7 +18,7 @@ export function ErrorState({
 }) {
   return (
     <StateMessage
-      tone="danger"
+      tone="error"
       icon={icon}
       title={title}
       description={description}

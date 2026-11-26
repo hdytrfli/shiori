@@ -18,6 +18,7 @@ import { DataTable } from "@/components/tables/data-table"
 import { BookSheet } from "@/features/books/book-sheet"
 import { bookColumns } from "@/features/books/columns"
 import { useDateFormat } from "@/hooks/use-date-format"
+import { useSet } from "@/hooks/use-set"
 import { useToast } from "@/hooks/use-toast"
 import { api } from "@/lib/api"
 import { parseAsCommaList } from "@/lib/nuqs"
@@ -50,7 +51,7 @@ export function BooksPage() {
   const statuses = query.status.filter((value): value is Book["status"] => {
     return (BOOK_STATUSES as readonly string[]).includes(value)
   })
-  const [selected, setSelected] = React.useState<Set<string>>(new Set())
+  const selection = useSet<string>()
   const [sheetOpen, setSheetOpen] = React.useState(false)
   const [editing, setEditing] = React.useState<Book | null>(null)
 
@@ -102,7 +103,7 @@ export function BooksPage() {
       return api.books.delete(id)
     },
     onSuccess: () => {
-      setSelected(new Set())
+      selection.clear()
       setSheetOpen(false)
       setEditing(null)
       invalidate()
@@ -126,7 +127,7 @@ export function BooksPage() {
       )
     },
     onSuccess: () => {
-      setSelected(new Set())
+      selection.clear()
       invalidate()
       toast({
         title: "Selected books deleted",
@@ -145,7 +146,7 @@ export function BooksPage() {
     if (sort !== column) void setQuery({ sort: column, dir: "asc", page: 1 })
     else if (direction === "asc") void setQuery({ dir: "desc", page: 1 })
     else void setQuery({ sort: "none", dir: "desc", page: 1 })
-    setSelected(new Set())
+    selection.clear()
   }
 
   return (
@@ -168,7 +169,7 @@ export function BooksPage() {
         searchPlaceholder="Search title, author, ISBN…"
         onSearchChange={(value) => {
           void setQuery({ keyword: value, page: 1 })
-          setSelected(new Set())
+          selection.clear()
         }}
         filters={[
           {
@@ -183,7 +184,7 @@ export function BooksPage() {
             value: statuses,
             onChange: (value) => {
               void setQuery({ status: value, page: 1 })
-              setSelected(new Set())
+              selection.clear()
             },
           },
         ]}
@@ -194,14 +195,14 @@ export function BooksPage() {
         size={query.size}
         onPageChange={(page) => {
           void setQuery({ page: page + 1 })
-          setSelected(new Set())
+          selection.clear()
         }}
         onPageSizeChange={(size) => {
           void setQuery({ size, page: 1 })
-          setSelected(new Set())
+          selection.clear()
         }}
-        selected={selected}
-        onSelectedChange={setSelected}
+        selected={selection.values}
+        onSelectedChange={selection.replace}
         onRowClick={(book) => {
           setEditing(book)
           setSheetOpen(true)
@@ -212,7 +213,7 @@ export function BooksPage() {
               setEditing(null)
               setSheetOpen(true)
             }}>
-            <Plus className="size-4" />
+            <Plus className="" />
             Add book
           </Button>
         }
@@ -222,9 +223,9 @@ export function BooksPage() {
             shortcut: "d",
             disabled: removeMany.isPending,
             onAction: () => {
-              const confirmed = window.confirm("Delete " + selected.size + " selected book(s)?")
+              const confirmed = window.confirm("Delete " + selection.size + " selected book(s)?")
               if (!confirmed) return
-              removeMany.mutate([...selected])
+              removeMany.mutate([...selection.values])
             },
           },
         ]}

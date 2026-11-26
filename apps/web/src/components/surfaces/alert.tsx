@@ -3,6 +3,8 @@ import * as React from "react"
 import { tv, type VariantProps } from "tailwind-variants"
 
 import { Card, CardBody, CardFooter } from "@/components/surfaces/card"
+import { cn } from "@/lib/format"
+import { tone } from "@/lib/shared-styles"
 
 const alert = tv({
   slots: {
@@ -13,11 +15,11 @@ const alert = tv({
   },
   variants: {
     tone: {
-      neutral: { footer: "bg-surface-muted text-ink-muted" },
-      error: { footer: "bg-rose-600/15 text-rose-600" },
-      warning: { footer: "bg-amber-500/15 text-amber-500" },
-      info: { footer: "bg-sky-500/15 text-sky-500" },
-      success: { footer: "bg-emerald-500/15 text-emerald-500" },
+      neutral: { footer: cn(tone.surface.neutral, tone.text.neutral) },
+      error: { footer: cn(tone.surface.error, tone.text.error) },
+      warning: { footer: cn(tone.surface.warning, tone.text.warning) },
+      info: { footer: cn(tone.surface.info, tone.text.info) },
+      success: { footer: cn(tone.surface.success, tone.text.success) },
     },
     hasTitle: {
       true: { content: "mt-1" },

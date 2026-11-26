@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/overlays/dropdown"
 import { cn, summarizeSelection } from "@/lib/format"
+import { field, states } from "@/lib/shared-styles"
 
 export interface MultiSelectOption<T extends string> {
   value: T
@@ -37,8 +38,8 @@ export function MultiSelect<T extends string>({
   disabled?: boolean
   className?: string
 }) {
-  const field = useFieldState()
-  const invalid = field?.invalid ?? false
+  const fieldState = useFieldState()
+  const invalid = fieldState?.invalid ?? false
   const labels = options
     .filter((option) => {
       return value.includes(option.value)
@@ -50,12 +51,7 @@ export function MultiSelect<T extends string>({
 
   if (readOnly) {
     return (
-      <div
-        aria-readonly="true"
-        className={cn(
-          "flex w-full items-center rounded-md border border-dashed border-line bg-surface px-3 py-2 text-sm",
-          className,
-        )}>
+      <div aria-readonly="true" className={cn(field.readOnly, className)}>
         <span
           className={cn("min-w-0 truncate text-left", { "text-ink-muted": labels.length === 0 })}>
           {summary}
@@ -84,14 +80,10 @@ export function MultiSelect<T extends string>({
           data-select-trigger
           disabled={disabled}
           aria-invalid={invalid ? true : undefined}
-          aria-describedby={field?.errorId}
-          className={cn(
-            "w-full justify-between gap-2 font-normal disabled:bg-surface-muted disabled:text-ink-muted",
-            { "border-rose-600": invalid },
-            className,
-          )}>
+          aria-describedby={fieldState?.errorId}
+          className={cn(field.base, field.trigger, { [states.invalid]: invalid }, className)}>
           <span className="min-w-0 truncate text-left">{summary}</span>
-          <ChevronDown data-select-indicator className="size-4 shrink-0 text-ink-muted" />
+          <ChevronDown data-select-indicator className="shrink-0 text-ink-muted" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent

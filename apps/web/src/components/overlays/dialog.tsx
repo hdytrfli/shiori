@@ -4,6 +4,7 @@ import * as DialogPrimitives from "@radix-ui/react-dialog"
 import * as React from "react"
 
 import { cn } from "@/lib/format"
+import { overlay, surface } from "@/lib/shared-styles"
 
 const Dialog = (props: React.ComponentProps<typeof DialogPrimitives.Root>) => {
   return <DialogPrimitives.Root {...props} />
@@ -40,9 +41,8 @@ function DialogContent({
       <DialogPrimitives.Content
         ref={forwardedRef}
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 max-h-svh w-11/12 max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-lg border p-6",
-          "border-line",
-          "bg-surface dark:bg-surface",
+          surface.panel,
+          "fixed top-1/2 left-1/2 z-50 max-h-svh w-11/12 max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto p-6",
           "torii-dialog",
           className,
         )}
@@ -87,11 +87,7 @@ function DialogDescription({
 const DialogFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => {
   return (
     <div
-      className={cn(
-        "flex flex-col-reverse gap-2 rounded-b-lg border-t border-line bg-surface-muted px-6 py-3 sm:flex-row sm:justify-end",
-        "-mx-6 mt-6 -mb-6",
-        className,
-      )}
+      className={cn(overlay.footer, overlay.actions, "px-6 py-3", "-mx-6 mt-6 -mb-6", className)}
       {...props}
     />
   )

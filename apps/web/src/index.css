@@ -3,6 +3,7 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant selected (&:enabled:is([data-state="checked"], [data-state="indeterminate"]));
 
 @theme {
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -42,6 +43,11 @@
 }
 
 @layer base {
+  .lucide {
+    width: 1rem;
+    height: 1rem;
+  }
+
   * {
     border-color: var(--color-line);
   }

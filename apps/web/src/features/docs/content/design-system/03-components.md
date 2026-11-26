@@ -40,12 +40,30 @@ const buttonVariants = tv({
 - Conditional `cn` takes a single object; keep `className` last.
 - Use `{cond && ...}` instead of a ternary with `: null`.
 
+## Shared styles
+
+Repeated sizing and state classes live in `@/lib/shared-styles`:
+
+- `height` and `square` hold the shared control heights and square icon sizes.
+- `radius` holds the control and surface radii.
+- `states` holds disabled (native, soft, and data), checked/indeterminate, hover, focus, read-only (the native `read-only:` variant for fields, dashed for custom controls), and invalid classes.
+- `field` holds the shared input/trigger chrome plus the `readOnly` renderer.
+- `surface` holds the panel and card body/footer chrome.
+- `overlay` holds the footer strip and action layout.
+- `tone` holds the shared text/surface pairs for neutral, primary, success, info, warning, and error states; compose them with `cn`.
+- `menu` holds the shared menu label, item, option, group, and empty-row styles.
+
+Reach for a group before repeating a class list. Changing the group updates every component in the family.
+
+Use the `selected:` custom variant for Radix checked/indeterminate styling. It expands to `:enabled:is([data-state="checked"], [data-state="indeterminate"])`, so checked boxes and indeterminate boxes share one state style.
+
 ## Buttons
 
 - `md` is the default; `sm` and `xs` are compact text sizes.
 - `shape="icon"` keeps the button square: `md` is 38px with `p-2`, `sm` is 32px with `p-1.5`.
 - Only `md` buttons (text or `shape="icon"`) belong in a `GroupWrapper`; `sm`/`xs` are shorter and break the shared height.
 - `variant="danger"` uses `rose-600` with `text-on-dark` in both themes.
+- Disabled buttons share one `states.disabled` treatment (muted surface, muted text, line border) regardless of variant.
 - Icon-only buttons pass `tooltip`; the Button derives `aria-label` from it.
 
 ```tsx
@@ -99,15 +117,15 @@ export function Card({ className, ref, ...props }: React.ComponentProps<"div">) 
 | `components/controls`    | Button, GroupWrapper, Rating                                                                                                              |
 | `components/forms`       | Checkbox, Combobox, DropdownSelect, Field, Input, MultiCombobox, MultiSelect, OptionCard, RadioGroup, RadioItem, Slider, Switch, Textarea |
 | `components/display`     | Badge, Divider, Skeleton                                                                                                                  |
-| `components/surfaces`    | Alert, Card, EmptyState, ErrorState, Section, StateMessage                                                                                |
+| `components/surfaces`    | Alert, Card, EmptyState, ErrorState, LoadingState, Section, StateMessage                                                                  |
 | `components/navigation`  | Breadcrumbs, NavDrawer, PillTabs, ResponsiveTabs, TabNavigation, TreeMenu                                                                 |
 | `components/overlays`    | CommandBar, ConfirmDialog, Dialog, Drawer, Dropdown, HoverPopover, Popover, Toast, Tooltip                                                |
 | `components/tables`      | DataTable, DataTableFilter, Table, TablePagination, TablePopover, TableSkeleton                                                           |
 | `components/charts`      | Category bar, ContributionTracker, LineChart, MediaChartCard, ProgressBar, ProgressCircle, Sparkline, StatTile, Tracker                   |
-| `components/layout`      | ContentLayout, ErrorBoundary, InfoList, List, PageContent, PageLayout, StatePage                                                          |
+| `components/layout`      | ContentLayout, ErrorBoundary, InfoList, List, LoadingPage, PageContent, PageLayout, StatePage                                             |
 
 Before shipping a new component or variant, add it to the matching tab in `/components` so the catalog stays the reference. Catalog examples use generic copy (records, projects, people, documents), never app-specific domain terms.
 
 ## State components
 
-`EmptyState`, `ErrorState`, `StateMessage`, and `StatePage` share one layout so empty and error views look the same everywhere. Use them instead of writing one-off blocks.
+`EmptyState`, `ErrorState`, `LoadingState`, `StateMessage`, `StatePage`, and `LoadingPage` share one layout so state views look the same everywhere. Use them instead of writing one-off blocks. `LoadingPage` is the full-screen variant for app boot and session checks.

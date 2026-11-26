@@ -90,7 +90,8 @@ features/
 - `lib/api.ts` is the only place that knows endpoint paths and response types.
 - `lib/http.ts` owns the axios instance, auth header, and refresh retry.
 - `lib/format.ts` exports `cn` and formatting helpers.
-- `hooks/` contains auth, theme, toast, date, and server event hooks.
+- `hooks/` contains auth, theme, toast, date, server event, and set-selection hooks.
+- `hooks/use-set.ts` manages `Set` state with `values`, `size`, `has`, `add`, `remove`, `toggle`, `replace`, and `clear`; pass `replace` to table selection callbacks.
 
 ## Page contract
 

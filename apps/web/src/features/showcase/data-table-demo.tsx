@@ -5,6 +5,7 @@ import * as React from "react"
 import { Avatar, Badge, Button } from "@/components"
 import { DataTable } from "@/components/tables/data-table"
 import type { DataTableColumn } from "@/components/tables/types"
+import { useSet } from "@/hooks/use-set"
 import { useToast } from "@/hooks/use-toast"
 
 type DemoStatus = "active" | "pending" | "archived"
@@ -90,7 +91,7 @@ export function DataTableDemo() {
   const [direction, setDirection] = React.useState<SortDirection>("asc")
   const [page, setPage] = React.useState(0)
   const [size, setSize] = React.useState(10)
-  const [selected, setSelected] = React.useState<Set<string>>(new Set())
+  const selection = useSet<string>()
 
   const items = React.useMemo(() => {
     const query = search.trim().toLowerCase()
@@ -131,7 +132,7 @@ export function DataTableDemo() {
       onSearchChange={(value) => {
         setSearch(value)
         setPage(0)
-        setSelected(new Set())
+        selection.clear()
       }}
       filters={[
         {
@@ -142,7 +143,7 @@ export function DataTableDemo() {
           onChange: (value) => {
             setStatuses(value)
             setPage(0)
-            setSelected(new Set())
+            selection.clear()
           },
         },
       ]}
@@ -164,15 +165,15 @@ export function DataTableDemo() {
       size={size}
       onPageChange={(next) => {
         setPage(next)
-        setSelected(new Set())
+        selection.clear()
       }}
       onPageSizeChange={(next) => {
         setSize(next)
         setPage(0)
-        setSelected(new Set())
+        selection.clear()
       }}
-      selected={selected}
-      onSelectedChange={setSelected}
+      selected={selection.values}
+      onSelectedChange={selection.replace}
       toolbarActions={
         <Button
           onClick={() => {
@@ -182,7 +183,7 @@ export function DataTableDemo() {
               tone: "info",
             })
           }}>
-          <Plus className="size-4" />
+          <Plus className="" />
           Add person
         </Button>
       }
@@ -191,7 +192,7 @@ export function DataTableDemo() {
           label: "Delete",
           shortcut: "d",
           onAction: () => {
-            setSelected(new Set())
+            selection.clear()
             toast({
               title: "Demo selection cleared",
               description: "No rows are selected in the demo table.",

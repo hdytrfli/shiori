@@ -2,6 +2,7 @@ import * as React from "react"
 
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/overlays/popover"
 import { cn } from "@/lib/format"
+import { menu, overlay } from "@/lib/shared-styles"
 
 export function TablePopover({
   trigger,
@@ -25,14 +26,14 @@ export function TablePopover({
         align={align}
         sideOffset={7}
         className={cn("flex max-h-60 flex-col overflow-hidden p-1.5", className)}>
-        {label && (
-          <div className="shrink-0 px-2 py-2 text-xs font-medium tracking-wide text-ink-muted">
-            {label}
-          </div>
-        )}
+        {label && <div className={cn(menu.label, "shrink-0")}>{label}</div>}
         <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
         {actions && (
-          <div className="-mx-1.5 mt-1.5 -mb-1.5 flex shrink-0 items-center gap-2 rounded-b-lg border-t border-line bg-surface-muted px-3 py-2">
+          <div
+            className={cn(
+              overlay.footer,
+              "-mx-1.5 mt-1.5 -mb-1.5 flex shrink-0 items-center gap-2 px-3 py-2",
+            )}>
             {actions}
           </div>
         )}

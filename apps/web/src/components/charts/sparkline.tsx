@@ -5,7 +5,7 @@ export function Sparkline({ values }: { values: number[] }) {
     .map((value, index) => {
       const x = (index / Math.max(1, values.length - 1)) * 100
       const y = 40 - (value / max) * 34
-      return `${x},${y}`
+      return x + "," + y
     })
     .join(" ")
 

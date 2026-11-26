@@ -30,7 +30,7 @@ export function Field({
   error,
   required = false,
   group = false,
-  full = false,
+  span,
   className,
   children,
 }: {
@@ -39,12 +39,16 @@ export function Field({
   error?: React.ReactNode
   required?: boolean
   group?: boolean
-  full?: boolean
+  span?: number | "full"
   className?: string
   children: React.ReactNode
 }) {
   const styles = field()
-  const root = styles.root({ class: cn({ "col-span-full": full }, className) })
+  const root = styles.root({ class: cn({ "col-span-full": span === "full" }, className) })
+  const spanStyle =
+    typeof span === "number"
+      ? ({ gridColumn: "span " + span + " / span " + span } as React.CSSProperties)
+      : undefined
   const labelId = React.useId()
   const messageId = React.useId()
   const invalid = Boolean(error)
@@ -73,11 +77,15 @@ export function Field({
 
   if (group) {
     return (
-      <div className={root} role="group" aria-labelledby={labelId}>
+      <div style={spanStyle} className={root} role="group" aria-labelledby={labelId}>
         {content}
       </div>
     )
   }
 
-  return <label className={root}>{content}</label>
+  return (
+    <label style={spanStyle} className={root}>
+      {content}
+    </label>
+  )
 }

@@ -5,9 +5,10 @@ import { Checkbox } from "@/components/forms/checkbox"
 import { RadioItem } from "@/components/forms/radio"
 import { Switch } from "@/components/forms/switch"
 import { cn } from "@/lib/format"
+import { radius, states } from "@/lib/shared-styles"
 
 const optionCard = tv({
-  base: "flex items-start justify-between gap-4 rounded-lg p-4 transition",
+  base: ["flex items-start justify-between gap-4 p-4 transition", radius.surface],
   variants: {
     checked: {
       true: "bg-surface-muted",
@@ -23,13 +24,13 @@ const optionCard = tv({
     {
       readOnly: false,
       disabled: false,
-      class: "cursor-pointer hover:bg-surface-muted",
+      class: cn("cursor-pointer", states.hover.surface),
     },
     {
       readOnly: true,
       disabled: false,
       checked: false,
-      class: "border border-dashed border-line",
+      class: cn("border border-line", states.readOnly.base),
     },
   ],
   defaultVariants: {

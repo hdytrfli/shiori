@@ -65,7 +65,7 @@ export function SettingsPage() {
           title="Library"
           description="Defaults for the catalog. Changes are stored in SQLite and published to every open session.">
           <FormGrid>
-            <Field label="Library name" required full>
+            <Field label="Library name" required span="full">
               <Input
                 value={form.libraryName}
                 onChange={(event) => {
@@ -100,7 +100,7 @@ export function SettingsPage() {
               label="Date format"
               hint="Used across tables, activity, and account details."
               required
-              full>
+              span="full">
               <DropdownSelect
                 value={form.dateFormat}
                 onChange={(value) => {
@@ -112,7 +112,7 @@ export function SettingsPage() {
           </FormGrid>
           <div className="mt-4 flex justify-end">
             <Button type="submit" isLoading={save.isPending} loadingText="Saving…">
-              <ArrowUpRight className="size-4" />
+              <ArrowUpRight className="" />
               Save changes
             </Button>
           </div>

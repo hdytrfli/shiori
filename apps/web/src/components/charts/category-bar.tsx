@@ -29,7 +29,7 @@ export function CategoryBar({
         <div
           key={index}
           className={cn("h-full", colors[keys[index] ?? "lightGray"] ?? "bg-ink-muted")}
-          style={{ width: `${(value / total) * 100}%` }}
+          style={{ width: (value / total) * 100 + "%" }}
         />
       ))}
     </div>

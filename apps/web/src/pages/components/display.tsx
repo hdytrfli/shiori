@@ -188,7 +188,6 @@ export function DisplayPage() {
         <CatalogGroup>
           <CatalogItem name="Solid" excerpt="Soft backgrounds for roles, counts, and states.">
             <div className="flex flex-wrap gap-2">
-              <Badge variant="default">Default</Badge>
               <Badge variant="neutral">Neutral</Badge>
               <Badge variant="success">Success</Badge>
               <Badge variant="warning">Warning</Badge>

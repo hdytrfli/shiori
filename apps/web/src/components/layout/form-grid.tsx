@@ -7,11 +7,20 @@ export function FormGrid({
   className,
   children,
 }: {
-  columns?: 1 | 2
+  columns?: number
   className?: string
   children: React.ReactNode
 }) {
+  const style = { "--column-size": columns } as React.CSSProperties
+
   return (
-    <div className={cn("grid gap-4", columns === 2 && "sm:grid-cols-2", className)}>{children}</div>
+    <div
+      style={style}
+      className={cn(
+        "grid gap-4 sm:grid-cols-[repeat(var(--column-size),minmax(0,1fr))]",
+        className,
+      )}>
+      {children}
+    </div>
   )
 }

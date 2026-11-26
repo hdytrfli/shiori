@@ -9,6 +9,7 @@ import {
   DrawerClose,
   DrawerContent,
   DrawerFooter,
+  DrawerForm,
   DrawerHeader,
   DrawerTitle,
 } from "@/components/overlays/drawer"
@@ -56,12 +57,12 @@ export function ShortcutSheet({
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent className="sm:max-w-xl">
+      <DrawerContent size="xl">
         <DrawerHeader>
           <DrawerTitle>Edit shortcut</DrawerTitle>
         </DrawerHeader>
-        <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
-          <DrawerBody className="-mx-6 overflow-y-auto border-t border-line px-6">
+        <DrawerForm onSubmit={submit}>
+          <DrawerBody>
             <FormGrid columns={1}>
               <Field label="Title" required>
                 <Input
@@ -107,11 +108,11 @@ export function ShortcutSheet({
               </Button>
             </DrawerClose>
             <Button type="submit" isLoading={pending} loadingText="Saving…">
-              <ArrowUpRight className="size-4" />
+              <ArrowUpRight className="" />
               Save changes
             </Button>
           </DrawerFooter>
-        </form>
+        </DrawerForm>
       </DrawerContent>
     </Drawer>
   )

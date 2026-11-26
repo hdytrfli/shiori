@@ -71,7 +71,7 @@ function TableSample({
             {actions && (
               <TableCell size="icon">
                 <Button variant="ghost" shape="icon" size="sm" tooltip={"Actions for " + row.name}>
-                  <MoreHorizontal className="size-4" />
+                  <MoreHorizontal className="" />
                 </Button>
               </TableCell>
             )}

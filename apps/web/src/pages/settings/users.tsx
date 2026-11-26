@@ -103,10 +103,10 @@ export function UsersPage() {
                 description={account.email}
                 trailing={
                   <React.Fragment>
-                    <Badge variant={account.role === "admin" ? "default" : "neutral"}>
+                    <Badge variant={account.role === "admin" ? "primary" : "neutral"}>
                       {account.role === "admin" ? "Admin" : "Reviewer"}
                     </Badge>
-                    <ChevronRight className="size-4 text-ink-muted" aria-hidden="true" />
+                    <ChevronRight className="text-ink-muted" aria-hidden="true" />
                   </React.Fragment>
                 }
                 onClick={() => {

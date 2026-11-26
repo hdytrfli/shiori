@@ -190,7 +190,7 @@ export function PillTabs({
               size="sm"
               tooltip="More tabs"
               className={cn("ml-auto", { "bg-canvas": overflowActive })}>
-              <Ellipsis className="size-4" aria-hidden="true" />
+              <Ellipsis className="" aria-hidden="true" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent

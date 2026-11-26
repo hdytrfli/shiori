@@ -22,7 +22,7 @@ export class ErrorBoundary extends React.Component<React.PropsWithChildren, Erro
       return (
         <StatePage
           icon={TriangleAlert}
-          tone="danger"
+          tone="error"
           title="Something went wrong"
           description={error.message}
           actions={

@@ -111,7 +111,7 @@ export function ResponsiveTabs({
                 size="sm"
                 tooltip="More tabs"
                 className={cn({ "bg-surface-muted": overflowActive })}>
-                <Ellipsis className="size-4" aria-hidden="true" />
+                <Ellipsis className="" aria-hidden="true" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent

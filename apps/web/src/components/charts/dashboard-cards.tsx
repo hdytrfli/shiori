@@ -100,8 +100,8 @@ export function CategoryBarCard({
             {data.map((item) => (
               <div
                 key={item.title}
-                className={`${item.color} h-2 rounded-full`}
-                style={{ width: `${item.percentage}%` }}
+                className={item.color + " h-2 rounded-full"}
+                style={{ width: item.percentage + "%" }}
               />
             ))}
           </div>
@@ -110,7 +110,7 @@ export function CategoryBarCard({
           {data.map((item) => (
             <li key={item.title} className="flex items-center justify-between gap-2 text-xs">
               <span className="flex items-center gap-2">
-                <span className={`${item.color} size-2.5 rounded-sm`} aria-hidden="true" />
+                <span className={item.color + " size-2.5 rounded-sm"} aria-hidden="true" />
                 <span className="text-ink">{item.title}</span>
               </span>
               <span className="text-ink-muted tabular-nums">{item.value}</span>

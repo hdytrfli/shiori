@@ -2,6 +2,7 @@ import * as PopoverPrimitives from "@radix-ui/react-popover"
 import * as React from "react"
 
 import { cn } from "@/lib/format"
+import { surface } from "@/lib/shared-styles"
 
 const Popover = (props: React.ComponentProps<typeof PopoverPrimitives.Root>) => {
   return <PopoverPrimitives.Root {...props} />
@@ -47,7 +48,8 @@ function PopoverContent({
         collisionPadding={collisionPadding}
         avoidCollisions
         className={cn(
-          "torii-popover z-50 max-h-(--radix-popper-available-height) min-w-60 overflow-y-auto rounded-lg border border-line bg-surface p-3 text-sm text-ink outline-none",
+          surface.panel,
+          "torii-popover z-50 max-h-(--radix-popper-available-height) min-w-60 overflow-y-auto p-3 text-sm text-ink outline-none",
           className,
         )}
         {...props}

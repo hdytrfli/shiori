@@ -16,7 +16,7 @@ export function SplitSectionsDemoPage() {
       actions={
         <Button asChild variant="ghost">
           <Link to="/components/layout">
-            <ArrowLeft className="size-4" />
+            <ArrowLeft className="" />
             Back to layouts
           </Link>
         </Button>

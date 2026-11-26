@@ -16,7 +16,7 @@ export function ProgressBar({
     <div className={cn("relative flex h-2 w-full items-center rounded-full bg-line", className)}>
       <div
         className="h-full rounded-full bg-ink transition-all duration-300"
-        style={{ width: `${max ? (safe / max) * 100 : safe}%` }}
+        style={{ width: (max ? (safe / max) * 100 : safe) + "%" }}
       />
     </div>
   )

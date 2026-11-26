@@ -11,9 +11,9 @@ import { Section } from "@/components/surfaces/section"
 import { CatalogGroup, CatalogItem } from "@/pages/components/catalog"
 
 const iconTabItems = [
-  { value: "documents", label: "Documents", icon: <BookOpen className="size-4" /> },
-  { value: "people", label: "People", icon: <Users className="size-4" /> },
-  { value: "settings", label: "Settings", icon: <Bolt className="size-4" /> },
+  { value: "documents", label: "Documents", icon: <BookOpen className="" /> },
+  { value: "people", label: "People", icon: <Users className="" /> },
+  { value: "settings", label: "Settings", icon: <Bolt className="" /> },
 ]
 
 const overflowTabItems = [
@@ -209,19 +209,12 @@ export function NavigationPage() {
           <CatalogItem name="With icons" excerpt="A leading icon makes each branch easier to scan.">
             <div className="w-full max-w-64">
               <TreeMenu aria-label="Icon tree" defaultOpen={["workspace"]}>
-                <TreeMenuItem
-                  value="workspace"
-                  label="Workspace"
-                  icon={<BookOpen className="size-4" />}>
+                <TreeMenuItem value="workspace" label="Workspace" icon={<BookOpen className="" />}>
                   <TreeMenuItem value="documents" label="Documents" />
                   <TreeMenuItem value="templates" label="Templates" />
                 </TreeMenuItem>
-                <TreeMenuItem value="people" label="People" icon={<Users className="size-4" />} />
-                <TreeMenuItem
-                  value="settings"
-                  label="Settings"
-                  icon={<Bolt className="size-4" />}
-                />
+                <TreeMenuItem value="people" label="People" icon={<Users className="" />} />
+                <TreeMenuItem value="settings" label="Settings" icon={<Bolt className="" />} />
               </TreeMenu>
             </div>
           </CatalogItem>
@@ -233,7 +226,7 @@ export function NavigationPage() {
                 <TreeMenuItem
                   value="workspace"
                   label="Workspace"
-                  icon={<BookOpen className="size-4" />}
+                  icon={<BookOpen className="" />}
                   badge={24}>
                   <TreeMenuItem value="documents" label="Documents" badge={24} />
                   <TreeMenuItem value="templates" label="Templates" badge={8} />
@@ -242,13 +235,13 @@ export function NavigationPage() {
                 <TreeMenuItem
                   value="people"
                   label="People"
-                  icon={<Users className="size-4" />}
+                  icon={<Users className="" />}
                   badge={5}
                 />
                 <TreeMenuItem
                   value="review"
                   label="Needs review"
-                  icon={<Tag className="size-4" />}
+                  icon={<Tag className="" />}
                   badge={3}
                 />
               </TreeMenu>
@@ -259,17 +252,14 @@ export function NavigationPage() {
             excerpt="Open nested branches before the user interacts.">
             <div className="w-full max-w-64">
               <TreeMenu aria-label="Default open tree" defaultOpen={["workspace", "projects"]}>
-                <TreeMenuItem
-                  value="workspace"
-                  label="Workspace"
-                  icon={<BookOpen className="size-4" />}>
+                <TreeMenuItem value="workspace" label="Workspace" icon={<BookOpen className="" />}>
                   <TreeMenuItem value="fiction" label="Fiction">
                     <TreeMenuItem value="fantasy" label="Fantasy" />
                     <TreeMenuItem value="science-fiction" label="Science fiction" />
                   </TreeMenuItem>
                   <TreeMenuItem value="non-fiction" label="Non-fiction" />
                 </TreeMenuItem>
-                <TreeMenuItem value="people" label="People" icon={<Users className="size-4" />} />
+                <TreeMenuItem value="people" label="People" icon={<Users className="" />} />
               </TreeMenu>
             </div>
           </CatalogItem>
@@ -321,7 +311,7 @@ export function NavigationPage() {
                 <TreeMenuItem
                   value="workspace"
                   label="Workspace"
-                  icon={<BookOpen className="size-4" />}
+                  icon={<BookOpen className="" />}
                   badge={24}>
                   <TreeMenuItem value="documents" label="Documents" badge={24} />
                   <TreeMenuItem value="templates" label="Templates" badge={8} />
@@ -333,14 +323,10 @@ export function NavigationPage() {
                 <TreeMenuItem
                   value="people"
                   label="People"
-                  icon={<Users className="size-4" />}
+                  icon={<Users className="" />}
                   badge={5}
                 />
-                <TreeMenuItem
-                  value="settings"
-                  label="Settings"
-                  icon={<Bolt className="size-4" />}
-                />
+                <TreeMenuItem value="settings" label="Settings" icon={<Bolt className="" />} />
               </TreeMenu>
             </div>
           </CatalogItem>

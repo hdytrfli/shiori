@@ -1,5 +1,9 @@
+import { Loader } from "lucide-react"
 import * as React from "react"
 import { tv, type VariantProps } from "tailwind-variants"
+
+import { cn } from "@/lib/format"
+import { tone } from "@/lib/shared-styles"
 
 const stateMessage = tv({
   slots: {
@@ -12,9 +16,9 @@ const stateMessage = tv({
   },
   variants: {
     tone: {
-      neutral: { icon: "text-ink-muted" },
-      danger: { icon: "bg-rose-600/15 text-rose-600" },
-      warning: { icon: "bg-amber-500/15 text-amber-500" },
+      neutral: { icon: cn(tone.surface.neutral, tone.text.neutral) },
+      error: { icon: cn(tone.surface.error, tone.text.error) },
+      warning: { icon: cn(tone.surface.warning, tone.text.warning) },
     },
   },
   defaultVariants: {
@@ -27,6 +31,7 @@ export type StateTone = NonNullable<VariantProps<typeof stateMessage>["tone"]>
 export function StateMessage({
   icon: Icon,
   tone,
+  loading = false,
   title,
   description,
   actions,
@@ -34,23 +39,32 @@ export function StateMessage({
 }: {
   icon?: React.ElementType
   tone?: StateTone
+  loading?: boolean
   title: string
-  description: string
+  description?: string
   actions?: React.ReactNode
   className?: string
 }) {
   const styles = stateMessage({ tone })
 
   return (
-    <div className={styles.root({ class: className })}>
-      {Icon && (
+    <div
+      className={styles.root({ class: className })}
+      role={loading ? "status" : undefined}
+      aria-live={loading ? "polite" : undefined}
+      aria-busy={loading ? true : undefined}>
+      {(Icon || loading) && (
         <span className={styles.icon()}>
-          <Icon className="size-5" aria-hidden="true" />
+          {loading ? (
+            <Loader className="size-5 animate-spin" aria-hidden="true" />
+          ) : (
+            Icon && <Icon className="size-5" aria-hidden="true" />
+          )}
         </span>
       )}
       <div className={styles.body()}>
         <div className={styles.title()}>{title}</div>
-        <p className={styles.description()}>{description}</p>
+        {description && <p className={styles.description()}>{description}</p>}
       </div>
       {actions && <div className={styles.actions()}>{actions}</div>}
     </div>

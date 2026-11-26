@@ -16,6 +16,7 @@ import {
   DrawerClose,
   DrawerContent,
   DrawerFooter,
+  DrawerForm,
   DrawerHeader,
   DrawerTitle,
 } from "@/components/overlays/drawer"
@@ -118,14 +119,14 @@ export function BookSheet({
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent className="sm:max-w-xl">
+      <DrawerContent size="xl">
         <DrawerHeader>
           <DrawerTitle>{book ? "Edit book" : "Add a book"}</DrawerTitle>
         </DrawerHeader>
-        <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
-          <DrawerBody className="-mx-6 overflow-y-auto border-t border-line px-6">
+        <DrawerForm onSubmit={submit}>
+          <DrawerBody>
             <FormGrid>
-              <Field label="Title" required full>
+              <Field label="Title" required span="full">
                 <Input
                   value={form.title}
                   onChange={(event) => {
@@ -134,7 +135,7 @@ export function BookSheet({
                   required
                 />
               </Field>
-              <Field label="Author" required full>
+              <Field label="Author" required span="full">
                 <Input
                   value={form.author}
                   onChange={(event) => {
@@ -182,42 +183,39 @@ export function BookSheet({
             </FormGrid>
           </DrawerBody>
           <DrawerFooter>
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end">
-              <DrawerClose asChild>
-                <Button type="button" variant="secondary" disabled={pending || deleting}>
-                  Cancel
-                </Button>
-              </DrawerClose>
-              <Button type="submit" isLoading={pending} loadingText="Saving…">
-                <ArrowUpRight className="size-4" />
-                {book ? "Save changes" : "Add book"}
+            <DrawerClose asChild>
+              <Button type="button" variant="secondary" disabled={pending || deleting}>
+                Cancel
               </Button>
-              {book && (
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button type="button" variant="ghost" shape="icon" tooltip="More book actions">
-                      <MoreHorizontal className="size-4" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent
-                    align="end"
-                    className="w-56"
-                    footer={
-                      <DropdownMenuFooter>Removes the book from the catalog.</DropdownMenuFooter>
-                    }>
-                    <DropdownMenuItem
-                      icon={<Trash2 className="size-4" />}
-                      tone="danger"
-                      disabled={deleting}
-                      onSelect={onDelete}>
-                      {deleting ? "Deleting…" : "Delete book"}
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              )}
-            </div>
+            </DrawerClose>
+            <Button type="submit" isLoading={pending} loadingText="Saving…">
+              <ArrowUpRight className="" />
+              {book ? "Save changes" : "Add book"}
+            </Button>
+            {book && (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button type="button" variant="ghost" shape="icon" tooltip="More book actions">
+                    <MoreHorizontal className="" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  align="end"
+                  footer={
+                    <DropdownMenuFooter>Removes the book from the catalog.</DropdownMenuFooter>
+                  }>
+                  <DropdownMenuItem
+                    icon={<Trash2 className="" />}
+                    tone="danger"
+                    disabled={deleting}
+                    onSelect={onDelete}>
+                    {deleting ? "Deleting…" : "Delete book"}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
           </DrawerFooter>
-        </form>
+        </DrawerForm>
       </DrawerContent>
     </Drawer>
   )

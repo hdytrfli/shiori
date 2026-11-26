@@ -39,7 +39,7 @@ export function ControlsPage() {
                 Secondary disabled
               </Button>
               <Button variant="ghost" shape="icon" tooltip="More actions" disabled>
-                <MoreHorizontal className="size-4" />
+                <MoreHorizontal className="" />
               </Button>
             </div>
           </CatalogItem>
@@ -67,14 +67,14 @@ export function ControlsPage() {
                   shape="icon"
                   tooltip="Previous month"
                   aria-label="Previous month">
-                  <ChevronLeft className="size-4" />
+                  <ChevronLeft className="" />
                 </Button>
                 <Button
                   variant="secondary"
                   shape="icon"
                   tooltip="Next month"
                   aria-label="Next month">
-                  <ChevronRight className="size-4" />
+                  <ChevronRight className="" />
                 </Button>
               </GroupWrapper>
             </div>
@@ -84,10 +84,10 @@ export function ControlsPage() {
             excerpt="38px and 32px icon-only actions; both show their tooltip on hover.">
             <div className="flex items-center gap-2">
               <Button variant="secondary" shape="icon" tooltip="More actions">
-                <MoreHorizontal className="size-4" />
+                <MoreHorizontal className="" />
               </Button>
               <Button variant="secondary" shape="icon" size="sm" tooltip="More actions">
-                <MoreHorizontal className="size-4" />
+                <MoreHorizontal className="" />
               </Button>
             </div>
           </CatalogItem>
@@ -101,7 +101,7 @@ export function ControlsPage() {
             excerpt="Renders as an anchor when the action navigates.">
             <Button asChild>
               <a href="#components">
-                <Plus className="size-4" /> Open workspace
+                <Plus className="" /> Open workspace
               </a>
             </Button>
           </CatalogItem>

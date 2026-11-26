@@ -1,20 +1,45 @@
 import * as RadioGroupPrimitives from "@radix-ui/react-radio-group"
 import { Check } from "lucide-react"
 import * as React from "react"
+import { tv } from "tailwind-variants"
 
 import { useFieldState } from "@/components/forms/field"
-import { cn } from "@/lib/format"
+import { states } from "@/lib/shared-styles"
+
+const radioItemStyles = tv({
+  base: [
+    "relative inline-flex size-4 shrink-0 appearance-none items-center justify-center rounded-full border border-line bg-surface text-canvas transition duration-100 ease-in-out outline-none",
+    "enabled:cursor-pointer",
+    states.selected,
+  ],
+  variants: {
+    disabled: {
+      true: states.disabled.data,
+    },
+    readOnly: {
+      true: states.readOnly.base,
+    },
+  },
+  defaultVariants: {
+    disabled: false,
+    readOnly: false,
+  },
+})
 
 export function RadioGroup({
   className,
+  readOnly = false,
+  onValueChange,
   ...props
-}: React.ComponentProps<typeof RadioGroupPrimitives.Root>) {
-  const field = useFieldState()
+}: React.ComponentProps<typeof RadioGroupPrimitives.Root> & { readOnly?: boolean }) {
+  const fieldState = useFieldState()
   return (
     <RadioGroupPrimitives.Root
       className={className}
-      aria-invalid={field?.invalid ? true : undefined}
-      aria-describedby={field?.errorId}
+      aria-invalid={fieldState?.invalid ? true : undefined}
+      aria-describedby={fieldState?.errorId}
+      aria-readonly={readOnly ? true : undefined}
+      onValueChange={readOnly ? undefined : onValueChange}
       {...props}
     />
   )
@@ -22,18 +47,19 @@ export function RadioGroup({
 
 export function RadioItem({
   className,
+  readOnly = false,
   ref,
   ...props
-}: React.ComponentProps<typeof RadioGroupPrimitives.Item>) {
+}: React.ComponentProps<typeof RadioGroupPrimitives.Item> & { readOnly?: boolean }) {
   return (
     <RadioGroupPrimitives.Item
       ref={ref}
-      className={cn(
-        "relative inline-flex size-4 shrink-0 appearance-none items-center justify-center rounded-full border border-line bg-surface text-canvas transition duration-100 ease-in-out outline-none enabled:cursor-pointer",
-        "data-disabled:border-line data-disabled:bg-surface-muted",
-        "enabled:data-[state=checked]:border-ink enabled:data-[state=checked]:bg-ink",
-        className,
-      )}
+      aria-readonly={readOnly ? true : undefined}
+      className={radioItemStyles({
+        disabled: props.disabled === true,
+        readOnly: readOnly && !props.disabled,
+        class: className,
+      })}
       {...props}>
       <RadioGroupPrimitives.Indicator asChild>
         <Check className="size-2.5" strokeWidth={4} aria-hidden="true" />

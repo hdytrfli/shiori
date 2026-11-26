@@ -2,6 +2,7 @@ import type { SetupInput, User } from "@shiori/shared"
 import * as React from "react"
 import { Navigate } from "react-router-dom"
 
+import { LoadingPage } from "@/components/layout/loading-page"
 import { AuthContext, useAuth, type AuthContextValue, type AuthStatus } from "@/hooks/use-auth"
 import { api } from "@/lib/api"
 import { tokenStore } from "@/lib/token-store"
@@ -94,11 +95,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
 export function RequireAuth({ children }: { children: React.ReactNode }) {
   const { status } = useAuth()
-  if (status === "loading") {
-    return (
-      <div className="grid min-h-screen place-items-center text-sm text-ink-muted">Loading…</div>
-    )
-  }
+  if (status === "loading") return <LoadingPage title="Checking your session…" />
   if (status === "setup") return <Navigate to="/register" replace />
   if (status === "anonymous") return <Navigate to="/login" replace />
   return children

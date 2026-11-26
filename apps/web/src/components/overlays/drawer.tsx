@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { Button } from "@/components/controls/button"
 import { cn } from "@/lib/format"
+import { overlay, surface } from "@/lib/shared-styles"
 
 const Drawer = (props: React.ComponentProps<typeof DrawerPrimitives.Root>) => {
   return <DrawerPrimitives.Root tremor-id="tremor-raw" {...props} />
@@ -43,13 +44,21 @@ function DrawerOverlay({
   )
 }
 
+const sheetWidth = {
+  lg: "sm:max-w-lg",
+  xl: "sm:max-w-xl",
+  "2xl": "sm:max-w-2xl",
+} as const
+
 function DrawerContent({
   className,
   variant = "sheet",
+  size = "lg",
   ref: forwardedRef,
   ...props
 }: React.ComponentProps<typeof DrawerPrimitives.Content> & {
   variant?: "sheet" | "nav"
+  size?: keyof typeof sheetWidth
 }) {
   return (
     <DrawerPortal>
@@ -58,12 +67,13 @@ function DrawerContent({
         ref={forwardedRef}
         className={cn(
           "fixed z-50 flex flex-col overflow-y-auto focus:outline-none",
-          {
-            "torii-nav-drawer inset-y-0 left-0 h-full w-72 border-r border-line bg-canvas p-4 max-sm:w-11/12":
-              variant === "nav",
-            "torii-drawer inset-y-2 mx-auto w-11/12 flex-1 rounded-lg border border-line bg-surface p-4 max-sm:inset-x-2 sm:inset-y-2 sm:right-2 sm:max-w-lg sm:p-6":
-              variant !== "nav",
-          },
+          variant === "nav"
+            ? "torii-nav-drawer inset-y-0 left-0 h-full w-72 border-r border-line bg-canvas p-4 max-sm:w-11/12"
+            : cn(
+                surface.panel,
+                "torii-drawer inset-y-2 mx-auto w-11/12 flex-1 p-4 max-sm:inset-x-2 sm:inset-y-2 sm:right-2 sm:p-6",
+                sheetWidth[size],
+              ),
           className,
         )}
         {...props}
@@ -74,11 +84,17 @@ function DrawerContent({
 
 function DrawerHeader({ children, className, ref, ...props }: React.ComponentProps<"div">) {
   return (
-    <div ref={ref} className="flex items-start justify-between gap-x-4 pb-4" {...props}>
-      <div className={cn("mt-1 flex flex-col gap-y-1", className)}>{children}</div>
+    <div
+      ref={ref}
+      className={cn(
+        "-mx-4 -mt-4 flex items-center justify-between gap-x-4 border-b border-line px-4 py-3 sm:-mx-6 sm:-mt-6 sm:px-6",
+        className,
+      )}
+      {...props}>
+      <div className="flex min-w-0 flex-col gap-y-1">{children}</div>
       <DrawerPrimitives.Close asChild>
-        <Button variant="ghost" className="aspect-square p-1">
-          <X className="size-5" aria-hidden="true" />
+        <Button type="button" variant="ghost" shape="icon" aria-label="Close">
+          <X className="" aria-hidden="true" />
         </Button>
       </DrawerPrimitives.Close>
     </div>
@@ -102,9 +118,20 @@ function DrawerTitle({
 }
 
 function DrawerBody({ className, ref, ...props }: React.ComponentProps<"div">) {
-  return <div ref={ref} className={cn("flex-1 py-4", className)} {...props} />
+  return (
+    <div
+      ref={ref}
+      className={cn("-mx-4 flex-1 overflow-y-auto px-4 py-4 sm:-mx-6 sm:px-6", className)}
+      {...props}
+    />
+  )
 }
 DrawerBody.displayName = "Drawer.Body"
+
+function DrawerForm({ className, ref, ...props }: React.ComponentProps<"form">) {
+  return <form ref={ref} className={cn("flex min-h-0 flex-1 flex-col", className)} {...props} />
+}
+DrawerForm.displayName = "Drawer.Form"
 
 function DrawerDescription({
   className,
@@ -124,7 +151,9 @@ const DrawerFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivEleme
   return (
     <div
       className={cn(
-        "flex flex-col-reverse gap-2 rounded-b-lg border-t border-line bg-surface-muted py-3 sm:flex-row sm:justify-end",
+        overlay.footer,
+        overlay.actions,
+        "py-3",
         "-mx-4 -mb-4 px-4 sm:-mx-6 sm:-mb-6 sm:px-6",
         className,
       )}
@@ -140,6 +169,7 @@ export {
   DrawerContent,
   DrawerDescription,
   DrawerFooter,
+  DrawerForm,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,

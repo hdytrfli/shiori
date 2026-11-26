@@ -9,6 +9,7 @@ import {
   CardFooter,
   EmptyState,
   ErrorState,
+  LoadingState,
   StateMessage,
   TextLink,
 } from "@/components"
@@ -78,13 +79,23 @@ export function SurfacesPage() {
         </CatalogGroup>
       </Section>
 
-      <Section title="States" description="Reusable messages for empty, error, and access states.">
+      <Section
+        title="States"
+        description="Reusable messages for empty, loading, error, and access states.">
         <CatalogGroup>
           <CatalogItem name="Empty" excerpt="No data yet, with a clear next action.">
             <EmptyState
               icon={Inbox}
               title="No records yet"
               description="Create the first record to get started."
+            />
+          </CatalogItem>
+          <CatalogItem
+            name="Loading"
+            excerpt="A block waiting on a request, without a skeleton placeholder.">
+            <LoadingState
+              title="Loading records"
+              description="Fetching the latest data. This usually takes a moment."
             />
           </CatalogItem>
           <CatalogItem name="Error" excerpt="A failed request with a recovery action.">

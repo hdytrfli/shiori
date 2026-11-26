@@ -177,7 +177,7 @@ export function ShortcutsPage() {
               />
               <div className="flex items-center justify-end pt-1">
                 <Button type="submit" isLoading={create.isPending} loadingText="Creating…">
-                  <ArrowUpRight className="size-4" />
+                  <ArrowUpRight className="" />
                   Create shortcut
                 </Button>
               </div>
@@ -210,16 +210,15 @@ export function ShortcutsPage() {
                     description={shortcut.url}
                     trailing={
                       <React.Fragment>
-                        {shortcut.adminOnly ? <Badge variant="default">Admin</Badge> : null}
+                        {shortcut.adminOnly ? <Badge variant="primary">Admin</Badge> : null}
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <Button variant="ghost" shape="icon" tooltip="More shortcut actions">
-                              <MoreHorizontal className="size-4" />
+                              <MoreHorizontal className="" />
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent
                             align="end"
-                            className="w-56"
                             footer={
                               <DropdownMenuFooter className="max-w-56 truncate">
                                 {shortcut.url}
@@ -233,7 +232,7 @@ export function ShortcutsPage() {
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem
-                              icon={<Trash2 className="size-4" />}
+                              icon={<Trash2 className="" />}
                               tone="danger"
                               onSelect={() => {
                                 return setDeleteTarget(shortcut)

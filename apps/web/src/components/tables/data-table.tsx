@@ -25,6 +25,7 @@ import {
 import { TablePagination } from "@/components/tables/table-pagination"
 import { TableSkeleton } from "@/components/tables/table-skeleton"
 import { cn } from "@/lib/format"
+import { states } from "@/lib/shared-styles"
 
 import { DataTableFilter } from "./data-table-filter"
 import { TablePopover } from "./table-popover"
@@ -51,7 +52,8 @@ function DataTableHeader<Row>({
         return onSortChange(key)
       }}
       className={cn(
-        "-mx-1 inline-flex items-center gap-1 rounded px-1 py-0.5 text-ink transition hover:bg-surface-muted",
+        "-mx-1 inline-flex items-center gap-1 rounded px-1 py-0.5 text-ink transition",
+        states.hover.surface,
       )}>
       {column.header}
       {active && direction === "asc" && <ChevronUp className="size-3.5" />}
@@ -82,7 +84,7 @@ function DataTableViewOptions<Row>({
           shape="icon"
           className="ml-auto hidden lg:flex"
           tooltip="View options">
-          <Settings2 className="size-4" />
+          <Settings2 className="" />
         </Button>
       }
       actions={
@@ -101,7 +103,10 @@ function DataTableViewOptions<Row>({
         {columns.map((column) => (
           <label
             key={column.id}
-            className="flex cursor-pointer items-center gap-2 rounded py-1.5 pr-1 pl-2 text-sm text-ink hover:bg-surface-muted">
+            className={cn(
+              "flex cursor-pointer items-center gap-2 rounded py-1.5 pr-1 pl-2 text-sm text-ink",
+              states.hover.surface,
+            )}>
             <Checkbox
               checked={visible[column.id] ?? true}
               onCheckedChange={() => {
@@ -330,7 +335,7 @@ export function DataTable<Row>({
                       return onRowClick?.(row)
                     }}
                     className={cn(
-                      "cursor-pointer hover:bg-surface-muted",
+                      cn("cursor-pointer", states.hover.surface),
                       selected.has(id) && "bg-surface-muted",
                     )}>
                     {onSelectedChange && (

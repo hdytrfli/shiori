@@ -168,7 +168,7 @@ export function OverlaysPage() {
                       Cancel
                     </Button>
                     <Button type="submit">
-                      <ArrowUpRight className="size-4" />
+                      <ArrowUpRight className="" />
                       Save project
                     </Button>
                   </DialogFooter>
@@ -184,7 +184,7 @@ export function OverlaysPage() {
               onClick={() => {
                 return setConfirmOpen(true)
               }}>
-              <Trash2 className="size-4" />
+              <Trash2 className="" />
               Delete record
             </Button>
             <ConfirmDialog
@@ -255,7 +255,7 @@ export function OverlaysPage() {
                       return setNavOpen(false)
                     }}
                     tooltip="Close navigation">
-                    <X className="size-4" aria-hidden="true" />
+                    <X className="" aria-hidden="true" />
                   </Button>
                 </div>
                 <nav className="space-y-1">
@@ -287,7 +287,7 @@ export function OverlaysPage() {
                     tone: "success",
                   })
                 }}>
-                <Check className="size-4" />
+                <Check className="" />
                 Success
               </Button>
               <Button
@@ -299,7 +299,7 @@ export function OverlaysPage() {
                     tone: "info",
                   })
                 }}>
-                <Info className="size-4" />
+                <Info className="" />
                 Info
               </Button>
               <Button
@@ -311,7 +311,7 @@ export function OverlaysPage() {
                     tone: "warning",
                   })
                 }}>
-                <TriangleAlert className="size-4" />
+                <TriangleAlert className="" />
                 Warning
               </Button>
               <Button
@@ -323,7 +323,7 @@ export function OverlaysPage() {
                     tone: "error",
                   })
                 }}>
-                <OctagonAlert className="size-4" />
+                <OctagonAlert className="" />
                 Error
               </Button>
             </div>
@@ -346,10 +346,8 @@ export function OverlaysPage() {
                 align="start"
                 footer={<DropdownMenuFooter>Actions apply to the selected row</DropdownMenuFooter>}>
                 <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                <DropdownMenuItem icon={<Pencil className="size-4" />}>
-                  Edit record
-                </DropdownMenuItem>
-                <DropdownMenuItem icon={<Copy className="size-4" />}>Duplicate</DropdownMenuItem>
+                <DropdownMenuItem icon={<Pencil className="" />}>Edit record</DropdownMenuItem>
+                <DropdownMenuItem icon={<Copy className="" />}>Duplicate</DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuLabel>Options</DropdownMenuLabel>
                 <DropdownMenuCheckboxItem
@@ -357,7 +355,7 @@ export function OverlaysPage() {
                   onCheckedChange={() => {
                     return undefined
                   }}
-                  icon={<Bell className="size-4" />}>
+                  icon={<Bell className="" />}>
                   Notify people
                 </DropdownMenuCheckboxItem>
                 <DropdownMenuSeparator />
@@ -376,7 +374,7 @@ export function OverlaysPage() {
                   </DropdownMenuRadioItem>
                 </DropdownMenuRadioGroup>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem icon={<Trash2 className="size-4" />} tone="danger">
+                <DropdownMenuItem icon={<Trash2 className="" />} tone="danger">
                   Delete record
                 </DropdownMenuItem>
               </DropdownMenuContent>

@@ -19,6 +19,7 @@ import {
 import { Card, CardBody, CardFooter } from "@/components/surfaces/card"
 import { TablePopover } from "@/components/tables/table-popover"
 import { cn, summarizeSelection } from "@/lib/format"
+import { field, menu, states } from "@/lib/shared-styles"
 
 import type { DataTableFilterConfig } from "./types"
 
@@ -49,8 +50,8 @@ function FilterTrigger({
       disabled={disabled}
       data-select-trigger
       aria-invalid={invalid ? true : undefined}
-      className={cn("w-full justify-between gap-x-1.5 font-normal sm:w-fit", {
-        "border-rose-600": invalid,
+      className={cn(field.base, field.trigger, "sm:w-fit", {
+        [states.invalid]: invalid,
         "border-dashed text-ink-muted": !active && !invalid && !disabled,
       })}>
       <span className="flex min-w-0 items-center gap-x-1.5">
@@ -88,11 +89,7 @@ function FilterTrigger({
           <span>{label}</span>
         )}
       </span>
-      <ChevronDown
-        data-select-indicator
-        className="size-4 shrink-0 text-ink-muted"
-        aria-hidden="true"
-      />
+      <ChevronDown data-select-indicator className="shrink-0 text-ink-muted" aria-hidden="true" />
     </Button>
   )
 }
@@ -178,7 +175,7 @@ export function DataTableFilter({
     return (
       <div
         aria-readonly="true"
-        className="flex w-full items-center justify-between gap-x-1.5 rounded-md border border-dashed border-line bg-surface px-3 py-2 text-sm font-normal sm:w-fit">
+        className={cn(field.readOnly, "justify-between gap-x-1.5 font-normal sm:w-fit")}>
         <span className="flex min-w-0 items-center gap-x-1.5">
           {active ? (
             <React.Fragment>
@@ -287,30 +284,24 @@ export function DataTableFilter({
 
                   return (
                     <React.Fragment key={option.value}>
-                      {showGroup && (
-                        <div className="px-2 py-1 text-xs font-medium text-ink-muted">
-                          {option.group}
-                        </div>
-                      )}
+                      {showGroup && <div className={menu.group}>{option.group}</div>}
                       <button
                         type="button"
                         aria-pressed={selectedOption}
                         onClick={() => {
                           toggleOption(option.value, !selectedOption)
                         }}
-                        className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm text-ink transition hover:bg-surface-muted">
+                        className={menu.option}>
                         {option.icon}
                         <span className="truncate">{option.label}</span>
                         {selectedOption && (
-                          <Check className="ml-auto size-4 shrink-0 text-ink" aria-hidden="true" />
+                          <Check className="ml-auto shrink-0 text-ink" aria-hidden="true" />
                         )}
                       </button>
                     </React.Fragment>
                   )
                 })}
-                {filteredOptions.length === 0 && (
-                  <div className="px-2 py-6 text-center text-xs text-ink-muted">No matches</div>
-                )}
+                {filteredOptions.length === 0 && <div className={menu.empty}>No matches</div>}
               </div>
             </CardBody>
             <CardFooter className="flex items-center gap-2 text-xs text-ink-muted">

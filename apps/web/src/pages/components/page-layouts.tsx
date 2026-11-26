@@ -54,7 +54,9 @@ export function PageLayoutsPage() {
       </Section>
       <Section
         title="Form layout"
-        description="Use FormGrid for forms with two columns. Fields that need the full row, like textareas and option groups, use the full prop.">
+        description={
+          'Use FormGrid for forms with two columns. Fields that need the full row, like textareas and option groups, use `span="full"`.'
+        }>
         <CatalogGroup>
           <CatalogItem
             name="Form grid"
@@ -66,7 +68,7 @@ export function PageLayoutsPage() {
               <Field label="Last name">
                 <Input placeholder="Enter last name" />
               </Field>
-              <Field label="Email" full>
+              <Field label="Email" span="full">
                 <Input type="email" placeholder="Enter email address" />
               </Field>
               <Field label="Notes">
@@ -216,7 +218,7 @@ export function PageLayoutsPage() {
                 leading={<Avatar name="Avery Chen" />}
                 title="Avery Chen"
                 description="avery@example.com"
-                trailing={<ChevronRight className="size-4 text-ink-muted" />}
+                trailing={<ChevronRight className="text-ink-muted" />}
                 onClick={() => {
                   return undefined
                 }}

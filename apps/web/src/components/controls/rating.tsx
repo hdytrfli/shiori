@@ -3,6 +3,7 @@ import * as React from "react"
 import { tv } from "tailwind-variants"
 
 import { cn } from "@/lib/format"
+import { states } from "@/lib/shared-styles"
 
 const star = tv({
   base: "shrink-0",
@@ -19,6 +20,18 @@ const star = tv({
   defaultVariants: {
     active: false,
     size: "sm",
+  },
+})
+
+const ratingButton = tv({
+  base: "inline-flex items-center justify-center rounded-sm",
+  variants: {
+    disabled: {
+      true: states.disabled.soft,
+    },
+  },
+  defaultVariants: {
+    disabled: false,
   },
 })
 
@@ -106,7 +119,7 @@ export function RatingInput({
               }}
               aria-label={"Rate " + ratingValue + " out of " + STAR_COUNT}
               aria-pressed={value === ratingValue}
-              className="inline-flex items-center justify-center rounded-sm disabled:pointer-events-none disabled:opacity-50">
+              className={ratingButton({ disabled })}>
               <StarIcon active={ratingValue <= active} size={size} />
             </button>
           )

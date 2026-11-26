@@ -58,9 +58,9 @@ const visibilityOptions = [
 ]
 
 const iconSelectOptions = [
-  { value: "documents", label: "Documents", icon: <BookOpen className="size-4" /> },
-  { value: "people", label: "People", icon: <Users className="size-4" /> },
-  { value: "settings", label: "Settings", icon: <Bolt className="size-4" /> },
+  { value: "documents", label: "Documents", icon: <BookOpen className="" /> },
+  { value: "people", label: "People", icon: <Users className="" /> },
+  { value: "settings", label: "Settings", icon: <Bolt className="" /> },
 ]
 
 const dotSelectOptions = [
@@ -329,7 +329,7 @@ export function FormsPage() {
                               tone: "success",
                             })
                           }}>
-                          <Copy className="size-4" aria-hidden="true" />
+                          <Copy className="" aria-hidden="true" />
                         </button>
                       }
                     />

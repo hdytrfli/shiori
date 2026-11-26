@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { ArrowUpRight, Plus } from "lucide-react"
 import * as React from "react"
 
-import { Button, Field, FormGrid, Input, OptionCard } from "@/components"
+import { Button, Field, FormGrid, Input, OptionCard, Text } from "@/components"
 import {
   Dialog,
   DialogClose,
@@ -67,7 +67,7 @@ export function AddUserDialog() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button>
-          <Plus className="-ml-1 size-4 shrink-0" aria-hidden="true" />
+          <Plus className="-ml-1 shrink-0" aria-hidden="true" />
           Add user
         </Button>
       </DialogTrigger>
@@ -120,7 +120,11 @@ export function AddUserDialog() {
                 description="Can manage members, settings, and access."
               />
             </FormGrid>
-            {error && <p className="mt-3 text-xs text-rose-600">{error}</p>}
+            {error && (
+              <Text as="p" size="xs" tone="danger" className="mt-3">
+                {error}
+              </Text>
+            )}
           </DialogHeader>
           <DialogFooter>
             <DialogClose asChild>
@@ -129,7 +133,7 @@ export function AddUserDialog() {
               </Button>
             </DialogClose>
             <Button type="submit" isLoading={create.isPending} loadingText="Adding…">
-              <ArrowUpRight className="size-4" />
+              <ArrowUpRight className="" />
               Add user
             </Button>
           </DialogFooter>

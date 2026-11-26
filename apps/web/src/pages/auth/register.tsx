@@ -46,7 +46,7 @@ export function RegisterPage() {
     <AuthLayout>
       <div className="mb-8 flex items-center gap-2 lg:hidden">
         <span className="flex size-8 items-center justify-center rounded-lg bg-ink text-canvas">
-          <PlantPot className="size-4" />
+          <PlantPot className="" />
         </span>
         <span className="text-sm font-semibold">Shiori</span>
       </div>

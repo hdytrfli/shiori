@@ -1,6 +1,9 @@
 import * as React from "react"
 import { tv } from "tailwind-variants"
 
+import { cn } from "@/lib/format"
+import { states } from "@/lib/shared-styles"
+
 const list = tv({
   slots: {
     root: "w-full",
@@ -17,7 +20,7 @@ const list = tv({
       false: {},
     },
     interactive: {
-      true: { item: "rounded-lg px-2 transition-colors hover:bg-surface-muted" },
+      true: { item: cn("rounded-lg px-2 transition-colors", states.hover.surface) },
       false: {},
     },
   },
