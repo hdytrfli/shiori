@@ -12,7 +12,8 @@ export type StepperTone = "accent" | "success" | "warning" | "neutral"
 export type StepperStep = {
   value: string
   title: string
-  description?: string
+  meta?: React.ReactNode
+  description?: React.ReactNode
   icon?: React.ElementType
   indicator?: React.ReactNode
   content?: React.ReactNode
@@ -144,12 +145,17 @@ export function Stepper({
                     stepper.select(step.value)
                   }}
                   className="block w-full text-left disabled:cursor-not-allowed disabled:opacity-60">
-                  <span
-                    className={cn(
-                      "text-sm font-medium",
-                      progress && status === "upcoming" ? "text-ink-muted" : "text-ink",
-                    )}>
-                    {step.title}
+                  <span className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                    <span
+                      className={cn(
+                        "text-sm font-medium",
+                        progress && status === "upcoming" ? "text-ink-muted" : "text-ink",
+                      )}>
+                      {step.title}
+                    </span>
+                    {step.meta && (
+                      <span className="shrink-0 text-xs text-ink-muted">{step.meta}</span>
+                    )}
                   </span>
                   {step.description && (
                     <span className="mt-0.5 block text-xs text-ink-muted">{step.description}</span>
