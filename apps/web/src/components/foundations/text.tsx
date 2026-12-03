@@ -31,10 +31,6 @@ const text = tv({
   },
 })
 
-export type TextSize = NonNullable<VariantProps<typeof text>["size"]>
-export type TextTone = NonNullable<VariantProps<typeof text>["tone"]>
-export type TextWeight = NonNullable<VariantProps<typeof text>["weight"]>
-
 export function Text({
   as,
   size,

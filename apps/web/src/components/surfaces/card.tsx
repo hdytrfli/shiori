@@ -1,7 +1,6 @@
 import * as React from "react"
 
 import { cn } from "@/lib/format"
-import { surface } from "@/lib/shared-styles"
 
 function hasCardFooter(children: React.ReactNode): boolean {
   let found = false
@@ -34,9 +33,14 @@ export function Card({ className, ref, children, ...props }: React.ComponentProp
 }
 
 export function CardBody({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn(surface.card.body, "p-4", className)} {...props} />
+  return <div className={cn("shiori-card-body", "p-4", className)} {...props} />
 }
 
 export function CardFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn(surface.card.footer, "px-4 py-2", className)} {...props} />
+  return (
+    <div
+      className={cn("shiori-card-footer", "grid min-h-10 content-center px-3 py-2", className)}
+      {...props}
+    />
+  )
 }

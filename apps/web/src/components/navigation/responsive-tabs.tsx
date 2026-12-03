@@ -1,5 +1,6 @@
 import { Ellipsis } from "lucide-react"
 import * as React from "react"
+import { tv } from "tailwind-variants"
 
 import { Button } from "@/components/controls/button"
 import { TabNavigation, TabNavigationLink } from "@/components/navigation/tab-navigation"
@@ -10,9 +11,30 @@ import {
   DropdownMenuFooter,
   DropdownMenuTrigger,
 } from "@/components/overlays/dropdown"
-import { cn } from "@/lib/format"
 
 const ELLIPSIS_WIDTH = 44
+
+const responsiveTab = tv({
+  variants: {
+    visible: {
+      false: "hidden",
+    },
+  },
+  defaultVariants: {
+    visible: true,
+  },
+})
+
+const responsiveOverflow = tv({
+  variants: {
+    active: {
+      true: "bg-surface-muted",
+    },
+  },
+  defaultVariants: {
+    active: false,
+  },
+})
 
 export interface TabItem {
   value: string
@@ -88,7 +110,7 @@ export function ResponsiveTabs({
               ref={(element) => {
                 tabRefs.current.set(item.value, element)
               }}
-              className={cn({ hidden: !visible })}
+              className={responsiveTab({ visible })}
               onClick={() => {
                 return onChange(item.value)
               }}>
@@ -110,8 +132,8 @@ export function ResponsiveTabs({
                 shape="icon"
                 size="sm"
                 tooltip="More tabs"
-                className={cn({ "bg-surface-muted": overflowActive })}>
-                <Ellipsis className="" aria-hidden="true" />
+                className={responsiveOverflow({ active: overflowActive })}>
+                <Ellipsis aria-hidden="true" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent

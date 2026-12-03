@@ -3,16 +3,12 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { ChevronRight } from "lucide-react"
 import * as React from "react"
 
-import {
-  Avatar,
-  AvatarBadge,
-  Badge,
-  Button,
-  ErrorState,
-  List,
-  ListItem,
-  Skeleton,
-} from "@/components"
+import { Button } from "@/components/controls/button"
+import { Badge } from "@/components/display/badge"
+import { Skeleton } from "@/components/display/skeleton"
+import { Avatar, AvatarBadge } from "@/components/foundations/avatar"
+import { List, ListItem } from "@/components/layout/list"
+import { ErrorState } from "@/components/surfaces/error-state"
 import { Section } from "@/components/surfaces/section"
 import { AddUserDialog } from "@/features/users/add-user-dialog"
 import { UserSheet } from "@/features/users/user-sheet"

@@ -27,11 +27,12 @@ description: Backend and frontend rules for new code.
 
 - Route-level pages live in `src/pages`; domain pieces and providers live in `features/<domain>`.
 - Shared components live under the category folders in `components/` (foundations, controls, forms, display, surfaces, navigation, overlays, tables, charts, layout).
-- Custom components use `tv`.
+- Custom components use `tv` and compound parts when they own internal structure; keep previews/presets as thin compositions.
 - Refs are normal props; no `withRef`.
 - No focus rings; focused fields only get a stronger border.
 - No arbitrary Tailwind values; prefer tokens and standard scale.
 - Variant calls are extracted before `cn`.
+- See **Design system → Components → Composition** before adding a variant that swaps internal markup.
 - Conditional `cn` takes one object, with `className` last.
 - Use `{cond && ...}` instead of `cond ? ... : null`.
 - Pages compose `PageLayout`, `PageContent`, `ContentLayout`, and `Section`; do not add manual vertical padding.

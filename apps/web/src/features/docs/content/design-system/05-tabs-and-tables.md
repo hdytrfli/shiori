@@ -9,17 +9,29 @@ description: Responsive tabs, pill tabs, table primitives, and the data table sh
 `ResponsiveTabs` renders a tab rail with a 2px rounded indicator.
 
 - The rail measures its own width with a `ResizeObserver`.
+- The indicator appears instantly on mount and only transitions when the active tab changes; resize jumps are instant.
 - Tabs that do not fit are replaced by an ellipsis button.
 - The overflow menu lists the hidden tabs and ends with a footer.
 - Labels use ellipsis instead of wrapping.
 - Tabs never switch to a dropdown on mobile; the overflow rules handle every width.
+
+## Data table parts
+
+- `DataTableRoot` owns data, columns, selection, visibility, sorting, and paging state.
+- `DataTableToolbar`, `DataTableBulkActions`, `DataTableContent`, and `DataTableFooter` are ordered slots.
+- `DataTable` composes the standard order.
+
+## Table popovers and pagination
+
+- `TablePopoverRoot`, `TablePopoverTrigger`, `TablePopoverContent`, `TablePopoverLabel`, `TablePopoverBody`, and `TablePopoverActions` compose the standard popover.
+- `TablePaginationRoot`, `TablePaginationSummary`, `TablePaginationSize`, and `TablePaginationControls` compose pagination.
 
 ## Pill tabs
 
 `PillTabs` renders a filled rail with an animated sliding pill.
 
 - Supports icons and accessible labels.
-- Measures the active tab and animates the pill with a transform.
+- Measures the active tab and animates the pill with a transform only when the value changes.
 - Falls back to the same overflow pattern when items do not fit.
 - Uses `rounded-full` because it is a shape, not a container radius.
 
@@ -44,7 +56,7 @@ description: Responsive tabs, pill tabs, table primitives, and the data table sh
 
 ## Filters and pagination
 
-- `DataTableFilter` renders the filter button: label, active values, and a chevron.
+- `DataTableFilter` is a preset over `FilterRoot`, `FilterTrigger`, `FilterContent`, `FilterSearch`, `FilterOptions`, `FilterFooter`, `FilterReset`, and `FilterApply`.
 - The plus icon clears the filter; the popover commits with **Apply**.
 - Active filters list their labels in the trigger and keep the popover footer honest.
 - `TablePagination` owns the page, page size, and range text; its page controls are a `GroupWrapper`.

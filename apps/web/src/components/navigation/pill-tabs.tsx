@@ -10,7 +10,7 @@ import {
   DropdownMenuFooter,
   DropdownMenuTrigger,
 } from "@/components/overlays/dropdown"
-import { cn } from "@/lib/format"
+import { useIndicatorTransition } from "@/hooks/use-indicator-transition"
 
 const ELLIPSIS_WIDTH = 48
 const GAP = 4
@@ -24,8 +24,37 @@ const pillTabs = tv({
   },
   variants: {
     active: {
-      true: { tab: "text-ink" },
+      true: { tab: "text-accent-ink" },
       false: { tab: "text-ink-muted hover:text-ink" },
+    },
+  },
+  defaultVariants: {
+    active: false,
+  },
+})
+
+const pillIndicator = tv({
+  base: "absolute inset-y-1 left-0 rounded-full bg-accent-surface",
+  variants: {
+    animate: {
+      true: "transition-all duration-200 ease-out",
+    },
+    visible: {
+      true: "opacity-100",
+      false: "opacity-0",
+    },
+  },
+  defaultVariants: {
+    animate: false,
+    visible: false,
+  },
+})
+
+const pillOverflow = tv({
+  base: "ml-auto",
+  variants: {
+    active: {
+      true: "bg-canvas",
     },
   },
   defaultVariants: {
@@ -57,6 +86,8 @@ export function PillTabs({
   const [visibleCount, setVisibleCount] = React.useState(items.length)
   const [indicator, setIndicator] = React.useState({ left: 0, width: 0, visible: false })
   const styles = pillTabs()
+  const { animate, pause } = useIndicatorTransition()
+  const previousValue = React.useRef(value)
 
   const overflowItems = items.slice(visibleCount)
   const overflowActive = overflowItems.some((item) => item.value === value)
@@ -104,6 +135,10 @@ export function PillTabs({
     const rail = railRef.current
     if (!rail) return
 
+    const valueChanged = previousValue.current !== value
+    previousValue.current = value
+    if (!valueChanged) pause()
+
     const update = () => {
       const active = rail.querySelector<HTMLElement>("[data-active]")
       if (!active) {
@@ -132,24 +167,25 @@ export function PillTabs({
     }
 
     update()
-    const observer = new ResizeObserver(update)
+    const handleResize = () => {
+      pause()
+      update()
+    }
+    const observer = new ResizeObserver(handleResize)
     observer.observe(rail)
-    window.addEventListener("resize", update)
+    window.addEventListener("resize", handleResize)
     return () => {
       observer.disconnect()
-      window.removeEventListener("resize", update)
+      window.removeEventListener("resize", handleResize)
     }
-  }, [value, visibleCount, items.length])
+  }, [value, visibleCount, items.length, pause])
 
   return (
     <div ref={rootRef} className={styles.root()}>
       <div ref={railRef} className={styles.rail()} role="tablist" aria-label={label}>
         <span
           aria-hidden="true"
-          className={cn(
-            "absolute inset-y-1 left-0 rounded-full bg-canvas transition-all duration-200 ease-out",
-            indicator.visible ? "opacity-100" : "opacity-0",
-          )}
+          className={pillIndicator({ animate, visible: indicator.visible })}
           style={{
             transform: "translateX(" + indicator.left + "px)",
             width: indicator.width,
@@ -189,8 +225,8 @@ export function PillTabs({
               shape="icon"
               size="sm"
               tooltip="More tabs"
-              className={cn("ml-auto", { "bg-canvas": overflowActive })}>
-              <Ellipsis className="" aria-hidden="true" />
+              className={pillOverflow({ active: overflowActive })}>
+              <Ellipsis aria-hidden="true" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent

@@ -12,7 +12,7 @@ import { BookOpen, Plus } from "lucide-react"
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
 import * as React from "react"
 
-import { Button } from "@/components"
+import { Button } from "@/components/controls/button"
 import { PageLayout } from "@/components/layout/page-layout"
 import { DataTable } from "@/components/tables/data-table"
 import { BookSheet } from "@/features/books/book-sheet"
@@ -213,7 +213,7 @@ export function BooksPage() {
               setEditing(null)
               setSheetOpen(true)
             }}>
-            <Plus className="" />
+            <Plus />
             Add book
           </Button>
         }

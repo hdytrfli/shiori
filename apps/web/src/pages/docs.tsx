@@ -57,7 +57,7 @@ export function DocsPage() {
   if (!entry) return <NotFoundPage />
 
   return (
-    <div className="torii-docs-layout flex flex-col py-10">
+    <div className="shiori-docs-layout flex flex-col py-10">
       <div className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col gap-8">
         <Heading
           size="page"

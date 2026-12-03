@@ -4,7 +4,6 @@ import * as DialogPrimitives from "@radix-ui/react-dialog"
 import * as React from "react"
 
 import { cn } from "@/lib/format"
-import { overlay, surface } from "@/lib/shared-styles"
 
 const Dialog = (props: React.ComponentProps<typeof DialogPrimitives.Root>) => {
   return <DialogPrimitives.Root {...props} />
@@ -24,7 +23,7 @@ function DialogOverlay({
   return (
     <DialogPrimitives.Overlay
       ref={forwardedRef}
-      className={cn("fixed inset-0 z-50 overflow-y-auto", "torii-scrim torii-overlay", className)}
+      className={cn("fixed inset-0 z-50 overflow-y-auto", "shiori-scrim shiori-overlay", className)}
       {...props}
     />
   )
@@ -41,9 +40,10 @@ function DialogContent({
       <DialogPrimitives.Content
         ref={forwardedRef}
         className={cn(
-          surface.panel,
-          "fixed top-1/2 left-1/2 z-50 max-h-svh w-11/12 max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto p-6",
-          "torii-dialog",
+          "shiori-panel",
+          "fixed top-1/2 left-1/2 z-50 max-h-svh w-11/12 max-w-lg -translate-x-1/2 -translate-y-1/2",
+          "overflow-y-auto p-6",
+          "shiori-dialog",
           className,
         )}
         {...props}
@@ -87,7 +87,7 @@ function DialogDescription({
 const DialogFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => {
   return (
     <div
-      className={cn(overlay.footer, overlay.actions, "px-6 py-3", "-mx-6 mt-6 -mb-6", className)}
+      className={cn("shiori-overlay-footer shiori-overlay-actions", "-mx-6 mt-6 -mb-6", className)}
       {...props}
     />
   )

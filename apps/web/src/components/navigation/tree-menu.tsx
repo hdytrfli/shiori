@@ -4,15 +4,15 @@ import { tv } from "tailwind-variants"
 
 import { Badge } from "@/components/display/badge"
 import { cn } from "@/lib/format"
-import { states } from "@/lib/shared-styles"
 
 const tree = tv({
   slots: {
     root: "space-y-0.5",
     group: "mt-0.5 ml-3.5 space-y-0.5 border-l border-line pl-2",
     button: cn(
-      "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm text-ink-muted transition outline-none select-none",
-      states.hover.emphasis,
+      "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left",
+      "text-sm text-ink-muted transition outline-none select-none",
+      "hover:bg-surface-muted hover:text-ink",
     ),
     chevron: "size-4 shrink-0 text-ink-muted transition-transform duration-150",
     spacer: "size-4 shrink-0",
@@ -23,7 +23,7 @@ const tree = tv({
       true: { chevron: "rotate-90" },
     },
     active: {
-      true: { button: "bg-surface-muted text-ink" },
+      true: { button: "bg-surface-muted text-accent-surface" },
     },
   },
   defaultVariants: {
@@ -175,7 +175,7 @@ export function TreeMenuItem({
         )}
       </button>
       {hasChildren && (
-        <div className="torii-tree-group" data-open={isOpen}>
+        <div className="shiori-tree-group" data-open={isOpen}>
           <div className="overflow-hidden" inert={!isOpen} aria-hidden={!isOpen}>
             <ul role="group" className={styles.group()}>
               {children}

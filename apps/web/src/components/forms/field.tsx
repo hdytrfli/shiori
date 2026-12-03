@@ -11,18 +11,22 @@ const field = tv({
     hint: "text-xs text-ink-muted",
     error: "text-xs text-rose-600",
   },
+  variants: {
+    full: {
+      true: { root: "col-span-full" },
+    },
+  },
+  defaultVariants: {
+    full: false,
+  },
 })
 
-interface FieldState {
+export interface FieldState {
   invalid: boolean
   errorId?: string
 }
 
-const FieldContext = React.createContext<FieldState | null>(null)
-
-export function useFieldState(): FieldState | null {
-  return React.useContext(FieldContext)
-}
+export const FieldContext = React.createContext<FieldState | null>(null)
 
 export function Field({
   label,
@@ -43,8 +47,8 @@ export function Field({
   className?: string
   children: React.ReactNode
 }) {
-  const styles = field()
-  const root = styles.root({ class: cn({ "col-span-full": span === "full" }, className) })
+  const styles = field({ full: span === "full" })
+  const root = styles.root({ class: cn(className) })
   const spanStyle =
     typeof span === "number"
       ? ({ gridColumn: "span " + span + " / span " + span } as React.CSSProperties)

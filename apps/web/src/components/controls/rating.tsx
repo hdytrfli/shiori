@@ -3,7 +3,6 @@ import * as React from "react"
 import { tv } from "tailwind-variants"
 
 import { cn } from "@/lib/format"
-import { states } from "@/lib/shared-styles"
 
 const star = tv({
   base: "shrink-0",
@@ -27,7 +26,7 @@ const ratingButton = tv({
   base: "inline-flex items-center justify-center rounded-sm",
   variants: {
     disabled: {
-      true: states.disabled.soft,
+      true: "shiori-disabled-soft",
     },
   },
   defaultVariants: {

@@ -12,7 +12,13 @@ import {
 } from "lucide-react"
 import * as React from "react"
 
-import { Avatar, Button, DropdownSelect, Field, Input, TextLink, Textarea } from "@/components"
+import { Button } from "@/components/controls/button"
+import { DropdownSelect } from "@/components/forms/dropdown-select"
+import { Field } from "@/components/forms/field"
+import { Input } from "@/components/forms/input"
+import { Textarea } from "@/components/forms/textarea"
+import { Avatar } from "@/components/foundations/avatar"
+import { TextLink } from "@/components/foundations/text-link"
 import { ContentLayout } from "@/components/layout/content-layout"
 import { NavDrawer } from "@/components/navigation/nav-drawer"
 import {
@@ -168,7 +174,7 @@ export function OverlaysPage() {
                       Cancel
                     </Button>
                     <Button type="submit">
-                      <ArrowUpRight className="" />
+                      <ArrowUpRight />
                       Save project
                     </Button>
                   </DialogFooter>
@@ -184,7 +190,7 @@ export function OverlaysPage() {
               onClick={() => {
                 return setConfirmOpen(true)
               }}>
-              <Trash2 className="" />
+              <Trash2 />
               Delete record
             </Button>
             <ConfirmDialog
@@ -255,7 +261,7 @@ export function OverlaysPage() {
                       return setNavOpen(false)
                     }}
                     tooltip="Close navigation">
-                    <X className="" aria-hidden="true" />
+                    <X aria-hidden="true" />
                   </Button>
                 </div>
                 <nav className="space-y-1">
@@ -287,7 +293,7 @@ export function OverlaysPage() {
                     tone: "success",
                   })
                 }}>
-                <Check className="" />
+                <Check />
                 Success
               </Button>
               <Button
@@ -299,7 +305,7 @@ export function OverlaysPage() {
                     tone: "info",
                   })
                 }}>
-                <Info className="" />
+                <Info />
                 Info
               </Button>
               <Button
@@ -311,7 +317,7 @@ export function OverlaysPage() {
                     tone: "warning",
                   })
                 }}>
-                <TriangleAlert className="" />
+                <TriangleAlert />
                 Warning
               </Button>
               <Button
@@ -323,7 +329,7 @@ export function OverlaysPage() {
                     tone: "error",
                   })
                 }}>
-                <OctagonAlert className="" />
+                <OctagonAlert />
                 Error
               </Button>
             </div>
@@ -346,8 +352,8 @@ export function OverlaysPage() {
                 align="start"
                 footer={<DropdownMenuFooter>Actions apply to the selected row</DropdownMenuFooter>}>
                 <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                <DropdownMenuItem icon={<Pencil className="" />}>Edit record</DropdownMenuItem>
-                <DropdownMenuItem icon={<Copy className="" />}>Duplicate</DropdownMenuItem>
+                <DropdownMenuItem icon={<Pencil />}>Edit record</DropdownMenuItem>
+                <DropdownMenuItem icon={<Copy />}>Duplicate</DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuLabel>Options</DropdownMenuLabel>
                 <DropdownMenuCheckboxItem
@@ -355,7 +361,7 @@ export function OverlaysPage() {
                   onCheckedChange={() => {
                     return undefined
                   }}
-                  icon={<Bell className="" />}>
+                  icon={<Bell />}>
                   Notify people
                 </DropdownMenuCheckboxItem>
                 <DropdownMenuSeparator />
@@ -374,7 +380,7 @@ export function OverlaysPage() {
                   </DropdownMenuRadioItem>
                 </DropdownMenuRadioGroup>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem icon={<Trash2 className="" />} tone="danger">
+                <DropdownMenuItem icon={<Trash2 />} tone="danger">
                   Delete record
                 </DropdownMenuItem>
               </DropdownMenuContent>

@@ -1,16 +1,12 @@
 import { ArrowLeft, Bolt, Link2, Users } from "lucide-react"
 import * as React from "react"
 
-import {
-  Avatar,
-  AvatarBadge,
-  AvatarGroup,
-  Button,
-  Heading,
-  IconTile,
-  Text,
-  TextLink,
-} from "@/components"
+import { Button } from "@/components/controls/button"
+import { Avatar, AvatarBadge, AvatarGroup } from "@/components/foundations/avatar"
+import { Heading } from "@/components/foundations/heading"
+import { IconTile } from "@/components/foundations/icon-tile"
+import { Text } from "@/components/foundations/text"
+import { TextLink } from "@/components/foundations/text-link"
 import { ContentLayout } from "@/components/layout/content-layout"
 import { Section } from "@/components/surfaces/section"
 import { CatalogGroup, CatalogItem } from "@/pages/components/catalog"
@@ -148,7 +144,7 @@ export function FoundationsPage() {
               excerpt="A cross-functional initiative covering discovery, delivery, and launch across the next two quarters of the year."
               actions={
                 <Button variant="ghost">
-                  <ArrowLeft className="" />
+                  <ArrowLeft />
                   Back to projects
                 </Button>
               }

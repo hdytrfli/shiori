@@ -4,11 +4,18 @@ import { tv } from "tailwind-variants"
 import { Checkbox } from "@/components/forms/checkbox"
 import { RadioItem } from "@/components/forms/radio"
 import { Switch } from "@/components/forms/switch"
-import { cn } from "@/lib/format"
-import { radius, states } from "@/lib/shared-styles"
+
+const optionCardControl = tv({
+  base: "flex shrink-0 items-center",
+  variants: {
+    readOnly: {
+      true: "pointer-events-none",
+    },
+  },
+})
 
 const optionCard = tv({
-  base: ["flex items-start justify-between gap-4 p-4 transition", radius.surface],
+  base: "flex items-start justify-between gap-4 rounded-lg p-4 transition",
   variants: {
     checked: {
       true: "bg-surface-muted",
@@ -24,13 +31,13 @@ const optionCard = tv({
     {
       readOnly: false,
       disabled: false,
-      class: cn("cursor-pointer", states.hover.surface),
+      class: "cursor-pointer hover:bg-surface-muted",
     },
     {
       readOnly: true,
       disabled: false,
       checked: false,
-      class: cn("border border-line", states.readOnly.base),
+      class: "border border-line border-dashed",
     },
   ],
   defaultVariants: {
@@ -83,18 +90,18 @@ export function OptionCard({
         event.stopPropagation()
         activate()
       }}>
-      <div className="min-w-0">
+      <div className="min-w-0 space-y-0.5">
         <div id={titleId} className="text-sm font-medium text-ink">
           {title}
         </div>
         {description && (
-          <div id={descriptionId} className="mt-0.5 text-xs leading-5 text-ink-muted">
+          <div id={descriptionId} className="text-xs leading-5 text-ink-muted">
             {description}
           </div>
         )}
       </div>
       <div
-        className={cn("flex shrink-0 items-center", { "pointer-events-none": readOnly })}
+        className={optionCardControl({ readOnly })}
         onClick={(event) => {
           event.stopPropagation()
         }}>

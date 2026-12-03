@@ -8,8 +8,12 @@ import {
 import { ArrowUpRight, MoreHorizontal, Trash2 } from "lucide-react"
 import * as React from "react"
 
-import { Button, Field, FormGrid, Input, RatingInput } from "@/components"
+import { Button } from "@/components/controls/button"
+import { RatingInput } from "@/components/controls/rating"
 import { DropdownSelect } from "@/components/forms/dropdown-select"
+import { Field } from "@/components/forms/field"
+import { Input } from "@/components/forms/input"
+import { FormGrid } from "@/components/layout/form-grid"
 import {
   Drawer,
   DrawerBody,
@@ -189,14 +193,14 @@ export function BookSheet({
               </Button>
             </DrawerClose>
             <Button type="submit" isLoading={pending} loadingText="Saving…">
-              <ArrowUpRight className="" />
+              <ArrowUpRight />
               {book ? "Save changes" : "Add book"}
             </Button>
             {book && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button type="button" variant="ghost" shape="icon" tooltip="More book actions">
-                    <MoreHorizontal className="" />
+                    <MoreHorizontal />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
@@ -205,7 +209,7 @@ export function BookSheet({
                     <DropdownMenuFooter>Removes the book from the catalog.</DropdownMenuFooter>
                   }>
                   <DropdownMenuItem
-                    icon={<Trash2 className="" />}
+                    icon={<Trash2 />}
                     tone="danger"
                     disabled={deleting}
                     onSelect={onDelete}>

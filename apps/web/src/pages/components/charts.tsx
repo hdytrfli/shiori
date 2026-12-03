@@ -1,12 +1,16 @@
 import { BookOpen, Tag } from "lucide-react"
 import * as React from "react"
 
-import { Card, CardBody, CardFooter, StatTile } from "@/components"
+import { CategoryBar } from "@/components/charts/category-bar"
+import { ChartCard, ChartMetric } from "@/components/charts/chart-card"
+import { CategoryBarCard, ProgressBarCard } from "@/components/charts/dashboard-cards"
 import { LineChartSupport } from "@/components/charts/line-chart-support"
 import { MediaChartCard } from "@/components/charts/media-chart-card"
 import { Sparkline } from "@/components/charts/sparkline"
+import { StatTile } from "@/components/charts/stat-tile"
 import { ContentLayout } from "@/components/layout/content-layout"
 import { ResponsiveTabs } from "@/components/navigation/responsive-tabs"
+import { Card, CardBody, CardFooter } from "@/components/surfaces/card"
 import { Section } from "@/components/surfaces/section"
 import type { AvailableChartColorsKeys } from "@/lib/chart-utils"
 import { CatalogGroup, CatalogItem } from "@/pages/components/catalog"
@@ -111,6 +115,18 @@ export function ChartsPage() {
             <Sparkline values={[4, 7, 5, 9, 8, 12, 10]} />
           </CatalogItem>
           <CatalogItem
+            name="Category bar"
+            excerpt="A stacked split; each segment takes a color from the shared chart palette.">
+            <CategoryBar
+              segments={[
+                { label: "Completed", value: 52, color: "emerald" },
+                { label: "In progress", value: 24, color: "blue" },
+                { label: "Blocked", value: 10, color: "red" },
+                { label: "Archived", value: 14, color: "lightGray" },
+              ]}
+            />
+          </CatalogItem>
+          <CatalogItem
             name="Chart card"
             excerpt="Title, value, and a line chart composed as one block.">
             <MediaChartCard
@@ -131,6 +147,49 @@ export function ChartsPage() {
             name="Chart with legend"
             excerpt="Legends sit in their own row above the footer, divided from the chart by a border.">
             <LegendChartCard />
+          </CatalogItem>
+          <CatalogItem
+            name="Progress card"
+            excerpt="A metric with labeled progress rows and a footer note.">
+            <ProgressBarCard
+              title="Record health"
+              value="128"
+              valueDescription="records"
+              ctaDescription="Open the catalog to review the details."
+              ctaText="View records."
+              data={[
+                { title: "Available", percentage: 62, current: 79, allowed: 128 },
+                { title: "Borrowed", percentage: 25, current: 32, allowed: 128 },
+                { title: "Lost", percentage: 13, current: 17, allowed: 128 },
+              ]}
+            />
+          </CatalogItem>
+          <CatalogItem
+            name="Plain chart"
+            excerpt="The same composition without card chrome, for use inside an existing section.">
+            <ChartCard variant="plain" footer="Last 7 days">
+              <ChartMetric title="Activity" value="42" />
+              <div className="mt-4">
+                <Sparkline values={[4, 7, 5, 9, 8, 12, 10]} />
+              </div>
+            </ChartCard>
+          </CatalogItem>
+          <CatalogItem
+            name="Category card"
+            excerpt="A metric with a category split, a legend, and a footer note.">
+            <CategoryBarCard
+              title="Status split"
+              value="128"
+              valueDescription="records"
+              subtitle="Where the collection stands"
+              ctaDescription="Open the catalog to review the details."
+              ctaText="View records."
+              data={[
+                { title: "Available", percentage: 62, value: "79", color: "emerald" },
+                { title: "Borrowed", percentage: 25, value: "32", color: "blue" },
+                { title: "Lost", percentage: 13, value: "17", color: "red" },
+              ]}
+            />
           </CatalogItem>
         </CatalogGroup>
       </Section>

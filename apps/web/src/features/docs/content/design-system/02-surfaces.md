@@ -21,7 +21,7 @@ Cards are built from three parts, and each part owns its own paint.
 
 - Bottom corners are rounded with `rounded-b-lg`.
 - Full border on all sides.
-- Background `bg-surface-muted` and padding `px-4 py-2`, so every footer strip looks the same.
+- Background `bg-surface-muted` with the same `px-3 py-2` and `min-h-10` as a text input; action buttons grow the strip naturally.
 - The top border closes the section above.
 
 ## Rules

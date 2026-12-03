@@ -28,7 +28,7 @@ description: Form primitives, loading, empty, error, and toast patterns.
 
 ## Selects
 
-- `DropdownSelect` is the single-choice picker for short lists.
+- `DropdownSelect`, `MultiSelect`, `Combobox`, and `MultiCombobox` are presets over `SelectRoot`, `SelectTrigger`, `SelectContent`, `SelectBody`, `SelectSearch`, `SelectOptions`, `SelectOption`, `SelectFooter`, and `SelectClear`. Use the parts directly for custom trigger/content composition.
 - `MultiSelect` uses checkbox options, keeps the menu open while toggling, and summarizes the selection in the trigger.
 - `Combobox` adds a search field for long lists, groups options under labels, and chooses the first match on Enter.
 - `MultiCombobox` adds search to the multi-select and keeps the list open while values toggle.

@@ -2,24 +2,24 @@ import { Search, X } from "lucide-react"
 import * as React from "react"
 import { tv, type VariantProps } from "tailwind-variants"
 
-import { useFieldState } from "@/components/forms/field"
+import { useFieldState } from "@/hooks/use-field-state"
 import { cn } from "@/lib/format"
-import { field, height, states } from "@/lib/shared-styles"
 
-const hasErrorInput = states.invalid
+const hasErrorInput = "border-rose-600"
 
 const inputStyles = tv({
-  base: [
-    "relative block w-full min-w-0 appearance-none truncate transition",
-    field.base,
-    height.control,
-    states.readOnly.native,
-    "file:-my-2 file:-ml-3 file:cursor-pointer file:rounded-l-md file:rounded-r-none file:border-0 file:px-3 file:py-2 file:outline-none file:border-solid file:border-line file:bg-surface-muted file:text-ink-muted file:hover:bg-surface-muted",
+  base: cn(
+    "shiori-field shiori-readonly",
+    "disabled:border-line disabled:bg-surface-muted disabled:text-ink-muted",
+    "relative block h-10 w-full min-w-0 appearance-none truncate transition",
+    "file:-my-2 file:-ml-3 file:cursor-pointer file:rounded-l-md file:rounded-r-none",
+    "file:border-0",
+    "file:border-solid file:border-line file:px-3 file:py-2 file:outline-none",
+    "file:bg-surface-muted file:text-ink-muted file:hover:bg-surface-muted",
     "[&::--webkit-search-cancel-button]:hidden [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden",
-  ],
+  ),
   variants: {
     hasError: { true: hasErrorInput },
-    disabled: { true: states.disabled.native },
     enableStepper: {
       false:
         "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",
@@ -97,7 +97,6 @@ export function Input({
           inputStyles({
             hasError: invalid,
             enableStepper,
-            disabled,
           }),
           {
             "pl-8": hasLeadingIcon,
@@ -115,18 +114,29 @@ export function Input({
             type="button"
             aria-label="Clear search"
             data-input-action
-            className="absolute bottom-0 left-2 flex h-full items-center text-ink-muted transition-colors hover:text-ink"
+            className={cn(
+              "absolute bottom-0 left-2 flex h-full items-center",
+              "text-ink-muted transition-colors hover:text-ink",
+            )}
             onClick={clearSearch}>
             <X className="shrink-0" aria-hidden="true" />
           </button>
         ) : (
-          <div className="pointer-events-none absolute bottom-0 left-2 flex h-full items-center justify-center text-ink-muted">
+          <div
+            className={cn(
+              "pointer-events-none absolute bottom-0 left-2 flex h-full items-center justify-center",
+              "text-ink-muted",
+            )}>
             <Search className="shrink-0" aria-hidden="true" />
           </div>
         )
       ) : (
         leadingIcon && (
-          <div className="pointer-events-none absolute bottom-0 left-2 flex h-full items-center justify-center text-ink-muted">
+          <div
+            className={cn(
+              "pointer-events-none absolute bottom-0 left-2 flex h-full items-center justify-center",
+              "text-ink-muted",
+            )}>
             {leadingIcon}
           </div>
         )
@@ -135,8 +145,9 @@ export function Input({
         <div
           aria-disabled={disabled || readOnly ? true : undefined}
           className={cn(
-            "absolute right-0 bottom-0 flex h-full items-center justify-center px-3 text-ink-muted",
-            { [states.disabled.soft]: disabled || readOnly },
+            "absolute right-0 bottom-0 flex h-full items-center justify-center px-3",
+            "text-ink-muted",
+            { "shiori-disabled-soft": disabled || readOnly },
           )}>
           {trailingIcon}
         </div>

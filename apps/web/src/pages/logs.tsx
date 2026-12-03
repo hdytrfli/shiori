@@ -4,7 +4,8 @@ import { ScrollText } from "lucide-react"
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
 import * as React from "react"
 
-import { Button, Card, CardBody, CardFooter, Switch } from "@/components"
+import { Button } from "@/components/controls/button"
+import { Switch } from "@/components/forms/switch"
 import { PageLayout } from "@/components/layout/page-layout"
 import {
   Drawer,
@@ -15,6 +16,7 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/overlays/drawer"
+import { Card, CardBody, CardFooter } from "@/components/surfaces/card"
 import { DataTable } from "@/components/tables/data-table"
 import { logColumns } from "@/features/logs/columns"
 import { useDateFormat } from "@/hooks/use-date-format"

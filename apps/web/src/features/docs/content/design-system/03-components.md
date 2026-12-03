@@ -4,7 +4,7 @@ description: tv conventions, refs, and the styling rules every component follows
 
 # Components
 
-Components are written with `tailwind-variants` (`tv`) and plain props.
+Components are written with `tailwind-variants` (`tv`), plain props, and compound parts when the component owns internal structure.
 
 ## Variants
 
@@ -13,7 +13,7 @@ const buttonVariants = tv({
   base: "inline-flex items-center justify-center rounded-md text-sm font-medium",
   variants: {
     variant: {
-      primary: "bg-ink text-canvas",
+      primary: "bg-accent-surface text-accent-ink",
       secondary: "border border-line text-ink bg-surface",
       ghost: "text-ink bg-transparent hover:bg-surface-muted",
       danger: "bg-rose-600 text-on-dark",
@@ -29,7 +29,7 @@ const buttonVariants = tv({
     },
   },
   compoundVariants: [
-    { shape: "icon", size: "md", class: "size-9.5 p-2" },
+    { shape: "icon", size: "md", class: "size-10 p-2" },
     { shape: "icon", size: "sm", class: "size-8 p-1.5" },
   ],
   defaultVariants: { variant: "primary", size: "md", shape: "default" },
@@ -40,30 +40,79 @@ const buttonVariants = tv({
 - Conditional `cn` takes a single object; keep `className` last.
 - Use `{cond && ...}` instead of a ternary with `: null`.
 
-## Shared styles
+## Composition
 
-Repeated sizing and state classes live in `@/lib/shared-styles`:
+A component with internal structure should expose parts, not a single API that swaps markup through props.
 
-- `height` and `square` hold the shared control heights and square icon sizes.
-- `radius` holds the control and surface radii.
-- `states` holds disabled (native, soft, and data), checked/indeterminate, hover, focus, read-only (the native `read-only:` variant for fields, dashed for custom controls), and invalid classes.
-- `field` holds the shared input/trigger chrome plus the `readOnly` renderer.
-- `surface` holds the panel and card body/footer chrome.
-- `overlay` holds the footer strip and action layout.
-- `tone` holds the shared text/surface pairs for neutral, primary, success, info, warning, and error states; compose them with `cn`.
-- `menu` holds the shared menu label, item, option, group, and empty-row styles.
+- Name the parts: `Root`, `Trigger`, `Content`, `Item`, `Search`, `Footer`.
+- Export all parts from the same module.
+- Share state through context and a hook (`useFilter`, `useSelect`) so parts stay coordinated.
+- Parts accept `children` and `asChild`; do not add props that reach in and replace internal markup.
+- Keep a preset only when the same composition repeats. A preset must be a thin composition of the parts.
 
-Reach for a group before repeating a class list. Changing the group updates every component in the family.
+```tsx
+<FilterRoot value={value} onChange={setValue}>
+  <FilterTrigger label="Status" />
+  <FilterContent>
+    <FilterSearch />
+    <FilterOptions>
+      <FilterOption value="active">Active</FilterOption>
+    </FilterOptions>
+  </FilterContent>
+  <FilterFooter>
+    <FilterReset />
+    <FilterApply />
+  </FilterFooter>
+</FilterRoot>
+```
+
+Then a convenience preset composes those parts:
+
+```tsx
+export function DataTableFilter(props) {
+  return (
+    <FilterRoot {...props}>
+      <FilterTrigger ... />
+      ...
+    </FilterRoot>
+  )
+}
+```
+
+- Avoid boolean or layout props that change internal markup; compose the part instead.
+- Keep leaf controls (`Button`, `Badge`, `Input`) variant-driven; composition is for structure.
+- Preserve accessibility in the parts: roles, ids, labels, and focus flow belong to the compound family.
+- Represent every part and preset in the catalog.
+
+## Migration
+
+1. Add the compound parts alongside the current component.
+2. Rebuild the current component as a preset on those parts.
+3. Migrate call sites that need custom structure.
+4. Remove the old config props only after the call sites move.
+5. Update docs and catalog in the same change.
+
+## Shared CSS
+
+Cross-component recipes live as real component classes in `index.css` under `@layer components`:
+
+- `.shiori-field` for inputs, textareas, select triggers, and filter triggers.
+- `.shiori-menu-item`, `.shiori-menu-option`, `.shiori-menu-label`, `.shiori-menu-group`, `.shiori-menu-empty` for menu and option rows.
+- `.shiori-panel`, `.shiori-card-body`, `.shiori-card-footer` for surface chrome.
+- `.shiori-overlay-footer`, `.shiori-overlay-actions` for overlay footers.
+- `.shiori-disabled`, `.shiori-disabled-soft`, `.shiori-readonly` for shared control states.
+
+Values stay in Tailwind theme tokens; component variants stay in `tv`; these classes only hold the stable shared recipe. They sit in the components layer, so utility classes still override them at call sites.
 
 Use the `selected:` custom variant for Radix checked/indeterminate styling. It expands to `:enabled:is([data-state="checked"], [data-state="indeterminate"])`, so checked boxes and indeterminate boxes share one state style.
 
 ## Buttons
 
 - `md` is the default; `sm` and `xs` are compact text sizes.
-- `shape="icon"` keeps the button square: `md` is 38px with `p-2`, `sm` is 32px with `p-1.5`.
+- `shape="icon"` keeps the button square: `md` is 40px with `p-2`, `sm` is 32px with `p-1.5`.
 - Only `md` buttons (text or `shape="icon"`) belong in a `GroupWrapper`; `sm`/`xs` are shorter and break the shared height.
-- `variant="danger"` uses `rose-600` with `text-on-dark` in both themes.
-- Disabled buttons share one `states.disabled` treatment (muted surface, muted text, line border) regardless of variant.
+- `variant="primary"` uses the accent surface with the paired accent ink; `variant="danger"` uses `rose-600` with `text-on-dark` in both themes.
+- Disabled buttons use the muted surface and text with a transparent border; loading buttons keep the line border so the two states stay distinct.
 - Icon-only buttons pass `tooltip`; the Button derives `aria-label` from it.
 
 ```tsx
@@ -111,18 +160,18 @@ export function Card({ className, ref, ...props }: React.ComponentProps<"div">) 
 
 ## Inventory
 
-| Folder                   | Components                                                                                                                                |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `components/foundations` | Avatar, Heading, IconTile, Text, TextLink                                                                                                 |
-| `components/controls`    | Button, GroupWrapper, Rating                                                                                                              |
-| `components/forms`       | Checkbox, Combobox, DropdownSelect, Field, Input, MultiCombobox, MultiSelect, OptionCard, RadioGroup, RadioItem, Slider, Switch, Textarea |
-| `components/display`     | Badge, Divider, Skeleton                                                                                                                  |
-| `components/surfaces`    | Alert, Card, EmptyState, ErrorState, LoadingState, Section, StateMessage                                                                  |
-| `components/navigation`  | Breadcrumbs, NavDrawer, PillTabs, ResponsiveTabs, TabNavigation, TreeMenu                                                                 |
-| `components/overlays`    | CommandBar, ConfirmDialog, Dialog, Drawer, Dropdown, HoverPopover, Popover, Toast, Tooltip                                                |
-| `components/tables`      | DataTable, DataTableFilter, Table, TablePagination, TablePopover, TableSkeleton                                                           |
-| `components/charts`      | Category bar, ContributionTracker, LineChart, MediaChartCard, ProgressBar, ProgressCircle, Sparkline, StatTile, Tracker                   |
-| `components/layout`      | ContentLayout, ErrorBoundary, InfoList, List, LoadingPage, PageContent, PageLayout, StatePage                                             |
+| Folder                   | Components                                                                                                                                                  |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `components/foundations` | Avatar, Heading, IconTile, Text, TextLink                                                                                                                   |
+| `components/controls`    | Button, GroupWrapper, Rating                                                                                                                                |
+| `components/forms`       | Checkbox, Combobox, DropdownSelect, Field, Input, MultiCombobox, MultiSelect, OptionCard, RadioGroup, RadioItem, Select, Slider, Switch, Textarea           |
+| `components/display`     | Badge, Divider, Skeleton                                                                                                                                    |
+| `components/surfaces`    | Alert, Card, EmptyState, ErrorState, LoadingState, Section, StateMessage                                                                                    |
+| `components/navigation`  | Breadcrumbs, NavDrawer, PillTabs, ResponsiveTabs, TabNavigation, TreeMenu                                                                                   |
+| `components/overlays`    | CommandBar, ConfirmDialog, Dialog, Drawer, Dropdown, HoverPopover, Popover, Toast, Tooltip                                                                  |
+| `components/tables`      | DataTable, DataTableFilter, Table, TablePagination, TablePopover, TableSkeleton                                                                             |
+| `components/charts`      | CategoryBar, ChartCard, ChartLegend, ChartMetric, ContributionTracker, LineChart, MediaChartCard, ProgressBar, ProgressCircle, Sparkline, StatTile, Tracker |
+| `components/layout`      | ContentLayout, ErrorBoundary, InfoList, List, LoadingPage, PageContent, PageLayout, StatePage                                                               |
 
 Before shipping a new component or variant, add it to the matching tab in `/components` so the catalog stays the reference. Catalog examples use generic copy (records, projects, people, documents), never app-specific domain terms.
 

@@ -1,35 +1,30 @@
 import { Bolt, BookOpen, Copy, Users } from "lucide-react"
 import * as React from "react"
 
-import {
-  Button,
-  Checkbox,
-  Combobox,
-  DropdownSelect,
-  Field,
-  FormGrid,
-  GroupWrapper,
-  Input,
-  MultiCombobox,
-  MultiSelect,
-  OptionCard,
-  RadioGroup,
-  Slider,
-  Switch,
-  Text,
-  Textarea,
-} from "@/components"
+import { Button } from "@/components/controls/button"
+import { GroupWrapper } from "@/components/controls/group-wrapper"
+import { Checkbox } from "@/components/forms/checkbox"
+import { Combobox, MultiCombobox } from "@/components/forms/combobox"
+import { DropdownSelect } from "@/components/forms/dropdown-select"
+import { Field } from "@/components/forms/field"
+import { Input } from "@/components/forms/input"
+import { MultiSelect } from "@/components/forms/multi-select"
+import { OptionCard } from "@/components/forms/option-card"
+import { RadioGroup } from "@/components/forms/radio"
+import { Slider } from "@/components/forms/slider"
+import { Switch } from "@/components/forms/switch"
+import { Textarea } from "@/components/forms/textarea"
+import { Text } from "@/components/foundations/text"
 import { ContentLayout } from "@/components/layout/content-layout"
+import { FormGrid } from "@/components/layout/form-grid"
 import { Section } from "@/components/surfaces/section"
 import { DataTableFilter } from "@/components/tables/data-table-filter"
+import { FormPreviewContext, PreviewError, PreviewField } from "@/features/showcase/form-preview"
 import {
-  FormPreviewContext,
-  PreviewError,
-  PreviewField,
   useFormPreview,
   type FormPreviewContent,
   type FormPreviewState,
-} from "@/features/showcase/form-preview"
+} from "@/hooks/use-form-preview"
 import { useToast } from "@/hooks/use-toast"
 import { CatalogGroup, CatalogItem } from "@/pages/components/catalog"
 
@@ -58,9 +53,9 @@ const visibilityOptions = [
 ]
 
 const iconSelectOptions = [
-  { value: "documents", label: "Documents", icon: <BookOpen className="" /> },
-  { value: "people", label: "People", icon: <Users className="" /> },
-  { value: "settings", label: "Settings", icon: <Bolt className="" /> },
+  { value: "documents", label: "Documents", icon: <BookOpen /> },
+  { value: "people", label: "People", icon: <Users /> },
+  { value: "settings", label: "Settings", icon: <Bolt /> },
 ]
 
 const dotSelectOptions = [
@@ -329,7 +324,7 @@ export function FormsPage() {
                               tone: "success",
                             })
                           }}>
-                          <Copy className="" aria-hidden="true" />
+                          <Copy aria-hidden="true" />
                         </button>
                       }
                     />
@@ -506,7 +501,7 @@ export function FormsPage() {
               </CatalogItem>
               <CatalogItem
                 name="Multi-select filter"
-                excerpt="The same filter trigger, with a dropdown-menu list of checkbox options.">
+                excerpt="The same filter trigger, with a popover list of checkbox options.">
                 <div className="space-y-2">
                   <DataTableFilter
                     variant="multi"
@@ -580,7 +575,9 @@ export function FormsPage() {
                   <PreviewError>Choose a preference.</PreviewError>
                 </div>
               </CatalogItem>
-              <CatalogItem name="Slider" excerpt="Range input for a bounded numeric value.">
+              <CatalogItem
+                name="Slider"
+                excerpt="Range input that previews the hovered value in a tooltip.">
                 <div className="space-y-2">
                   <Slider
                     value={sliderValue}

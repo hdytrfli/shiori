@@ -4,7 +4,6 @@ import * as React from "react"
 
 import { Button } from "@/components/controls/button"
 import { cn } from "@/lib/format"
-import { overlay, surface } from "@/lib/shared-styles"
 
 const Drawer = (props: React.ComponentProps<typeof DrawerPrimitives.Root>) => {
   return <DrawerPrimitives.Root tremor-id="tremor-raw" {...props} />
@@ -38,7 +37,7 @@ function DrawerOverlay({
   return (
     <DrawerPrimitives.Overlay
       ref={forwardedRef}
-      className={cn("fixed inset-0 z-50 overflow-y-auto", "torii-scrim torii-overlay", className)}
+      className={cn("fixed inset-0 z-50 overflow-y-auto", "shiori-scrim shiori-overlay", className)}
       {...props}
     />
   )
@@ -68,10 +67,14 @@ function DrawerContent({
         className={cn(
           "fixed z-50 flex flex-col overflow-y-auto focus:outline-none",
           variant === "nav"
-            ? "torii-nav-drawer inset-y-0 left-0 h-full w-72 border-r border-line bg-canvas p-4 max-sm:w-11/12"
+            ? cn(
+                "shiori-nav-drawer inset-y-0 left-0 h-full w-72 border-r border-line p-4 max-sm:w-11/12",
+                "bg-canvas",
+              )
             : cn(
-                surface.panel,
-                "torii-drawer inset-y-2 mx-auto w-11/12 flex-1 p-4 max-sm:inset-x-2 sm:inset-y-2 sm:right-2 sm:p-6",
+                "shiori-panel",
+                "shiori-drawer inset-y-2 mx-auto w-11/12 flex-1 p-4",
+                "max-sm:inset-x-2 sm:inset-y-2 sm:right-2 sm:p-6",
                 sheetWidth[size],
               ),
           className,
@@ -87,14 +90,15 @@ function DrawerHeader({ children, className, ref, ...props }: React.ComponentPro
     <div
       ref={ref}
       className={cn(
-        "-mx-4 -mt-4 flex items-center justify-between gap-x-4 border-b border-line px-4 py-3 sm:-mx-6 sm:-mt-6 sm:px-6",
+        "-mx-4 -mt-4 flex items-center justify-between gap-x-4 border-b border-line px-4 py-3",
+        "sm:-mx-6 sm:-mt-6 sm:px-6",
         className,
       )}
       {...props}>
       <div className="flex min-w-0 flex-col gap-y-1">{children}</div>
       <DrawerPrimitives.Close asChild>
         <Button type="button" variant="ghost" shape="icon" aria-label="Close">
-          <X className="" aria-hidden="true" />
+          <X aria-hidden="true" />
         </Button>
       </DrawerPrimitives.Close>
     </div>
@@ -151,10 +155,8 @@ const DrawerFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivEleme
   return (
     <div
       className={cn(
-        overlay.footer,
-        overlay.actions,
-        "py-3",
-        "-mx-4 -mb-4 px-4 sm:-mx-6 sm:-mb-6 sm:px-6",
+        "shiori-overlay-footer shiori-overlay-actions",
+        "-mx-4 -mb-4 sm:-mx-6 sm:-mb-6",
         className,
       )}
       {...props}

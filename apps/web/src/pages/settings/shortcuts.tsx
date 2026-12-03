@@ -3,18 +3,15 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { ArrowUpRight, Link2, MoreHorizontal, Trash2 } from "lucide-react"
 import * as React from "react"
 
-import {
-  Badge,
-  Button,
-  Field,
-  IconTile,
-  Input,
-  List,
-  ListItem,
-  OptionCard,
-  Skeleton,
-} from "@/components"
+import { Button } from "@/components/controls/button"
+import { Badge } from "@/components/display/badge"
+import { Skeleton } from "@/components/display/skeleton"
+import { Field } from "@/components/forms/field"
+import { Input } from "@/components/forms/input"
+import { OptionCard } from "@/components/forms/option-card"
+import { IconTile } from "@/components/foundations/icon-tile"
 import { ContentLayout } from "@/components/layout/content-layout"
+import { List, ListItem } from "@/components/layout/list"
 import { ConfirmDialog } from "@/components/overlays/confirm-dialog"
 import {
   DropdownMenu,
@@ -177,7 +174,7 @@ export function ShortcutsPage() {
               />
               <div className="flex items-center justify-end pt-1">
                 <Button type="submit" isLoading={create.isPending} loadingText="Creating…">
-                  <ArrowUpRight className="" />
+                  <ArrowUpRight />
                   Create shortcut
                 </Button>
               </div>
@@ -214,7 +211,7 @@ export function ShortcutsPage() {
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <Button variant="ghost" shape="icon" tooltip="More shortcut actions">
-                              <MoreHorizontal className="" />
+                              <MoreHorizontal />
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent
@@ -232,7 +229,7 @@ export function ShortcutsPage() {
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem
-                              icon={<Trash2 className="" />}
+                              icon={<Trash2 />}
                               tone="danger"
                               onSelect={() => {
                                 return setDeleteTarget(shortcut)

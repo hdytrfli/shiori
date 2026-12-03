@@ -2,7 +2,9 @@ import { PlantPot } from "lucide-react"
 import * as React from "react"
 import { Navigate, useNavigate } from "react-router-dom"
 
-import { Button, Field, Input } from "@/components"
+import { Button } from "@/components/controls/button"
+import { Field } from "@/components/forms/field"
+import { Input } from "@/components/forms/input"
 import { AuthLayout } from "@/features/auth/auth-layout"
 import { useAuth } from "@/hooks/use-auth"
 import { useToast } from "@/hooks/use-toast"
@@ -46,7 +48,7 @@ export function RegisterPage() {
     <AuthLayout>
       <div className="mb-8 flex items-center gap-2 lg:hidden">
         <span className="flex size-8 items-center justify-center rounded-lg bg-ink text-canvas">
-          <PlantPot className="" />
+          <PlantPot />
         </span>
         <span className="text-sm font-semibold">Shiori</span>
       </div>

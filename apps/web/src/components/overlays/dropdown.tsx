@@ -4,9 +4,9 @@
 import * as DropdownMenuPrimitives from "@radix-ui/react-dropdown-menu"
 import { Check, ChevronRight, CircleDot } from "lucide-react"
 import * as React from "react"
+import { tv } from "tailwind-variants"
 
 import { cn } from "@/lib/format"
-import { menu, overlay, surface } from "@/lib/shared-styles"
 
 const DropdownMenu = DropdownMenuPrimitives.Root
 
@@ -27,7 +27,12 @@ function DropdownMenuSubMenuTrigger({
   return (
     <DropdownMenuPrimitives.SubTrigger
       ref={forwardedRef}
-      className={cn(menu.item, "cursor-default", "data-[state=open]:bg-surface-muted", className)}
+      className={cn(
+        "shiori-menu-item",
+        "cursor-default",
+        "data-[state=open]:bg-surface-muted",
+        className,
+      )}
       {...props}>
       {children}
       <ChevronRight className="ml-auto shrink-0 text-ink-muted" aria-hidden="true" />
@@ -47,12 +52,12 @@ function DropdownMenuSubMenuContent({
         ref={forwardedRef}
         collisionPadding={collisionPadding}
         className={cn(
-          surface.panel,
+          "shiori-panel",
           "relative z-50 p-1.5",
           "min-w-32",
           "max-h-60 overflow-y-auto",
           "text-ink dark:text-ink",
-          "torii-dropdown",
+          "shiori-dropdown",
           className,
         )}
         {...props}
@@ -77,11 +82,11 @@ function DropdownMenuContent({
       <DropdownMenuPrimitives.Content
         ref={forwardedRef}
         className={cn(
-          surface.panel,
+          "shiori-panel",
           "relative z-50 flex max-h-60 flex-col overflow-hidden p-1.5",
           "min-w-56",
           "text-ink dark:text-ink",
-          "torii-dropdown",
+          "shiori-dropdown",
           className,
         )}
         sideOffset={sideOffset}
@@ -95,6 +100,18 @@ function DropdownMenuContent({
     </DropdownMenuPrimitives.Portal>
   )
 }
+
+const trailingIcon = tv({
+  base: "flex items-center",
+  variants: {
+    danger: {
+      true: "text-rose-600",
+    },
+  },
+  defaultVariants: {
+    danger: false,
+  },
+})
 
 function DropdownMenuTrailing({
   hint,
@@ -112,11 +129,7 @@ function DropdownMenuTrailing({
     <span className="ml-auto flex shrink-0 items-center gap-2 pl-2 text-xs font-normal text-ink-muted">
       {hint && <span>{hint}</span>}
       {shortcut && <span className="tracking-widest">{shortcut}</span>}
-      {icon && (
-        <span className={cn("flex items-center", { "text-rose-600": tone === "danger" })}>
-          {icon}
-        </span>
-      )}
+      {icon && <span className={trailingIcon({ danger: tone === "danger" })}>{icon}</span>}
     </span>
   )
 }
@@ -139,7 +152,7 @@ function DropdownMenuItem({
   return (
     <DropdownMenuPrimitives.Item
       ref={forwardedRef}
-      className={cn(menu.item, "group/DropdownMenuItem cursor-pointer gap-2", className)}
+      className={cn("shiori-menu-item", "group/DropdownMenuItem cursor-pointer gap-2", className)}
       {...props}>
       {children}
       <DropdownMenuTrailing hint={hint} shortcut={shortcut} icon={icon} tone={tone} />
@@ -164,7 +177,11 @@ function DropdownMenuCheckboxItem({
   return (
     <DropdownMenuPrimitives.CheckboxItem
       ref={forwardedRef}
-      className={cn(menu.item, "group/DropdownMenuCheckboxItem cursor-pointer gap-2", className)}
+      className={cn(
+        "shiori-menu-item",
+        "group/DropdownMenuCheckboxItem cursor-pointer gap-2",
+        className,
+      )}
       checked={checked}
       {...props}>
       {children}
@@ -180,7 +197,7 @@ function DropdownMenuCheckboxItem({
             )}
             <Check
               aria-hidden="true"
-              className="hidden shrink-0 text-ink group-data-[state=checked]/DropdownMenuCheckboxItem:block"
+              className="hidden shrink-0 text-accent-surface group-data-[state=checked]/DropdownMenuCheckboxItem:block"
             />
           </React.Fragment>
         }
@@ -207,7 +224,11 @@ function DropdownMenuRadioItem({
   return (
     <DropdownMenuPrimitives.RadioItem
       ref={forwardedRef}
-      className={cn(menu.item, "group/DropdownMenuRadioItem cursor-pointer gap-2", className)}
+      className={cn(
+        "shiori-menu-item",
+        "group/DropdownMenuRadioItem cursor-pointer gap-2",
+        className,
+      )}
       {...props}>
       {children}
       <DropdownMenuTrailing
@@ -227,13 +248,13 @@ function DropdownMenuRadioItem({
             {iconType === "radio" && (
               <CircleDot
                 aria-hidden="true"
-                className="hidden shrink-0 text-ink group-data-[state=checked]/DropdownMenuRadioItem:block"
+                className="hidden shrink-0 text-accent-surface group-data-[state=checked]/DropdownMenuRadioItem:block"
               />
             )}
             {iconType === "check" && (
               <Check
                 aria-hidden="true"
-                className="hidden shrink-0 text-ink group-data-[state=checked]/DropdownMenuRadioItem:block"
+                className="hidden shrink-0 text-accent-surface group-data-[state=checked]/DropdownMenuRadioItem:block"
               />
             )}
           </React.Fragment>
@@ -251,7 +272,7 @@ function DropdownMenuLabel({
   return (
     <DropdownMenuPrimitives.Label
       ref={forwardedRef}
-      className={cn(menu.label, className)}
+      className={cn("shiori-menu-label", className)}
       {...props}
     />
   )
@@ -280,8 +301,8 @@ function DropdownMenuFooter({
     <div
       ref={forwardedRef}
       className={cn(
-        overlay.footer,
-        "-mx-1.5 mt-1.5 -mb-1.5 px-3 py-2 text-xs font-normal text-ink-muted",
+        "shiori-overlay-footer",
+        "-mx-1.5 mt-1.5 -mb-1.5 flex items-center text-xs font-normal text-ink-muted",
         className,
       )}
       {...props}
@@ -297,7 +318,8 @@ const DropdownMenuIconWrapper = ({
     <div
       className={cn(
         "text-ink-muted dark:text-ink-muted",
-        "group-data-disabled/DropdownMenuItem:text-ink-muted group-data-disabled/DropdownMenuItem:dark:text-ink",
+        "group-data-disabled/DropdownMenuItem:text-ink-muted",
+        "group-data-disabled/DropdownMenuItem:dark:text-ink",
         className,
       )}
       {...props}

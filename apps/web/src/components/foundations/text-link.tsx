@@ -5,7 +5,7 @@ import { tv } from "tailwind-variants"
 import { cn } from "@/lib/format"
 
 const textLink = tv({
-  base: "font-medium text-ink",
+  base: "font-medium text-accent-surface",
 })
 
 const arrow = <ArrowUpRight className="ml-0.5 inline size-3.5 align-middle" aria-hidden="true" />

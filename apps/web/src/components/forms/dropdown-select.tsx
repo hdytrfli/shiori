@@ -1,19 +1,13 @@
 import { ChevronDown } from "lucide-react"
-import * as React from "react"
 
-import { Button } from "@/components/controls/button"
-import { useFieldState } from "@/components/forms/field"
 import {
-  DropdownMenu,
-  DropdownMenuFooter,
-  DropdownMenuContent,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-} from "@/components/overlays/dropdown"
-import { cn } from "@/lib/format"
-import { field, states } from "@/lib/shared-styles"
+  SelectBody,
+  SelectContent,
+  SelectFooter,
+  SelectOptions,
+  SelectRoot,
+  SelectTrigger,
+} from "@/components/forms/select"
 
 export function DropdownSelect<T extends string>({
   value,
@@ -32,66 +26,28 @@ export function DropdownSelect<T extends string>({
   disabled?: boolean
   className?: string
 }) {
-  const fieldState = useFieldState()
-  const invalid = fieldState?.invalid ?? false
-  const selected = options.find((option) => {
-    return option.value === value
-  })
-
-  if (readOnly) {
-    return (
-      <div aria-readonly="true" className={cn(field.readOnly, className)}>
-        <span className={cn("flex min-w-0 items-center gap-2", { "text-ink-muted": !selected })}>
-          {selected?.icon}
-          <span className="truncate">{selected?.label ?? placeholder}</span>
-        </span>
-      </div>
-    )
-  }
-
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="secondary"
-          data-select-trigger
-          disabled={disabled}
-          aria-invalid={invalid ? true : undefined}
-          aria-describedby={fieldState?.errorId}
-          className={cn(field.base, field.trigger, { [states.invalid]: invalid }, className)}>
-          <span className={cn("flex min-w-0 items-center gap-2", { "text-ink-muted": !selected })}>
-            {selected?.icon}
-            <span className="truncate">{selected?.label ?? placeholder}</span>
-          </span>
-          <ChevronDown data-select-indicator className="shrink-0 text-ink-muted" />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="start"
-        className="w-(--radix-dropdown-menu-trigger-width)"
-        footer={<DropdownMenuFooter>Choose an option</DropdownMenuFooter>}>
-        <DropdownMenuRadioGroup
-          value={value}
-          onValueChange={(next) => {
-            return onChange(next as T)
-          }}>
-          {options.map((option, index) => {
-            const previous = options[index - 1]
-            const showGroup = option.group !== undefined && option.group !== previous?.group
-            return (
-              <React.Fragment key={option.value}>
-                {showGroup && <DropdownMenuLabel>{option.group}</DropdownMenuLabel>}
-                <DropdownMenuRadioItem
-                  value={option.value}
-                  iconType={option.icon ? "none" : "check"}
-                  icon={option.icon}>
-                  {option.label}
-                </DropdownMenuRadioItem>
-              </React.Fragment>
-            )
-          })}
-        </DropdownMenuRadioGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <SelectRoot
+      options={options}
+      value={[value]}
+      onChange={(next) => {
+        onChange(next[0] as T)
+      }}
+      placeholder={placeholder}
+      readOnly={readOnly}
+      disabled={disabled}>
+      <SelectTrigger
+        className={className}
+        indicator={<ChevronDown data-select-indicator className="shrink-0 text-ink-muted" />}
+      />
+      {!readOnly && (
+        <SelectContent>
+          <SelectBody>
+            <SelectOptions />
+          </SelectBody>
+          <SelectFooter>Choose an option</SelectFooter>
+        </SelectContent>
+      )}
+    </SelectRoot>
   )
 }

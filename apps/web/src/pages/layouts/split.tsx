@@ -2,8 +2,10 @@ import { ArrowLeft } from "lucide-react"
 import * as React from "react"
 import { Link } from "react-router-dom"
 
-import { Badge, Button, InfoList, InfoListItem } from "@/components"
+import { Button } from "@/components/controls/button"
+import { Badge } from "@/components/display/badge"
 import { ContentLayout } from "@/components/layout/content-layout"
+import { InfoList, InfoListItem } from "@/components/layout/info-list"
 import { PageLayout } from "@/components/layout/page-layout"
 import { Section } from "@/components/surfaces/section"
 
@@ -16,7 +18,7 @@ export function SplitSectionsDemoPage() {
       actions={
         <Button asChild variant="ghost">
           <Link to="/components/layout">
-            <ArrowLeft className="" />
+            <ArrowLeft />
             Back to layouts
           </Link>
         </Button>

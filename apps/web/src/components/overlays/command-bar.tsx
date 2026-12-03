@@ -6,7 +6,10 @@ import * as React from "react"
 import { cn } from "@/lib/format"
 
 const shortcutStyles = cn(
-  "hidden h-5 items-center justify-center rounded-md bg-on-dark-soft px-2 font-mono text-xs text-on-dark ring-1 ring-on-dark-soft transition select-none ring-inset sm:flex",
+  "hidden h-5 items-center justify-center rounded-md px-2",
+  "font-mono text-xs select-none sm:flex",
+  "bg-on-dark-soft text-on-dark ring-1 ring-on-dark-soft ring-inset",
+  "transition",
 )
 
 interface CommandBarProps extends React.PropsWithChildren {
@@ -61,7 +64,8 @@ function CommandBarBar({ className, ref, ...props }: React.ComponentProps<"div">
     <div
       ref={ref}
       className={cn(
-        "relative flex items-center rounded-lg bg-ink px-1 text-canvas dark:bg-surface-muted dark:text-ink",
+        "relative flex items-center rounded-lg px-1",
+        "bg-ink text-canvas dark:bg-surface-muted dark:text-ink",
         className,
       )}
       {...props}
@@ -125,7 +129,8 @@ function CommandBarCommand({
   return (
     <span
       className={cn(
-        "flex items-center gap-x-2 rounded-lg bg-ink p-1 text-xs font-medium text-canvas transition outline-none focus:z-10 dark:bg-surface-muted dark:text-ink",
+        "flex items-center gap-x-2 rounded-lg p-1 text-xs font-medium",
+        "bg-ink text-canvas transition outline-none focus:z-10 dark:bg-surface-muted dark:text-ink",
         "sm:last-of-type:-mr-1",
         className,
       )}>

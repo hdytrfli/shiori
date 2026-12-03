@@ -5,26 +5,72 @@ import { Button } from "@/components/controls/button"
 import { GroupWrapper } from "@/components/controls/group-wrapper"
 import { DropdownSelect } from "@/components/forms/dropdown-select"
 
-export function TablePagination({
-  page,
-  pages,
-  total,
-  pageSize,
+export function TablePaginationRoot({ children }: { children: React.ReactNode }) {
+  return <div className="flex flex-wrap items-center justify-between gap-3">{children}</div>
+}
+
+export function TablePaginationSummary({
   selectedCount = 0,
-  onPage,
-  onPageSizeChange,
+  total,
+  page,
+  pageSize,
 }: {
-  page: number
-  pages: number
-  total: number
-  pageSize: number
   selectedCount?: number
-  onPage: (page: number) => void
-  onPageSizeChange?: (value: string) => void
+  total: number
+  page: number
+  pageSize: number
 }) {
   const first = total === 0 ? 0 : page * pageSize + 1
   const last = Math.min(total, (page + 1) * pageSize)
 
+  return (
+    <p className="text-xs text-ink-muted tabular-nums">
+      {selectedCount} of {total} row(s) selected.
+      <span className="ml-4 hidden sm:inline">
+        Showing{" "}
+        <span className="font-medium text-ink">
+          {first}-{last}
+        </span>{" "}
+        of <span className="font-medium text-ink">{total}</span>
+      </span>
+    </p>
+  )
+}
+
+export function TablePaginationSize({
+  pageSize,
+  onPageSizeChange,
+}: {
+  pageSize: number
+  onPageSizeChange: (value: string) => void
+}) {
+  return (
+    <div className="flex items-center gap-1.5">
+      <span className="text-xs text-ink-muted">Rows</span>
+      <DropdownSelect
+        value={String(pageSize)}
+        onChange={onPageSizeChange}
+        className="w-20"
+        options={[10, 20, 50, 100].map((value) => {
+          return {
+            value: String(value),
+            label: String(value),
+          }
+        })}
+      />
+    </div>
+  )
+}
+
+export function TablePaginationControls({
+  page,
+  pages,
+  onPage,
+}: {
+  page: number
+  pages: number
+  onPage: (page: number) => void
+}) {
   const buttons = [
     {
       icon: ChevronsLeft,
@@ -61,48 +107,55 @@ export function TablePagination({
   ]
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <p className="text-xs text-ink-muted tabular-nums">
-        {selectedCount} of {total} row(s) selected.
-        <span className="ml-4 hidden sm:inline">
-          Showing{" "}
-          <span className="font-medium text-ink">
-            {first}-{last}
-          </span>{" "}
-          of <span className="font-medium text-ink">{total}</span>
-        </span>
-      </p>
+    <GroupWrapper>
+      {buttons.map((button) => {
+        return (
+          <Button
+            key={button.label}
+            variant="secondary"
+            shape="icon"
+            tooltip={button.label}
+            onClick={button.onClick}
+            disabled={button.disabled}>
+            <button.icon className="shrink-0" aria-hidden="true" />
+          </Button>
+        )
+      })}
+    </GroupWrapper>
+  )
+}
+
+export function TablePagination({
+  page,
+  pages,
+  total,
+  pageSize,
+  selectedCount = 0,
+  onPage,
+  onPageSizeChange,
+}: {
+  page: number
+  pages: number
+  total: number
+  pageSize: number
+  selectedCount?: number
+  onPage: (page: number) => void
+  onPageSizeChange?: (value: string) => void
+}) {
+  return (
+    <TablePaginationRoot>
+      <TablePaginationSummary
+        selectedCount={selectedCount}
+        total={total}
+        page={page}
+        pageSize={pageSize}
+      />
       <div className="flex items-center gap-4">
         {onPageSizeChange && (
-          <div className="flex items-center gap-1.5">
-            <span className="text-xs text-ink-muted">Rows</span>
-            <DropdownSelect
-              value={String(pageSize)}
-              onChange={onPageSizeChange}
-              className="w-20"
-              options={[10, 20, 50, 100].map((value) => {
-                return {
-                  value: String(value),
-                  label: String(value),
-                }
-              })}
-            />
-          </div>
+          <TablePaginationSize pageSize={pageSize} onPageSizeChange={onPageSizeChange} />
         )}
-        <GroupWrapper>
-          {buttons.map((button) => (
-            <Button
-              key={button.label}
-              variant="secondary"
-              shape="icon"
-              tooltip={button.label}
-              onClick={button.onClick}
-              disabled={button.disabled}>
-              <button.icon className="size-4 shrink-0" aria-hidden="true" />
-            </Button>
-          ))}
-        </GroupWrapper>
+        <TablePaginationControls page={page} pages={pages} onPage={onPage} />
       </div>
-    </div>
+    </TablePaginationRoot>
   )
 }

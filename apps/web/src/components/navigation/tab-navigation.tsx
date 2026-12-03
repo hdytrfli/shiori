@@ -1,6 +1,8 @@
 import * as NavigationMenuPrimitives from "@radix-ui/react-navigation-menu"
 import * as React from "react"
+import { tv } from "tailwind-variants"
 
+import { useIndicatorTransition } from "@/hooks/use-indicator-transition"
 import { cn } from "@/lib/format"
 
 interface SubtreeOptions {
@@ -26,6 +28,36 @@ export function getSubtree(
   return React.cloneElement(firstChild, { children: contentValue })
 }
 
+const tabLink = tv({
+  base: "group relative flex shrink-0 items-center justify-center select-none",
+  variants: {
+    disabled: {
+      true: "pointer-events-none",
+    },
+  },
+  defaultVariants: {
+    disabled: false,
+  },
+})
+
+const tabLabel = tv({
+  base: cn(
+    "flex items-center justify-center p-3",
+    "text-sm font-medium whitespace-nowrap transition-colors",
+    "text-ink-muted dark:text-ink-muted",
+    "group-hover:text-ink group-hover:dark:text-ink-muted",
+    "group-data-[active]:text-ink",
+  ),
+  variants: {
+    disabled: {
+      true: "pointer-events-none text-subtle dark:text-ink",
+    },
+  },
+  defaultVariants: {
+    disabled: false,
+  },
+})
+
 function TabNavigation({
   className,
   children,
@@ -36,6 +68,7 @@ function TabNavigation({
   "orientation" | "defaultValue" | "dir"
 >) {
   const listRef = React.useRef<React.ElementRef<typeof NavigationMenuPrimitives.List>>(null)
+  const { animate, pause } = useIndicatorTransition()
   const [indicator, setIndicator] = React.useState({
     left: 0,
     width: 0,
@@ -74,14 +107,18 @@ function TabNavigation({
     }
 
     update()
-    const observer = new ResizeObserver(update)
+    const handleResize = () => {
+      pause()
+      update()
+    }
+    const observer = new ResizeObserver(handleResize)
     observer.observe(list)
-    window.addEventListener("resize", update)
+    window.addEventListener("resize", handleResize)
     return () => {
       observer.disconnect()
-      window.removeEventListener("resize", update)
+      window.removeEventListener("resize", handleResize)
     }
-  }, [children])
+  }, [children, pause])
 
   return (
     <NavigationMenuPrimitives.Root
@@ -100,8 +137,13 @@ function TabNavigation({
         <span
           aria-hidden="true"
           className={cn(
-            "pointer-events-none absolute -bottom-px left-0 h-0.5 rounded-full bg-ink transition-all duration-200 ease-out",
-            { "opacity-100": indicator.visible, "opacity-0": !indicator.visible },
+            "pointer-events-none absolute -bottom-px left-0 h-0.5 rounded-full",
+            "bg-accent-surface",
+            {
+              "transition-all duration-200 ease-out": animate,
+              "opacity-100": indicator.visible,
+              "opacity-0": !indicator.visible,
+            },
           )}
           style={{
             transform: "translateX(" + indicator.left + "px)",
@@ -130,25 +172,13 @@ function TabNavigationLink({
       <NavigationMenuPrimitives.Link
         aria-disabled={disabled}
         data-active={active ? "" : undefined}
-        className={cn("group relative flex shrink-0 items-center justify-center select-none", {
-          "pointer-events-none": disabled,
-        })}
+        className={tabLink({ disabled })}
         ref={forwardedRef}
         onSelect={() => {}}
         asChild={asChild}
         {...props}>
         {getSubtree({ asChild, children }, (content) => (
-          <span
-            className={cn(
-              "flex items-center justify-center p-3 text-sm font-medium whitespace-nowrap transition-colors",
-              "text-ink-muted dark:text-ink-muted",
-              "group-hover:text-ink group-hover:dark:text-ink-muted",
-              "group-data-[active]:text-ink",
-              { "pointer-events-none text-subtle dark:text-ink": disabled },
-              className,
-            )}>
-            {content}
-          </span>
+          <span className={tabLabel({ disabled, class: className })}>{content}</span>
         ))}
       </NavigationMenuPrimitives.Link>
     </NavigationMenuPrimitives.Item>

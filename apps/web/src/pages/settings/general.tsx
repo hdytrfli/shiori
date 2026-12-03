@@ -3,9 +3,14 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { ArrowUpRight } from "lucide-react"
 import * as React from "react"
 
-import { Button, Card, CardBody, CardFooter, Field, FormGrid, Input, Skeleton } from "@/components"
+import { Button } from "@/components/controls/button"
+import { Skeleton } from "@/components/display/skeleton"
 import { DropdownSelect } from "@/components/forms/dropdown-select"
+import { Field } from "@/components/forms/field"
+import { Input } from "@/components/forms/input"
 import { ContentLayout } from "@/components/layout/content-layout"
+import { FormGrid } from "@/components/layout/form-grid"
+import { Card, CardBody, CardFooter } from "@/components/surfaces/card"
 import { Section } from "@/components/surfaces/section"
 import { useToast } from "@/hooks/use-toast"
 import { api } from "@/lib/api"
@@ -112,7 +117,7 @@ export function SettingsPage() {
           </FormGrid>
           <div className="mt-4 flex justify-end">
             <Button type="submit" isLoading={save.isPending} loadingText="Saving…">
-              <ArrowUpRight className="" />
+              <ArrowUpRight />
               Save changes
             </Button>
           </div>

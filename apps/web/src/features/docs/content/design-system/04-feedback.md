@@ -12,7 +12,7 @@ description: Alerts, toasts, confirm dialogs, sheets, and menus.
 - The footer holds the tone icon and label.
 - Tones change only the footer background and text color.
 
-Use alerts for inline context that stays in the flow. They always show a tone footer.
+Composable form: `AlertRoot` + `AlertBody` + `AlertTitle` / `AlertContent` + `AlertFooter`. `Alert` is the preset. Use alerts for inline context that stays in the flow. They always show a tone footer.
 
 ## Toasts
 

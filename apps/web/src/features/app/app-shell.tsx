@@ -39,7 +39,6 @@ import { useServerEvents } from "@/hooks/use-server-events"
 import { useTheme } from "@/hooks/use-theme"
 import { api } from "@/lib/api"
 import { cn } from "@/lib/format"
-import { states } from "@/lib/shared-styles"
 
 const navigation = [
   { name: "Overview", href: "/", icon: LayoutGrid, end: true },
@@ -107,7 +106,7 @@ function SidebarContent({
               tooltip="Close navigation"
               onClick={onClose}
               aria-label="Close navigation">
-              <X className="" aria-hidden="true" />
+              <X aria-hidden="true" />
             </Button>
           ) : undefined
         }
@@ -122,7 +121,11 @@ function SidebarContent({
                 end={"end" in item ? item.end : false}
                 onClick={onNavigate}
                 className={({ isActive }) => {
-                  return cn(navItem, states.hover.surface, isActive ? "text-ink" : "text-ink-muted")
+                  return cn(
+                    navItem,
+                    "hover:bg-surface-muted",
+                    isActive ? "text-accent-surface" : "text-ink-muted",
+                  )
                 }}>
                 <item.icon className="size-4 shrink-0" aria-hidden="true" />
                 {item.name}
@@ -137,7 +140,7 @@ function SidebarContent({
             {shortcuts.map((shortcut) => {
               const external =
                 shortcut.url.startsWith("http://") || shortcut.url.startsWith("https://")
-              const className = cn(navItem, "text-ink-muted", states.hover.emphasis)
+              const className = cn(navItem, "text-ink-muted hover:bg-surface-muted hover:text-ink")
               const content = (
                 <React.Fragment>
                   <Link2 className="shrink-0" aria-hidden="true" />
@@ -170,7 +173,7 @@ function SidebarContent({
           <span className={sidebarLabel}>Actions</span>
           <div className={cn(navItem, "mt-1 justify-between text-ink-muted")}>
             <span className="flex items-center gap-x-2.5">
-              {theme === "dark" ? <Moon className="" /> : <Sun className="" />}
+              {theme === "dark" ? <Moon /> : <Sun />}
               Dark mode
             </span>
             <Switch
@@ -248,7 +251,7 @@ function SidebarContent({
             {user?.role === "admin" && (
               <React.Fragment>
                 <DropdownMenuItem
-                  icon={<Settings2 className="" />}
+                  icon={<Settings2 />}
                   onSelect={() => {
                     onNavigate?.()
                     navigate("/settings")
@@ -256,7 +259,7 @@ function SidebarContent({
                   Settings
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  icon={<Users className="" />}
+                  icon={<Users />}
                   onSelect={() => {
                     onNavigate?.()
                     navigate("/settings/users")
@@ -267,7 +270,7 @@ function SidebarContent({
               </React.Fragment>
             )}
             <DropdownMenuItem
-              icon={<LogOut className="" />}
+              icon={<LogOut />}
               onSelect={() => {
                 onNavigate?.()
                 void logout()
@@ -319,7 +322,7 @@ export function AppShell() {
               onClick={() => {
                 return setMobileOpen(true)
               }}>
-              <Menu className="" aria-hidden="true" />
+              <Menu aria-hidden="true" />
             </Button>
           }
         />

@@ -1,8 +1,12 @@
 import { MoreHorizontal } from "lucide-react"
 import * as React from "react"
 
-import { Badge, Button, Card, CardBody, CardFooter, Heading, TextLink } from "@/components"
+import { Button } from "@/components/controls/button"
+import { Badge } from "@/components/display/badge"
+import { Heading } from "@/components/foundations/heading"
+import { TextLink } from "@/components/foundations/text-link"
 import { ContentLayout } from "@/components/layout/content-layout"
+import { Card, CardBody, CardFooter } from "@/components/surfaces/card"
 import { Section } from "@/components/surfaces/section"
 import {
   Table,
@@ -71,7 +75,7 @@ function TableSample({
             {actions && (
               <TableCell size="icon">
                 <Button variant="ghost" shape="icon" size="sm" tooltip={"Actions for " + row.name}>
-                  <MoreHorizontal className="" />
+                  <MoreHorizontal />
                 </Button>
               </TableCell>
             )}

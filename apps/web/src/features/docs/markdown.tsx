@@ -3,7 +3,9 @@ import * as React from "react"
 import ReactMarkdown, { type Components, type ExtraProps } from "react-markdown"
 import remarkGfm from "remark-gfm"
 
-import { Button, Card, CardBody, CardFooter, TextLink } from "@/components"
+import { Button } from "@/components/controls/button"
+import { TextLink } from "@/components/foundations/text-link"
+import { Card, CardBody, CardFooter } from "@/components/surfaces/card"
 import { cn } from "@/lib/format"
 
 type PreProps = React.ComponentProps<"pre"> & ExtraProps

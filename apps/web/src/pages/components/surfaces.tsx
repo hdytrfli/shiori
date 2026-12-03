@@ -1,20 +1,16 @@
 import { FileQuestion, Inbox, ShieldX } from "lucide-react"
 import * as React from "react"
 
-import {
-  Alert,
-  Button,
-  Card,
-  CardBody,
-  CardFooter,
-  EmptyState,
-  ErrorState,
-  LoadingState,
-  StateMessage,
-  TextLink,
-} from "@/components"
+import { Button } from "@/components/controls/button"
+import { TextLink } from "@/components/foundations/text-link"
 import { ContentLayout } from "@/components/layout/content-layout"
+import { Alert } from "@/components/surfaces/alert"
+import { Card, CardBody, CardFooter } from "@/components/surfaces/card"
+import { EmptyState } from "@/components/surfaces/empty-state"
+import { ErrorState } from "@/components/surfaces/error-state"
+import { LoadingState } from "@/components/surfaces/loading-state"
 import { Section } from "@/components/surfaces/section"
+import { StateMessage } from "@/components/surfaces/state-message"
 import { CatalogGroup, CatalogItem } from "@/pages/components/catalog"
 
 export function SurfacesPage() {

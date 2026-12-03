@@ -1,8 +1,13 @@
 import * as React from "react"
 import { tv, type VariantProps } from "tailwind-variants"
 
+import { cn } from "@/lib/format"
+
 const avatar = tv({
-  base: "inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-muted text-xs font-medium text-ink",
+  base: cn(
+    "inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full",
+    "bg-surface-muted text-xs font-medium text-ink",
+  ),
 })
 
 const avatarBadge = tv({

@@ -3,6 +3,7 @@ import * as React from "react"
 import { tv } from "tailwind-variants"
 
 import { Button } from "@/components/controls/button"
+import { cn } from "@/lib/format"
 
 export type ToastTone = "success" | "warning" | "error" | "info"
 
@@ -14,13 +15,13 @@ export interface ToastInput {
 
 export const ToastContext = React.createContext<(input: ToastInput) => void>(() => {})
 
-export function useToast() {
-  return React.useContext(ToastContext)
-}
-
 const toast = tv({
   slots: {
-    root: "torii-toast fixed inset-x-0 bottom-8 mx-auto flex w-fit max-w-safe min-w-72 items-start gap-2 rounded-lg bg-ink px-3 py-2 text-sm text-canvas dark:bg-surface-muted dark:text-ink",
+    root: cn(
+      "shiori-toast fixed inset-x-0 bottom-8 mx-auto flex w-fit items-start gap-2",
+      "max-w-safe min-w-72",
+      "rounded-lg bg-ink px-3 py-2 text-sm text-canvas dark:bg-surface-muted dark:text-ink",
+    ),
     icon: "mt-0.5 size-4 shrink-0 text-on-dark",
     body: "min-w-0",
     title: "block text-sm font-medium leading-5",

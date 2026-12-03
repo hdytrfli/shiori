@@ -1,6 +1,5 @@
 import * as React from "react"
 
-import { Badge, Card, CardBody, CardFooter, Skeleton } from "@/components"
 import {
   ContributionTracker,
   ContributionTrackerLegend,
@@ -8,7 +7,10 @@ import {
 import { ProgressBar } from "@/components/charts/progress-bar"
 import { ProgressCircle } from "@/components/charts/progress-circle"
 import { Tracker } from "@/components/charts/tracker"
+import { Badge } from "@/components/display/badge"
+import { Skeleton } from "@/components/display/skeleton"
 import { ContentLayout } from "@/components/layout/content-layout"
+import { Card, CardBody, CardFooter } from "@/components/surfaces/card"
 import { Section } from "@/components/surfaces/section"
 import { CatalogGroup, CatalogItem } from "@/pages/components/catalog"
 

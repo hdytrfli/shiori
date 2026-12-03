@@ -2,7 +2,9 @@ import type { Paginated, SortDirection } from "@shiori/shared"
 import { Plus } from "lucide-react"
 import * as React from "react"
 
-import { Avatar, Badge, Button } from "@/components"
+import { Button } from "@/components/controls/button"
+import { Badge } from "@/components/display/badge"
+import { Avatar } from "@/components/foundations/avatar"
 import { DataTable } from "@/components/tables/data-table"
 import type { DataTableColumn } from "@/components/tables/types"
 import { useSet } from "@/hooks/use-set"
@@ -183,7 +185,7 @@ export function DataTableDemo() {
               tone: "info",
             })
           }}>
-          <Plus className="" />
+          <Plus />
           Add person
         </Button>
       }

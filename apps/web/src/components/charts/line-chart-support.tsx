@@ -18,6 +18,7 @@ import {
 } from "recharts"
 import type { AxisDomain } from "recharts/types/util/types"
 
+import { useOnWindowResize } from "@/hooks/use-on-window-resize"
 import {
   AvailableChartColors,
   constructCategoryColors,
@@ -27,7 +28,6 @@ import {
 } from "@/lib/chart-utils"
 import type { AvailableChartColorsKeys } from "@/lib/chart-utils"
 import { cn } from "@/lib/format"
-import { useOnWindowResize } from "@/lib/use-on-window-resize"
 
 interface LegendItemProps {
   name: string
@@ -41,7 +41,8 @@ const LegendItem = ({ name, color, onClick, activeLegend }: LegendItemProps) => 
   return (
     <li
       className={cn(
-        "group inline-flex flex-nowrap items-center gap-1.5 rounded px-2 py-1 whitespace-nowrap transition",
+        "group inline-flex flex-nowrap items-center gap-1.5 rounded px-2 py-1",
+        "whitespace-nowrap transition",
         {
           "cursor-pointer hover:bg-surface-muted dark:hover:bg-surface-muted": hasOnValueChange,
           "cursor-default": !hasOnValueChange,
@@ -104,11 +105,15 @@ const ScrollButton = ({ icon, onClick, disabled }: ScrollButtonProps) => {
   return (
     <button
       type="button"
-      className={cn("group inline-flex size-5 items-center truncate rounded transition", {
-        "cursor-not-allowed text-ink-muted dark:text-ink-muted": disabled,
-        "cursor-pointer text-ink hover:bg-surface-muted hover:text-ink dark:text-subtle dark:hover:bg-surface-muted dark:hover:text-ink":
-          !disabled,
-      })}
+      className={cn(
+        "group inline-flex size-5 items-center truncate rounded transition",
+        disabled
+          ? "cursor-not-allowed text-ink-muted"
+          : cn(
+              "cursor-pointer text-ink hover:bg-surface-muted hover:text-ink",
+              "dark:text-subtle dark:hover:bg-surface-muted dark:hover:text-ink",
+            ),
+      )}
       disabled={disabled}
       onClick={(e) => {
         e.stopPropagation()

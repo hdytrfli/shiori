@@ -1,7 +1,7 @@
 import type { Book } from "@shiori/shared"
 import * as React from "react"
 
-import { Rating } from "@/components"
+import { Rating } from "@/components/controls/rating"
 import type { DataTableColumn } from "@/components/tables/types"
 import { StatusBadge } from "@/features/books/status-badge"
 

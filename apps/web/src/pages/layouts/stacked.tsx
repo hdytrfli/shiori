@@ -2,9 +2,13 @@ import { Activity, ArrowLeft, FileText, Users } from "lucide-react"
 import * as React from "react"
 import { Link } from "react-router-dom"
 
-import { Badge, Button, Card, CardBody, CardFooter, StatTile, TextLink } from "@/components"
+import { StatTile } from "@/components/charts/stat-tile"
+import { Button } from "@/components/controls/button"
+import { Badge } from "@/components/display/badge"
+import { TextLink } from "@/components/foundations/text-link"
 import { ContentLayout } from "@/components/layout/content-layout"
 import { PageLayout } from "@/components/layout/page-layout"
+import { Card, CardBody, CardFooter } from "@/components/surfaces/card"
 import { Section } from "@/components/surfaces/section"
 import {
   Table,
@@ -40,7 +44,7 @@ export function StackedSectionsDemoPage() {
       actions={
         <Button asChild variant="ghost">
           <Link to="/components/layout">
-            <ArrowLeft className="" />
+            <ArrowLeft />
             Back to layouts
           </Link>
         </Button>

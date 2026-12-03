@@ -12,7 +12,12 @@ Charts live in `components/charts` and share the same theme, type scale, and sur
 | --------------------- | ----------------------------------------------------------- |
 | `Sparkline`           | A small trend line without axes                             |
 | `LineChartSupport`    | The base line chart with axes, tooltip, and optional legend |
+| `ChartCard`           | Card shell with a body and required footer                  |
+| `ChartMetric`         | Title/value header used by chart and stat cards             |
+| `ChartLegend`         | Label/value legend with palette swatches                    |
 | `MediaChartCard`      | A titled chart with value, previous value, and a footer     |
+| `ProgressBarCard`     | A metric with labeled progress rows                         |
+| `CategoryBarCard`     | A metric with a stacked split and legend                    |
 | `ProgressBar`         | A single share of a whole                                   |
 | `ProgressCircle`      | A compact share of a whole                                  |
 | `CategoryBar`         | A stacked split across categories                           |
@@ -26,6 +31,8 @@ Charts live in `components/charts` and share the same theme, type scale, and sur
 - Heat levels use `emerald-200` through `emerald-500`; the empty cell uses `bg-surface-muted`.
 - Keep chart text at `text-xs`.
 - Chart cards are real cards: `CardBody` for the chart, `CardFooter` for the time range or context.
+- Build custom cards from `ChartCard`, `ChartMetric`, and `ChartLegend`; the named card components are thin compositions of those parts.
+- Use `ChartCard variant="plain"` when the chart sits inside an existing section and should not add card chrome.
 - `StatTile` requires a footer and uses `tone="positive"` or `"negative"` only for the delta.
 - Charts are theme-aware; do not hardcode colors in SVG or styles.
 

@@ -4,8 +4,8 @@ import { tv, type VariantProps } from "tailwind-variants"
 const heading = tv({
   slots: {
     root: "flex items-end justify-between gap-4",
-    body: "min-w-0",
-    label: "text-xs font-medium text-ink-muted",
+    body: "flex min-w-0 flex-col",
+    label: "text-xs font-medium text-accent-surface",
     title: "text-ink",
     excerpt: "text-ink-muted",
     actions: "flex shrink-0 items-center gap-2",
@@ -14,31 +14,113 @@ const heading = tv({
     size: {
       page: {
         root: "mb-6",
+        body: "gap-1",
         title: "text-2xl font-semibold tracking-tight",
-        excerpt: "mt-1 line-clamp-2 max-w-2xl text-sm leading-6",
+        excerpt: "line-clamp-2 max-w-2xl text-sm leading-6",
       },
       section: {
         root: "mb-4",
+        body: "gap-1.5",
         title: "text-base font-semibold",
-        excerpt: "mt-1.5 max-w-2xl text-sm leading-6",
+        excerpt: "max-w-2xl text-sm leading-6",
       },
       sub: {
         root: "mb-3",
+        body: "gap-1",
         title: "text-sm font-medium",
-        excerpt: "mt-1 max-w-2xl text-xs leading-5",
+        excerpt: "max-w-2xl text-xs leading-5",
       },
-    },
-    hasLabel: {
-      true: { title: "mt-1" },
     },
   },
   defaultVariants: {
     size: "section",
-    hasLabel: false,
   },
 })
 
 export type HeadingSize = NonNullable<VariantProps<typeof heading>["size"]>
+
+const titleTag = {
+  sub: "h2",
+  page: "h1",
+  section: "h2",
+} as const satisfies Record<HeadingSize, React.ElementType>
+
+const HeadingContext = React.createContext<HeadingSize>("section")
+
+function useHeadingSize() {
+  return React.useContext(HeadingContext)
+}
+
+export function HeadingRoot({
+  size = "section",
+  className,
+  children,
+}: {
+  size?: HeadingSize
+  className?: string
+  children: React.ReactNode
+}) {
+  const styles = heading({ size })
+
+  return (
+    <HeadingContext.Provider value={size}>
+      <div className={styles.root({ class: className })}>{children}</div>
+    </HeadingContext.Provider>
+  )
+}
+
+export function HeadingBody({
+  className,
+  children,
+}: {
+  className?: string
+  children: React.ReactNode
+}) {
+  const size = useHeadingSize()
+
+  return <div className={heading({ size }).body({ class: className })}>{children}</div>
+}
+
+export function HeadingLabel({
+  className,
+  children,
+}: {
+  className?: string
+  children: React.ReactNode
+}) {
+  return <div className={heading().label({ class: className })}>{children}</div>
+}
+
+export function HeadingTitle({
+  as,
+  className,
+  children,
+}: {
+  as?: React.ElementType
+  className?: string
+  children: React.ReactNode
+}) {
+  const size = useHeadingSize()
+  const Title = as ?? titleTag[size]
+
+  return <Title className={heading({ size }).title({ class: className })}>{children}</Title>
+}
+
+export function HeadingExcerpt({
+  className,
+  children,
+}: {
+  className?: string
+  children: React.ReactNode
+}) {
+  const size = useHeadingSize()
+
+  return <p className={heading({ size }).excerpt({ class: className })}>{children}</p>
+}
+
+export function HeadingActions({ children }: { children: React.ReactNode }) {
+  return <div className={heading().actions()}>{children}</div>
+}
 
 export function Heading({
   label,
@@ -57,17 +139,14 @@ export function Heading({
   as?: React.ElementType
   className?: string
 }) {
-  const Title = (as ?? (size === "page" ? "h1" : "h2")) as React.ElementType
-  const styles = heading({ size, hasLabel: Boolean(label) })
-
   return (
-    <div className={styles.root({ class: className })}>
-      <div className={styles.body()}>
-        {label && <div className={styles.label()}>{label}</div>}
-        <Title className={styles.title()}>{title}</Title>
-        {excerpt && <p className={styles.excerpt()}>{excerpt}</p>}
-      </div>
-      {actions && <div className={styles.actions()}>{actions}</div>}
-    </div>
+    <HeadingRoot size={size} className={className}>
+      <HeadingBody>
+        {label && <HeadingLabel>{label}</HeadingLabel>}
+        <HeadingTitle as={as}>{title}</HeadingTitle>
+        {excerpt && <HeadingExcerpt>{excerpt}</HeadingExcerpt>}
+      </HeadingBody>
+      {actions && <HeadingActions>{actions}</HeadingActions>}
+    </HeadingRoot>
   )
 }

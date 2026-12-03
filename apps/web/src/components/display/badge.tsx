@@ -2,18 +2,17 @@ import * as React from "react"
 import { tv, type VariantProps } from "tailwind-variants"
 
 import { cn } from "@/lib/format"
-import { tone } from "@/lib/shared-styles"
 
 const badgeVariants = tv({
   base: "inline-flex items-center gap-x-1.5 whitespace-nowrap text-xs font-medium",
   variants: {
     variant: {
-      primary: tone.text.primary,
-      neutral: tone.text.neutral,
-      success: tone.text.success,
-      info: tone.text.info,
-      error: tone.text.error,
-      warning: tone.text.warning,
+      primary: "text-canvas",
+      neutral: "text-ink-muted",
+      success: "text-emerald-500",
+      info: "text-sky-500",
+      error: "text-rose-600",
+      warning: "text-amber-500",
     },
     type: {
       solid: "rounded-full px-2 py-0.5",
@@ -21,12 +20,12 @@ const badgeVariants = tv({
     },
   },
   compoundVariants: [
-    { type: "solid", variant: "primary", class: cn(tone.surface.primary, tone.text.primary) },
-    { type: "solid", variant: "neutral", class: cn(tone.surface.neutral, tone.text.neutral) },
-    { type: "solid", variant: "success", class: cn(tone.surface.success, tone.text.success) },
-    { type: "solid", variant: "info", class: cn(tone.surface.info, tone.text.info) },
-    { type: "solid", variant: "error", class: cn(tone.surface.error, tone.text.error) },
-    { type: "solid", variant: "warning", class: cn(tone.surface.warning, tone.text.warning) },
+    { type: "solid", variant: "primary", class: "bg-ink text-canvas" },
+    { type: "solid", variant: "neutral", class: "bg-surface-muted text-ink-muted" },
+    { type: "solid", variant: "success", class: "bg-emerald-500/15 text-emerald-500" },
+    { type: "solid", variant: "info", class: "bg-sky-500/15 text-sky-500" },
+    { type: "solid", variant: "error", class: "bg-rose-600/15 text-rose-600" },
+    { type: "solid", variant: "warning", class: "bg-amber-500/15 text-amber-500" },
   ],
   defaultVariants: {
     variant: "neutral",

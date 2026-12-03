@@ -1,21 +1,19 @@
 import * as React from "react"
 import { tv, type VariantProps } from "tailwind-variants"
 
-import { useFieldState } from "@/components/forms/field"
+import { useFieldState } from "@/hooks/use-field-state"
 import { cn } from "@/lib/format"
-import { field, states } from "@/lib/shared-styles"
 
 const textareaStyles = tv({
-  base: [
-    "relative block w-full min-w-0 resize-none transition col-span-full",
-    field.base,
-    states.readOnly.native,
-  ],
+  base: cn(
+    "shiori-field shiori-readonly",
+    "disabled:border-line disabled:bg-surface-muted disabled:text-ink-muted",
+    "relative col-span-full block w-full min-w-0 resize-none transition",
+  ),
   variants: {
     hasError: {
-      true: states.invalid,
+      true: "border-rose-600",
     },
-    disabled: { true: states.disabled.native },
   },
 })
 
@@ -28,7 +26,6 @@ export function Textarea({ className, hasError, rows = 4, ref, ...props }: Texta
   const ariaInvalid = props["aria-invalid"] ?? (invalid ? true : undefined)
   const style = textareaStyles({
     hasError: invalid,
-    disabled: props.disabled === true,
   })
 
   return (

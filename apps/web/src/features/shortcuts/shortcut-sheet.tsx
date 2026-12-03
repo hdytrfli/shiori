@@ -2,7 +2,11 @@ import type { Shortcut } from "@shiori/shared"
 import { ArrowUpRight } from "lucide-react"
 import * as React from "react"
 
-import { Button, Field, FormGrid, Input, OptionCard } from "@/components"
+import { Button } from "@/components/controls/button"
+import { Field } from "@/components/forms/field"
+import { Input } from "@/components/forms/input"
+import { OptionCard } from "@/components/forms/option-card"
+import { FormGrid } from "@/components/layout/form-grid"
 import {
   Drawer,
   DrawerBody,
@@ -108,7 +112,7 @@ export function ShortcutSheet({
               </Button>
             </DrawerClose>
             <Button type="submit" isLoading={pending} loadingText="Saving…">
-              <ArrowUpRight className="" />
+              <ArrowUpRight />
               Save changes
             </Button>
           </DrawerFooter>

@@ -2,11 +2,15 @@ import { useQuery } from "@tanstack/react-query"
 import * as React from "react"
 import { Link } from "react-router-dom"
 
-import { Button, ErrorState, Rating, Skeleton, TextLink } from "@/components"
 import { ProgressBarCard, CategoryBarCard } from "@/components/charts/dashboard-cards"
 import { MediaChartCard } from "@/components/charts/media-chart-card"
+import { Button } from "@/components/controls/button"
+import { Rating } from "@/components/controls/rating"
+import { Skeleton } from "@/components/display/skeleton"
+import { TextLink } from "@/components/foundations/text-link"
 import { ContentLayout } from "@/components/layout/content-layout"
 import { PageLayout } from "@/components/layout/page-layout"
+import { ErrorState } from "@/components/surfaces/error-state"
 import { Section } from "@/components/surfaces/section"
 import {
   Table,
@@ -90,8 +94,9 @@ export function OverviewPage() {
           {stats.isLoading && <Skeleton className="h-32" />}
 
           {stats.data && (
-            <div className="grid gap-10 lg:grid-cols-3">
+            <div className="grid gap-4 lg:grid-cols-3">
               <ProgressBarCard
+                variant="plain"
                 title="Catalog health"
                 value={String(total)}
                 valueDescription="books in the catalog"
@@ -119,6 +124,7 @@ export function OverviewPage() {
                 ]}
               />
               <ProgressBarCard
+                variant="plain"
                 title="Collection status"
                 value={String(available)}
                 valueDescription="currently available"
@@ -146,6 +152,7 @@ export function OverviewPage() {
                 ]}
               />
               <CategoryBarCard
+                variant="plain"
                 title="Status split"
                 value={String(total)}
                 valueDescription="records"
@@ -157,25 +164,25 @@ export function OverviewPage() {
                     title: "Available",
                     percentage: total ? (available / total) * 100 : 0,
                     value: String(available),
-                    color: "bg-emerald-500",
+                    color: "emerald",
                   },
                   {
                     title: "Borrowed",
                     percentage: total ? (borrowed / total) * 100 : 0,
                     value: String(borrowed),
-                    color: "bg-sky-500",
+                    color: "blue",
                   },
                   {
                     title: "Lost",
                     percentage: total ? (lost / total) * 100 : 0,
                     value: String(lost),
-                    color: "bg-rose-600",
+                    color: "red",
                   },
                   {
                     title: "Archived",
                     percentage: total ? (archived / total) * 100 : 0,
                     value: String(archived),
-                    color: "bg-subtle",
+                    color: "lightGray",
                   },
                 ]}
               />

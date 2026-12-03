@@ -17,7 +17,8 @@ const confirmDialog = tv({
   slots: {
     content: "flex flex-col items-center text-center",
     icon: "flex size-11 items-center justify-center rounded-full",
-    title: "mt-4 text-sm font-semibold text-ink",
+    body: "mt-4 flex flex-col gap-1",
+    title: "text-sm font-semibold text-ink",
     description: "text-sm leading-6 text-ink-muted",
   },
   variants: {
@@ -25,14 +26,9 @@ const confirmDialog = tv({
       default: { icon: "bg-sky-500/15 text-sky-500" },
       danger: { icon: "bg-rose-600/15 text-rose-600" },
     },
-    hasTitle: {
-      true: { description: "mt-1" },
-      false: { description: "mt-4" },
-    },
   },
   defaultVariants: {
     tone: "default",
-    hasTitle: false,
   },
 })
 
@@ -65,7 +61,7 @@ export function ConfirmDialog({
     ) : (
       <Info className="size-5" aria-hidden="true" />
     )
-  const styles = confirmDialog({ tone, hasTitle: Boolean(title) })
+  const styles = confirmDialog({ tone })
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -75,8 +71,10 @@ export function ConfirmDialog({
         </DialogHeader>
         <div className={styles.content()}>
           <span className={styles.icon()}>{icon ?? defaultIcon}</span>
-          {title && <div className={styles.title()}>{title}</div>}
-          <DialogDescription className={styles.description()}>{description}</DialogDescription>
+          <div className={styles.body()}>
+            {title && <div className={styles.title()}>{title}</div>}
+            <DialogDescription className={styles.description()}>{description}</DialogDescription>
+          </div>
         </div>
         <DialogFooter className="mt-5 sm:justify-center">
           <DialogClose asChild>

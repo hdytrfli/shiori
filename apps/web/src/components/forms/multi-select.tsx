@@ -1,18 +1,14 @@
 import { ChevronDown } from "lucide-react"
-import * as React from "react"
 
-import { Button } from "@/components/controls/button"
-import { useFieldState } from "@/components/forms/field"
 import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuFooter,
-  DropdownMenuLabel,
-  DropdownMenuTrigger,
-} from "@/components/overlays/dropdown"
-import { cn, summarizeSelection } from "@/lib/format"
-import { field, states } from "@/lib/shared-styles"
+  SelectBody,
+  SelectContent,
+  SelectFooter,
+  SelectOptions,
+  SelectRoot,
+  SelectSelectionCount,
+  SelectTrigger,
+} from "@/components/forms/select"
 
 export interface MultiSelectOption<T extends string> {
   value: T
@@ -38,83 +34,31 @@ export function MultiSelect<T extends string>({
   disabled?: boolean
   className?: string
 }) {
-  const fieldState = useFieldState()
-  const invalid = fieldState?.invalid ?? false
-  const labels = options
-    .filter((option) => {
-      return value.includes(option.value)
-    })
-    .map((option) => {
-      return option.label
-    })
-  const summary = labels.length === 0 ? placeholder : summarizeSelection(labels)
-
-  if (readOnly) {
-    return (
-      <div aria-readonly="true" className={cn(field.readOnly, className)}>
-        <span
-          className={cn("min-w-0 truncate text-left", { "text-ink-muted": labels.length === 0 })}>
-          {summary}
-        </span>
-      </div>
-    )
-  }
-
-  const toggle = (optionValue: T, checked: boolean) => {
-    if (checked) {
-      onChange([...value, optionValue])
-      return
-    }
-    onChange(
-      value.filter((item) => {
-        return item !== optionValue
-      }),
-    )
-  }
-
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="secondary"
-          data-select-trigger
-          disabled={disabled}
-          aria-invalid={invalid ? true : undefined}
-          aria-describedby={fieldState?.errorId}
-          className={cn(field.base, field.trigger, { [states.invalid]: invalid }, className)}>
-          <span className="min-w-0 truncate text-left">{summary}</span>
-          <ChevronDown data-select-indicator className="shrink-0 text-ink-muted" />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="start"
-        className="w-(--radix-dropdown-menu-trigger-width)"
-        footer={
-          <DropdownMenuFooter>
-            {value.length > 0 ? value.length + " selected" : "No selection"}
-          </DropdownMenuFooter>
-        }>
-        {options.map((option, index) => {
-          const previous = options[index - 1]
-          const showGroup = option.group !== undefined && option.group !== previous?.group
-          return (
-            <React.Fragment key={option.value}>
-              {showGroup && <DropdownMenuLabel>{option.group}</DropdownMenuLabel>}
-              <DropdownMenuCheckboxItem
-                checked={value.includes(option.value)}
-                icon={option.icon}
-                onSelect={(event) => {
-                  event.preventDefault()
-                }}
-                onCheckedChange={(checked) => {
-                  toggle(option.value, checked === true)
-                }}>
-                {option.label}
-              </DropdownMenuCheckboxItem>
-            </React.Fragment>
-          )
-        })}
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <SelectRoot
+      multiple
+      options={options}
+      value={value}
+      onChange={(next) => {
+        onChange(next as T[])
+      }}
+      placeholder={placeholder}
+      readOnly={readOnly}
+      disabled={disabled}>
+      <SelectTrigger
+        className={className}
+        indicator={<ChevronDown data-select-indicator className="shrink-0 text-ink-muted" />}
+      />
+      {!readOnly && (
+        <SelectContent>
+          <SelectBody>
+            <SelectOptions />
+          </SelectBody>
+          <SelectFooter>
+            <SelectSelectionCount />
+          </SelectFooter>
+        </SelectContent>
+      )}
+    </SelectRoot>
   )
 }

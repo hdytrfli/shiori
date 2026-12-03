@@ -2,7 +2,11 @@ import type { Role, UpdateUserInput, User } from "@shiori/shared"
 import { ArrowUpRight, MoreHorizontal, Trash2 } from "lucide-react"
 import * as React from "react"
 
-import { Button, Field, FormGrid, Input, OptionCard } from "@/components"
+import { Button } from "@/components/controls/button"
+import { Field } from "@/components/forms/field"
+import { Input } from "@/components/forms/input"
+import { OptionCard } from "@/components/forms/option-card"
+import { FormGrid } from "@/components/layout/form-grid"
 import { ConfirmDialog } from "@/components/overlays/confirm-dialog"
 import {
   Drawer,
@@ -142,14 +146,14 @@ export function UserSheet({
               </Button>
             </DrawerClose>
             <Button type="submit" isLoading={pending} loadingText="Saving…">
-              <ArrowUpRight className="" />
+              <ArrowUpRight />
               Save changes
             </Button>
             {onDelete && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button type="button" variant="ghost" shape="icon" tooltip="More user actions">
-                    <MoreHorizontal className="" />
+                    <MoreHorizontal />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
@@ -160,7 +164,7 @@ export function UserSheet({
                     </DropdownMenuFooter>
                   }>
                   <DropdownMenuItem
-                    icon={<Trash2 className="" />}
+                    icon={<Trash2 />}
                     tone="danger"
                     disabled={deleting}
                     onSelect={() => {

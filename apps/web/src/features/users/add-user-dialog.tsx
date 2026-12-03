@@ -3,7 +3,12 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { ArrowUpRight, Plus } from "lucide-react"
 import * as React from "react"
 
-import { Button, Field, FormGrid, Input, OptionCard, Text } from "@/components"
+import { Button } from "@/components/controls/button"
+import { Field } from "@/components/forms/field"
+import { Input } from "@/components/forms/input"
+import { OptionCard } from "@/components/forms/option-card"
+import { Text } from "@/components/foundations/text"
+import { FormGrid } from "@/components/layout/form-grid"
 import {
   Dialog,
   DialogClose,
@@ -133,7 +138,7 @@ export function AddUserDialog() {
               </Button>
             </DialogClose>
             <Button type="submit" isLoading={create.isPending} loadingText="Adding…">
-              <ArrowUpRight className="" />
+              <ArrowUpRight />
               Add user
             </Button>
           </DialogFooter>

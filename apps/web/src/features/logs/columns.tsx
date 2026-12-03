@@ -1,7 +1,7 @@
 import { LOG_LEVEL_LABELS, type LogLevel, type LogRow } from "@shiori/shared"
 import * as React from "react"
 
-import { Badge } from "@/components"
+import { Badge } from "@/components/display/badge"
 import type { DataTableColumn } from "@/components/tables/types"
 
 const levelVariant: Record<LogLevel, "neutral" | "info" | "warning" | "error"> = {

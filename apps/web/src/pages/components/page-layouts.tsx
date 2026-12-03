@@ -2,23 +2,17 @@ import { ChevronRight } from "lucide-react"
 import * as React from "react"
 import { Link } from "react-router-dom"
 
-import {
-  Avatar,
-  Badge,
-  Card,
-  CardBody,
-  CardFooter,
-  Field,
-  FormGrid,
-  InfoList,
-  InfoListItem,
-  Input,
-  List,
-  ListItem,
-  TextLink,
-  Textarea,
-} from "@/components"
+import { Badge } from "@/components/display/badge"
+import { Field } from "@/components/forms/field"
+import { Input } from "@/components/forms/input"
+import { Textarea } from "@/components/forms/textarea"
+import { Avatar } from "@/components/foundations/avatar"
+import { TextLink } from "@/components/foundations/text-link"
 import { ContentLayout } from "@/components/layout/content-layout"
+import { FormGrid } from "@/components/layout/form-grid"
+import { InfoList, InfoListItem } from "@/components/layout/info-list"
+import { List, ListItem } from "@/components/layout/list"
+import { Card, CardBody, CardFooter } from "@/components/surfaces/card"
 import { Section } from "@/components/surfaces/section"
 import { CatalogGroup, CatalogItem } from "@/pages/components/catalog"
 

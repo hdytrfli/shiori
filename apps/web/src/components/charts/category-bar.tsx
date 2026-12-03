@@ -1,37 +1,37 @@
 import * as React from "react"
 
+import { getColorClassName, type AvailableChartColorsKeys } from "@/lib/chart-utils"
 import { cn } from "@/lib/format"
 
-const colors: Record<string, string> = {
-  blue: "bg-ink",
-  lightGray: "bg-subtle",
-  red: "bg-rose-600",
-  emerald: "bg-emerald-500",
-  yellow: "bg-amber-500",
+export interface CategoryBarSegment {
+  label?: string
+  value: number
+  color?: AvailableChartColorsKeys
 }
 
+const defaultColors: AvailableChartColorsKeys[] = ["blue", "lightGray", "red"]
+
 export function CategoryBar({
-  values,
-  colors: keys = ["blue", "lightGray", "red"],
+  segments,
+  colors = defaultColors,
   className,
 }: {
-  values: number[]
-  colors?: string[]
+  segments: CategoryBarSegment[]
+  colors?: AvailableChartColorsKeys[]
   className?: string
 }) {
-  const total =
-    values.reduce((sum, value) => {
-      return sum + value
-    }, 0) || 1
   return (
-    <div className={cn("flex h-2 w-full overflow-hidden rounded-sm", className)}>
-      {values.map((value, index) => (
-        <div
-          key={index}
-          className={cn("h-full", colors[keys[index] ?? "lightGray"] ?? "bg-ink-muted")}
-          style={{ width: (value / total) * 100 + "%" }}
-        />
-      ))}
+    <div className={cn("flex h-2 w-full gap-0.5", className)}>
+      {segments.map((segment, index) => {
+        const color = segment.color ?? colors[index % colors.length] ?? "gray"
+        return (
+          <div
+            key={segment.label ?? index}
+            className={cn("h-full rounded-full", getColorClassName(color, "bg"))}
+            style={{ flexBasis: 0, flexGrow: Math.max(segment.value, 0) }}
+          />
+        )
+      })}
     </div>
   )
 }

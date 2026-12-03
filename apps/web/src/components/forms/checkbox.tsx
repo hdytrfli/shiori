@@ -2,25 +2,22 @@ import * as CheckboxPrimitives from "@radix-ui/react-checkbox"
 import * as React from "react"
 import { tv } from "tailwind-variants"
 
-import { states } from "@/lib/shared-styles"
+import { cn } from "@/lib/format"
 
 const checkboxStyles = tv({
-  base: [
-    "relative inline-flex size-4 shrink-0 appearance-none items-center justify-center rounded border border-line transition duration-100 ease-in-out enabled:cursor-pointer",
-    "text-canvas",
-    "bg-surface",
-    states.selected,
-  ],
+  base: cn(
+    "relative inline-flex size-4 shrink-0 appearance-none items-center justify-center rounded",
+    "border border-line bg-surface text-accent-ink",
+    "transition duration-100 ease-in-out enabled:cursor-pointer",
+    "selected:border-accent-surface selected:bg-accent-surface",
+    "data-disabled:border-line data-disabled:bg-surface-muted data-disabled:text-ink-muted",
+  ),
   variants: {
-    disabled: {
-      true: states.disabled.data,
-    },
     readOnly: {
-      true: states.readOnly.base,
+      true: "border-dashed",
     },
   },
   defaultVariants: {
-    disabled: false,
     readOnly: false,
   },
 })
@@ -41,7 +38,6 @@ function Checkbox({
       aria-readonly={readOnly ? true : undefined}
       onCheckedChange={readOnly ? undefined : onCheckedChange}
       className={checkboxStyles({
-        disabled: props.disabled === true,
         readOnly: readOnly && !props.disabled,
         class: className,
       })}

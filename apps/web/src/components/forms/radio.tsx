@@ -3,25 +3,24 @@ import { Check } from "lucide-react"
 import * as React from "react"
 import { tv } from "tailwind-variants"
 
-import { useFieldState } from "@/components/forms/field"
-import { states } from "@/lib/shared-styles"
+import { useFieldState } from "@/hooks/use-field-state"
+import { cn } from "@/lib/format"
 
 const radioItemStyles = tv({
-  base: [
-    "relative inline-flex size-4 shrink-0 appearance-none items-center justify-center rounded-full border border-line bg-surface text-canvas transition duration-100 ease-in-out outline-none",
-    "enabled:cursor-pointer",
-    states.selected,
-  ],
+  base: cn(
+    "relative inline-flex size-4 shrink-0 appearance-none items-center justify-center",
+    "rounded-full",
+    "border border-line bg-surface text-accent-ink",
+    "transition duration-100 ease-in-out outline-none enabled:cursor-pointer",
+    "selected:border-accent-surface selected:bg-accent-surface",
+    "data-disabled:border-line data-disabled:bg-surface-muted data-disabled:text-ink-muted",
+  ),
   variants: {
-    disabled: {
-      true: states.disabled.data,
-    },
     readOnly: {
-      true: states.readOnly.base,
+      true: "border-dashed",
     },
   },
   defaultVariants: {
-    disabled: false,
     readOnly: false,
   },
 })
@@ -56,7 +55,6 @@ export function RadioItem({
       ref={ref}
       aria-readonly={readOnly ? true : undefined}
       className={radioItemStyles({
-        disabled: props.disabled === true,
         readOnly: readOnly && !props.disabled,
         class: className,
       })}

@@ -1,30 +1,32 @@
 import * as React from "react"
 import { tv } from "tailwind-variants"
 
-import { states } from "@/lib/shared-styles"
+import { cn } from "@/lib/format"
 
 const toggle = tv({
   slots: {
     root: "relative h-5 w-9 shrink-0 rounded-full border transition-colors duration-150 ease-in-out",
-    thumb:
-      "absolute top-0.5 h-3.5 w-3.5 rounded-full bg-canvas transition-all duration-150 ease-in-out",
+    thumb: cn(
+      "absolute top-0.5 h-3.5 w-3.5 rounded-full",
+      "transition-all duration-150 ease-in-out",
+    ),
   },
   variants: {
     checked: {
       true: {
-        root: "border-ink bg-ink",
-        thumb: "left-4.5",
+        root: "border-accent-surface bg-accent-surface",
+        thumb: "left-4.5 bg-accent-ink",
       },
       false: {
         root: "border-line bg-surface-muted",
-        thumb: "left-0.5",
+        thumb: "left-0.5 bg-canvas",
       },
     },
     disabled: {
-      true: states.disabled.soft,
+      true: "shiori-disabled-soft",
     },
     readOnly: {
-      true: states.readOnly.base,
+      true: "border-dashed",
     },
   },
   defaultVariants: {

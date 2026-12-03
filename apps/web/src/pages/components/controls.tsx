@@ -1,7 +1,9 @@
 import { ChevronLeft, ChevronRight, MoreHorizontal, Plus } from "lucide-react"
 import * as React from "react"
 
-import { Button, GroupWrapper, Rating, RatingInput } from "@/components"
+import { Button } from "@/components/controls/button"
+import { GroupWrapper } from "@/components/controls/group-wrapper"
+import { Rating, RatingInput } from "@/components/controls/rating"
 import { ContentLayout } from "@/components/layout/content-layout"
 import { Section } from "@/components/surfaces/section"
 import { CatalogGroup, CatalogItem } from "@/pages/components/catalog"
@@ -39,7 +41,7 @@ export function ControlsPage() {
                 Secondary disabled
               </Button>
               <Button variant="ghost" shape="icon" tooltip="More actions" disabled>
-                <MoreHorizontal className="" />
+                <MoreHorizontal />
               </Button>
             </div>
           </CatalogItem>
@@ -67,27 +69,27 @@ export function ControlsPage() {
                   shape="icon"
                   tooltip="Previous month"
                   aria-label="Previous month">
-                  <ChevronLeft className="" />
+                  <ChevronLeft />
                 </Button>
                 <Button
                   variant="secondary"
                   shape="icon"
                   tooltip="Next month"
                   aria-label="Next month">
-                  <ChevronRight className="" />
+                  <ChevronRight />
                 </Button>
               </GroupWrapper>
             </div>
           </CatalogItem>
           <CatalogItem
             name="Icon buttons"
-            excerpt="38px and 32px icon-only actions; both show their tooltip on hover.">
+            excerpt="40px and 32px icon-only actions; both show their tooltip on hover.">
             <div className="flex items-center gap-2">
               <Button variant="secondary" shape="icon" tooltip="More actions">
-                <MoreHorizontal className="" />
+                <MoreHorizontal />
               </Button>
               <Button variant="secondary" shape="icon" size="sm" tooltip="More actions">
-                <MoreHorizontal className="" />
+                <MoreHorizontal />
               </Button>
             </div>
           </CatalogItem>
@@ -101,7 +103,7 @@ export function ControlsPage() {
             excerpt="Renders as an anchor when the action navigates.">
             <Button asChild>
               <a href="#components">
-                <Plus className="" /> Open workspace
+                <Plus /> Open workspace
               </a>
             </Button>
           </CatalogItem>

@@ -1,7 +1,7 @@
 import { FileQuestion } from "lucide-react"
 import { Link } from "react-router-dom"
 
-import { Button } from "@/components"
+import { Button } from "@/components/controls/button"
 import { StatePage } from "@/components/layout/state-page"
 
 export function NotFoundPage() {

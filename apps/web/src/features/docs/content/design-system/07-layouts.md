@@ -19,7 +19,7 @@ Four components compose a page. Each owns one part of the rhythm, so nothing add
 - Heading: eyebrow, title, excerpt, actions, and the optional tab rail.
 - `gap-8` between the heading and the content.
 
-Pages call it once and put a page content component inside.
+Composable form: `PageRoot` + `PageHeader` + `PageContent`. `PageLayout` is a thin preset for the common page. Pages call it once and put a page content component inside.
 
 ## PageContent
 
@@ -47,6 +47,7 @@ Pages call it once and put a page content component inside.
 - `splitLayout` (default `true`) renders the descriptive side column and content column.
 - `splitLayout={false}` stacks the heading above the content.
 - Carries `title`, `description`, optional `actions`, and the content.
+- Composable form: `SectionRoot` + `SectionHeader` + `SectionBody`. `Section` is the preset. `SectionRoot` owns the split/stack decision through context.
 
 ```tsx
 <Section title="Workspace" description="Defaults for the team.">
