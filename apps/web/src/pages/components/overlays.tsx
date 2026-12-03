@@ -3,7 +3,6 @@ import {
   Bell,
   Check,
   Copy,
-  FolderInput,
   Info,
   OctagonAlert,
   Pencil,
@@ -402,13 +401,9 @@ export function OverlaysPage() {
                 footer={<DropdownMenuFooter>Actions apply to the selected row</DropdownMenuFooter>}>
                 <DropdownMenuItem icon={<Pencil />}>Edit record</DropdownMenuItem>
                 <DropdownMenuSubMenu>
-                  <DropdownMenuSubMenuTrigger>
-                    <span className="flex size-4 shrink-0 items-center text-ink-muted">
-                      <FolderInput aria-hidden="true" />
-                    </span>
-                    Move to
-                  </DropdownMenuSubMenuTrigger>
-                  <DropdownMenuSubMenuContent>
+                  <DropdownMenuSubMenuTrigger>Move to</DropdownMenuSubMenuTrigger>
+                  <DropdownMenuSubMenuContent
+                    footer={<DropdownMenuFooter>Choose a destination</DropdownMenuFooter>}>
                     <DropdownMenuItem>Backlog</DropdownMenuItem>
                     <DropdownMenuItem>In progress</DropdownMenuItem>
                     <DropdownMenuItem>Done</DropdownMenuItem>

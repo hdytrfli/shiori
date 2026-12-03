@@ -310,7 +310,7 @@ export function AppShell() {
   }, [location.pathname])
 
   return (
-    <div className="mx-auto min-h-screen max-w-7xl">
+    <div className="container mx-auto min-h-screen">
       <div className="sticky top-0 z-30 bg-canvas p-4 lg:hidden">
         <AppBrand
           action={

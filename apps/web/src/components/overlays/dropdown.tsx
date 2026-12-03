@@ -42,26 +42,33 @@ function DropdownMenuSubMenuTrigger({
 
 function DropdownMenuSubMenuContent({
   className,
+  footer,
+  sideOffset = 15,
   collisionPadding = 8,
   ref: forwardedRef,
+  children,
   ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitives.SubContent>) {
+}: React.ComponentProps<typeof DropdownMenuPrimitives.SubContent> & {
+  footer?: React.ReactNode
+}) {
   return (
     <DropdownMenuPrimitives.Portal>
       <DropdownMenuPrimitives.SubContent
         ref={forwardedRef}
+        sideOffset={sideOffset}
         collisionPadding={collisionPadding}
         className={cn(
           "shiori-panel",
-          "relative z-50 p-1.5",
-          "min-w-32",
-          "max-h-60 overflow-y-auto",
+          "relative z-50 flex max-h-60 flex-col overflow-hidden p-1.5",
+          "min-w-40",
           "text-ink dark:text-ink",
           "shiori-dropdown",
           className,
         )}
-        {...props}
-      />
+        {...props}>
+        <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">{children}</div>
+        {footer}
+      </DropdownMenuPrimitives.SubContent>
     </DropdownMenuPrimitives.Portal>
   )
 }

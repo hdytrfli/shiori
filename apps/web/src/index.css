@@ -243,15 +243,13 @@ html.theme-switching *::after {
   border-color: var(--color-rose-600);
 }
 
-.shiori-tree-group,
-.shiori-stepper-panel {
+.shiori-collapse {
   display: grid;
   grid-template-rows: 0fr;
   transition: grid-template-rows 180ms ease-out;
 }
 
-.shiori-tree-group[data-open="true"],
-.shiori-stepper-panel[data-open="true"] {
+.shiori-collapse[data-open="true"] {
   grid-template-rows: 1fr;
 }
 
@@ -478,7 +476,7 @@ html.theme-switching *::after {
     animation: none !important;
   }
 
-  .shiori-tree-group {
+  .shiori-collapse {
     transition: none;
   }
 }

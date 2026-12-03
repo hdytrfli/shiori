@@ -1,7 +1,10 @@
 import {
+  ArrowUpRight,
+  AtSign,
   Building2,
   CalendarDays,
   CreditCard,
+  Download,
   MessageSquare,
   Pencil,
   Plus,
@@ -9,11 +12,13 @@ import {
   ShieldCheck,
   Trash2,
   Upload,
+  UserPlus,
   UserRound,
 } from "lucide-react"
 import * as React from "react"
 
 import { Button } from "@/components/controls/button"
+import { GroupWrapper } from "@/components/controls/group-wrapper"
 import { Field } from "@/components/forms/field"
 import { Input } from "@/components/forms/input"
 import { Avatar, AvatarGroup } from "@/components/foundations/avatar"
@@ -21,6 +26,7 @@ import { Heading } from "@/components/foundations/heading"
 import { TextLink } from "@/components/foundations/text-link"
 import { ContentLayout } from "@/components/layout/content-layout"
 import { FormGrid } from "@/components/layout/form-grid"
+import { InfoList, InfoListItem } from "@/components/layout/info-list"
 import { Stepper, type StepperStep, type StepperTone } from "@/components/navigation/stepper"
 import { Card, CardBody, CardFooter } from "@/components/surfaces/card"
 import { Section } from "@/components/surfaces/section"
@@ -69,12 +75,8 @@ const compactSteps: StepperStep[] = [
 
 function TimelineIcon({ icon: Icon, className }: { icon: React.ElementType; className?: string }) {
   return (
-    <span
-      className={cn(
-        "flex size-6 items-center justify-center rounded-full border border-line bg-surface text-ink-muted",
-        className,
-      )}>
-      <Icon className="size-3.5" aria-hidden="true" />
+    <span className={cn("flex size-6 items-center justify-center p-1 text-ink-muted", className)}>
+      <Icon className="size-full" aria-hidden="true" />
     </span>
   )
 }
@@ -83,12 +85,15 @@ const timelineSteps: StepperStep[] = [
   {
     value: "mention",
     title: (
-      <>
-        Esther Howard mentioned you in <TextLink href="#">Design</TextLink>
-      </>
+      <span className="inline-flex items-center gap-2">
+        <Avatar name="Esther Howard" />
+        <span>
+          Esther Howard mentioned you in <TextLink href="#">Design</TextLink>
+        </span>
+      </span>
     ),
     meta: "9:20 AM",
-    indicator: <Avatar name="Esther Howard" className="size-6" />,
+    indicator: <TimelineIcon icon={AtSign} />,
     content: (
       <div className="rounded-md bg-surface-muted px-3 py-2 text-sm leading-6 text-ink">
         Ran into an issue with the dashboard loading state — it keeps glitching when switching
@@ -100,12 +105,15 @@ const timelineSteps: StepperStep[] = [
   {
     value: "join",
     title: (
-      <>
-        Kamron asked to join <TextLink href="#">Product Development</TextLink>
-      </>
+      <span className="inline-flex items-center gap-2">
+        <Avatar name="Kamron" />
+        <span>
+          Kamron asked to join <TextLink href="#">Product Development</TextLink>
+        </span>
+      </span>
     ),
     meta: "10:49 AM",
-    indicator: <Avatar name="Kamron" className="size-6" />,
+    indicator: <TimelineIcon icon={UserPlus} />,
     content: (
       <div className="flex flex-wrap items-center gap-2">
         <Button variant="secondary" size="sm">
@@ -127,7 +135,7 @@ const timelineSteps: StepperStep[] = [
             <p className="text-sm font-medium text-ink">Weekly Team Sync</p>
             <p className="text-xs text-ink-muted">11:00 AM - 10:50 AM</p>
           </div>
-          <AvatarGroup size="sm" max={3}>
+          <AvatarGroup max={3}>
             <Avatar name="Avery Chen" />
             <Avatar name="Jordan Blake" />
             <Avatar name="Riley Park" />
@@ -144,20 +152,36 @@ const timelineSteps: StepperStep[] = [
   {
     value: "upload",
     title: (
-      <>
-        Arthur Taylor uploaded file_documents.csv in <TextLink href="#">Marketing</TextLink>
-      </>
+      <span className="inline-flex items-center gap-2">
+        <Avatar name="Arthur Taylor" />
+        <span>
+          Arthur Taylor uploaded a file in <TextLink href="#">Marketing</TextLink>
+        </span>
+      </span>
     ),
     meta: "1:24 PM",
     indicator: <TimelineIcon icon={Upload} />,
-    content: <p className="text-xs text-ink-muted">CSV · 3.2 MB</p>,
+    content: (
+      <GroupWrapper className="w-full max-w-sm">
+        <div className="shiori-field flex min-w-0 flex-1 items-center gap-2">
+          <span className="truncate text-ink">file_documents.csv</span>
+          <span className="shrink-0 text-xs text-ink-muted">CSV · 3.2 MB</span>
+        </div>
+        <Button variant="secondary" shape="icon" tooltip="Download file">
+          <Download />
+        </Button>
+      </GroupWrapper>
+    ),
   },
   {
     value: "comments",
     title: (
-      <>
-        2 new comments on project <TextLink href="#">Design Review</TextLink>
-      </>
+      <span className="inline-flex items-center gap-2">
+        <Avatar name="Theresa Jacobs" />
+        <span>
+          2 new comments on project <TextLink href="#">Design Review</TextLink>
+        </span>
+      </span>
     ),
     meta: "3:42 PM",
     indicator: <TimelineIcon icon={MessageSquare} />,
@@ -178,27 +202,6 @@ type Change = {
   after?: string
 }
 
-function ChangeList({ changes }: { changes: Change[] }) {
-  return (
-    <div className="max-h-60 overflow-y-auto text-xs">
-      <div className="grid grid-cols-3 gap-x-3 gap-y-1">
-        <span className="font-medium text-ink">Property</span>
-        <span className="font-medium text-ink">Before</span>
-        <span className="font-medium text-ink">After</span>
-        {changes.map((change) => {
-          return (
-            <React.Fragment key={change.field}>
-              <span className="min-w-0 wrap-anywhere text-ink-muted">{change.field}</span>
-              <span className="min-w-0 wrap-anywhere text-ink-muted">{change.before}</span>
-              <span className="min-w-0 font-medium wrap-anywhere text-ink">{change.after}</span>
-            </React.Fragment>
-          )
-        })}
-      </div>
-    </div>
-  )
-}
-
 const projectChanges: Change[] = [
   { field: "Name", before: "Project Atlas", after: "Project Atlas v2" },
   { field: "Status", before: "Draft", after: "Active" },
@@ -212,61 +215,128 @@ const createdFields: Change[] = [
   { field: "Visibility", after: "Workspace" },
 ]
 
-const permissionChanges: Change[] = [{ field: "Sam Rivera", before: "Viewer", after: "Editor" }]
-
 function StepLink({ children }: { children: React.ReactNode }) {
-  return <span className="font-medium text-accent-surface">{children}</span>
+  return (
+    <span className="font-medium text-accent-surface">
+      {children}
+      <ArrowUpRight className="ml-0.5 inline size-3.5 align-middle" aria-hidden="true" />
+    </span>
+  )
 }
 
 const auditSteps: StepperStep[] = [
   {
     value: "updated",
     title: (
-      <>
-        Updated <StepLink>Project Atlas</StepLink>
-      </>
+      <span className="inline-flex items-center gap-2">
+        <Avatar name="Avery Chen" />
+        <span>
+          Avery Chen updated {projectChanges.length} fields on <StepLink>Project Atlas</StepLink>
+        </span>
+      </span>
     ),
     meta: "2 minutes ago",
-    description: "Avery Chen",
     indicator: <TimelineIcon icon={Pencil} />,
-    content: <ChangeList changes={projectChanges} />,
+    content: (
+      <div className="space-y-3">
+        <p className="text-sm leading-5 text-ink-muted">
+          The project name, status, owner, visibility, and tags were changed.
+        </p>
+        <Card>
+          <CardBody className="max-h-64 overflow-y-auto p-3">
+            <InfoList layout="grid" columns={3} className="gap-x-6 gap-y-3">
+              {projectChanges.map((change) => {
+                return (
+                  <InfoListItem key={change.field} label={change.field}>
+                    <div className="space-y-0.5">
+                      <span className="block text-xs text-ink-muted">{change.before}</span>
+                      <span className="block text-xs font-medium text-ink">{change.after}</span>
+                    </div>
+                  </InfoListItem>
+                )
+              })}
+            </InfoList>
+          </CardBody>
+          <CardFooter className="text-xs text-ink-muted">Property changes</CardFooter>
+        </Card>
+      </div>
+    ),
   },
   {
     value: "created",
     title: (
-      <>
-        Created <StepLink>Design Review</StepLink>
-      </>
+      <span className="inline-flex items-center gap-2">
+        <Avatar name="Jordan Blake" />
+        <span>
+          Jordan Blake created <StepLink>Design Review</StepLink>
+        </span>
+      </span>
     ),
     meta: "1 hour ago",
-    description: "Jordan Blake",
     indicator: <TimelineIcon icon={Plus} />,
-    content: <ChangeList changes={createdFields} />,
+    content: (
+      <div className="space-y-3">
+        <p className="text-sm leading-5 text-ink-muted">
+          The project was created from a template and is visible to the workspace.
+        </p>
+        <dl className="space-y-2">
+          {createdFields.map((field) => {
+            return (
+              <div key={field.field} className="flex gap-4">
+                <dt className="w-24 shrink-0 text-xs font-medium text-ink">{field.field}</dt>
+                <dd className="min-w-0 flex-1 text-sm text-ink-muted">{field.after}</dd>
+              </div>
+            )
+          })}
+        </dl>
+      </div>
+    ),
   },
   {
     value: "permission",
     title: (
-      <>
-        Changed access for <StepLink>Billing</StepLink>
-      </>
+      <span className="inline-flex items-center gap-2">
+        <Avatar name="Riley Park" />
+        <span>
+          Riley Park changed permissions for <StepLink>Billing</StepLink>
+        </span>
+      </span>
     ),
     meta: "Yesterday",
-    description: "Riley Park",
     indicator: <TimelineIcon icon={ShieldCheck} />,
-    content: <ChangeList changes={permissionChanges} />,
+    content: (
+      <div className="space-y-3">
+        <p className="text-sm leading-5 text-ink-muted">
+          Sam Rivera can now edit billing instead of only viewing it.
+        </p>
+        <p className="text-sm text-ink-muted">
+          Role <span>Viewer</span> to <span className="font-medium text-ink">Editor</span>
+        </p>
+      </div>
+    ),
   },
   {
     value: "deleted",
     title: (
-      <>
-        Deleted <StepLink>Archive 2025</StepLink>
-      </>
+      <span className="inline-flex items-center gap-2">
+        <Avatar name="Sam Rivera" />
+        <span>
+          Sam Rivera deleted <StepLink>Archive 2025</StepLink>
+        </span>
+      </span>
     ),
     meta: "3 days ago",
-    description: "Sam Rivera",
     indicator: <TimelineIcon icon={Trash2} />,
     content: (
-      <p className="text-xs text-ink-muted">12 records were removed. Restorable for 30 days.</p>
+      <div className="space-y-3">
+        <p className="text-sm leading-5 text-ink-muted">
+          The archive and its 12 records were removed from the workspace. It can be restored for 30
+          days.
+        </p>
+        <Button variant="secondary" size="sm">
+          Restore archive
+        </Button>
+      </div>
     ),
   },
 ]

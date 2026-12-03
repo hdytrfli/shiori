@@ -3,6 +3,7 @@ import * as React from "react"
 import { tv } from "tailwind-variants"
 
 import { Badge } from "@/components/display/badge"
+import { Collapsible } from "@/components/layout/collapsible"
 import { cn } from "@/lib/format"
 
 const tree = tv({
@@ -175,13 +176,11 @@ export function TreeMenuItem({
         )}
       </button>
       {hasChildren && (
-        <div className="shiori-tree-group" data-open={isOpen}>
-          <div className="overflow-hidden" inert={!isOpen} aria-hidden={!isOpen}>
-            <ul role="group" className={styles.group()}>
-              {children}
-            </ul>
-          </div>
-        </div>
+        <Collapsible open={isOpen}>
+          <ul role="group" className={styles.group()}>
+            {children}
+          </ul>
+        </Collapsible>
       )}
     </li>
   )

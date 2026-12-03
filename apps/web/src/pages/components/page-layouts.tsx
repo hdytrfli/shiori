@@ -1,4 +1,4 @@
-import { ChevronRight } from "lucide-react"
+import { ChevronDown, ChevronRight } from "lucide-react"
 import * as React from "react"
 import { Link } from "react-router-dom"
 
@@ -8,13 +8,64 @@ import { Input } from "@/components/forms/input"
 import { Textarea } from "@/components/forms/textarea"
 import { Avatar } from "@/components/foundations/avatar"
 import { TextLink } from "@/components/foundations/text-link"
+import { Collapsible } from "@/components/layout/collapsible"
 import { ContentLayout } from "@/components/layout/content-layout"
 import { FormGrid } from "@/components/layout/form-grid"
 import { InfoList, InfoListItem } from "@/components/layout/info-list"
 import { List, ListItem } from "@/components/layout/list"
 import { Card, CardBody, CardFooter } from "@/components/surfaces/card"
 import { Section } from "@/components/surfaces/section"
+import { cn } from "@/lib/format"
 import { CatalogGroup, CatalogItem } from "@/pages/components/catalog"
+
+function FaqItem({ question, answer }: { question: string; answer: string }) {
+  const [open, setOpen] = React.useState(false)
+
+  return (
+    <div>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => {
+          setOpen((current) => {
+            return !current
+          })
+        }}
+        className="flex w-full items-center justify-between gap-4 py-3 text-left">
+        <span className="text-sm font-medium text-ink">{question}</span>
+        <ChevronDown
+          className={cn(
+            "size-4 shrink-0 text-ink-muted transition-transform",
+            open && "rotate-180",
+          )}
+          aria-hidden="true"
+        />
+      </button>
+      <Collapsible open={open} contentClassName="pb-3">
+        <p className="text-sm leading-6 text-ink-muted">{answer}</p>
+      </Collapsible>
+    </div>
+  )
+}
+
+function CollapsibleDemo() {
+  return (
+    <div className="w-full divide-y divide-line">
+      <FaqItem
+        question="How do I invite a teammate?"
+        answer="Open Settings, choose Members, and send an invite with the role they need."
+      />
+      <FaqItem
+        question="Can I change the workspace URL?"
+        answer="Yes. The URL is editable from Workspace settings until the workspace is published."
+      />
+      <FaqItem
+        question="What happens when a member leaves?"
+        answer="Their access is removed immediately, while the records they created stay in the workspace."
+      />
+    </div>
+  )
+}
 
 export function PageLayoutsPage() {
   return (
@@ -218,6 +269,18 @@ export function PageLayoutsPage() {
                 }}
               />
             </List>
+          </CatalogItem>
+        </CatalogGroup>
+      </Section>
+
+      <Section
+        title="Collapsible"
+        description="A controlled disclosure that animates its height and keeps closed content out of the tab order.">
+        <CatalogGroup>
+          <CatalogItem
+            name="FAQ"
+            excerpt="Questions expand in place without a button shell or card.">
+            <CollapsibleDemo />
           </CatalogItem>
         </CatalogGroup>
       </Section>
