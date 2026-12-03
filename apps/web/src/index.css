@@ -243,13 +243,15 @@ html.theme-switching *::after {
   border-color: var(--color-rose-600);
 }
 
-.shiori-tree-group {
+.shiori-tree-group,
+.shiori-stepper-panel {
   display: grid;
   grid-template-rows: 0fr;
   transition: grid-template-rows 180ms ease-out;
 }
 
-.shiori-tree-group[data-open="true"] {
+.shiori-tree-group[data-open="true"],
+.shiori-stepper-panel[data-open="true"] {
   grid-template-rows: 1fr;
 }
 

@@ -1,4 +1,4 @@
-import { Check, ChevronDown } from "lucide-react"
+import { Check } from "lucide-react"
 import * as React from "react"
 import { tv } from "tailwind-variants"
 
@@ -19,7 +19,7 @@ export type StepperStep = {
 }
 
 const indicator = tv({
-  base: "flex size-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium transition-colors",
+  base: "flex size-6 shrink-0 items-center justify-center rounded-full border text-xs font-medium transition-colors",
   variants: {
     active: {
       true: "border-transparent",
@@ -79,8 +79,8 @@ export function Stepper({
   const currentIndex = steps.findIndex((step) => {
     return step.value === stepper.value
   })
-  const expandedStep = steps.find((step) => {
-    return step.value === stepper.expanded
+  const currentStep = steps.find((step) => {
+    return step.value === stepper.value
   })
 
   return (
@@ -102,25 +102,25 @@ export function Stepper({
             <li
               key={step.value}
               className={cn(
-                orientation === "horizontal" ? "flex flex-1 items-start gap-3" : "flex gap-3",
+                orientation === "horizontal" ? "flex flex-1 items-start gap-2.5" : "flex gap-2.5",
               )}>
               <div className={cn(orientation === "vertical" && "flex flex-col items-center")}>
                 <span
                   aria-hidden="true"
                   className={cn(indicator({ active: isActive }), isActive && activeTone[tone])}>
                   {status === "complete" ? (
-                    <Check className="size-4" aria-hidden="true" />
+                    <Check className="size-3.5" aria-hidden="true" />
                   ) : variant === "icon" && Icon ? (
-                    <Icon className="size-4" aria-hidden="true" />
+                    <Icon className="size-3.5" aria-hidden="true" />
                   ) : (
                     index + 1
                   )}
                 </span>
                 {orientation === "vertical" && !isLast && (
-                  <span className={cn("my-2 w-px flex-1", barClass)} aria-hidden="true" />
+                  <span className={cn("my-1.5 w-px flex-1", barClass)} aria-hidden="true" />
                 )}
               </div>
-              <div className={cn("min-w-0", orientation === "horizontal" ? "" : "flex-1 pb-6")}>
+              <div className={cn("min-w-0", orientation === "horizontal" ? "" : "flex-1 pb-4")}>
                 <button
                   type="button"
                   disabled={step.disabled}
@@ -129,45 +129,47 @@ export function Stepper({
                   onClick={() => {
                     stepper.select(step.value)
                   }}
-                  className="group block w-full text-left disabled:cursor-not-allowed disabled:opacity-60">
-                  <span className="flex items-center gap-1.5">
-                    <span
-                      className={cn(
-                        "text-sm font-medium",
-                        status === "upcoming" ? "text-ink-muted" : "text-ink",
-                      )}>
-                      {step.title}
-                    </span>
-                    {collapsible && step.content && (
-                      <ChevronDown
-                        className={cn(
-                          "size-3.5 text-ink-muted transition-transform",
-                          isExpanded && "rotate-180",
-                        )}
-                        aria-hidden="true"
-                      />
-                    )}
+                  className="block w-full text-left disabled:cursor-not-allowed disabled:opacity-60">
+                  <span
+                    className={cn(
+                      "text-sm font-medium",
+                      status === "upcoming" ? "text-ink-muted" : "text-ink",
+                    )}>
+                    {step.title}
                   </span>
                   {step.description && (
                     <span className="mt-0.5 block text-xs text-ink-muted">{step.description}</span>
                   )}
                 </button>
-                {orientation === "vertical" && collapsible && step.content && isExpanded && (
-                  <div className="mt-3 rounded-lg border border-line bg-surface p-3 text-sm">
-                    {step.content}
+                {orientation === "vertical" && collapsible && step.content && (
+                  <div className="shiori-stepper-panel" data-open={isExpanded ? "true" : "false"}>
+                    <div className="overflow-hidden">
+                      <div className="pt-3" aria-hidden={!isExpanded} inert={!isExpanded}>
+                        {step.content}
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>
               {orientation === "horizontal" && !isLast && (
-                <span className={cn("mx-3 mt-4 h-px flex-1", barClass)} aria-hidden="true" />
+                <span className={cn("mx-2.5 mt-3 h-px flex-1", barClass)} aria-hidden="true" />
               )}
             </li>
           )
         })}
       </ol>
-      {orientation === "horizontal" && collapsible && expandedStep && expandedStep.content && (
-        <div className="mt-4 rounded-lg border border-line bg-surface p-3 text-sm">
-          {expandedStep.content}
+      {orientation === "horizontal" && collapsible && currentStep && currentStep.content && (
+        <div
+          className="shiori-stepper-panel"
+          data-open={stepper.expanded === currentStep.value ? "true" : "false"}>
+          <div className="overflow-hidden">
+            <div
+              className="pt-4"
+              aria-hidden={stepper.expanded !== currentStep.value}
+              inert={stepper.expanded !== currentStep.value}>
+              {currentStep.content}
+            </div>
+          </div>
         </div>
       )}
     </div>

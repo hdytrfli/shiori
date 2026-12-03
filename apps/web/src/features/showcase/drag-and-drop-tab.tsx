@@ -1,6 +1,6 @@
 import type { DragEndEvent } from "@dnd-kit/core"
 import { arrayMove } from "@dnd-kit/sortable"
-import { FileText, GripVertical, UserRound, X } from "lucide-react"
+import { FileText, GripVertical, X } from "lucide-react"
 import * as React from "react"
 
 import { Button } from "@/components/controls/button"
@@ -9,7 +9,7 @@ import { DragDrop } from "@/components/dnd/drag-drop"
 import { Dropzone } from "@/components/dnd/dropzone"
 import { Kanban, type KanbanColumnData } from "@/components/dnd/kanban"
 import { SortableList, SortableListItem } from "@/components/dnd/sortable"
-import { Avatar } from "@/components/foundations/avatar"
+import { Avatar, AvatarGroup } from "@/components/foundations/avatar"
 import { ContentLayout } from "@/components/layout/content-layout"
 import { ListRow } from "@/components/layout/list"
 import { Card, CardBody, CardFooter } from "@/components/surfaces/card"
@@ -161,7 +161,7 @@ const initialBoard: KanbanColumnData<BoardCard>[] = [
         note: "Give power users a faster path through the app.",
         tag: "Feature",
         variant: "success",
-        assignees: ["Jordan Blake", "Riley Park"],
+        assignees: ["Jordan Blake", "Riley Park", "Sam Rivera", "Avery Chen"],
         due: "Mon",
       },
       {
@@ -218,7 +218,7 @@ const initialBoard: KanbanColumnData<BoardCard>[] = [
         note: "Inputs and buttons now share the same muted surface.",
         tag: "Done",
         variant: "success",
-        assignees: ["Riley Park", "Sam Rivera"],
+        assignees: ["Riley Park", "Sam Rivera", "Jordan Blake", "Avery Chen", "Casey Morgan"],
         due: "Done",
       },
     ],
@@ -226,13 +226,12 @@ const initialBoard: KanbanColumnData<BoardCard>[] = [
 ]
 
 function KanbanAssignees({ card }: { card: BoardCard }) {
-  const label = card.assignees.length === 1 ? "1 assignee" : card.assignees.length + " assignees"
-
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
-      <UserRound className="size-3.5" aria-hidden="true" />
-      {label}
-    </span>
+    <AvatarGroup size="sm" max={3}>
+      {card.assignees.map((name) => {
+        return <Avatar key={name} name={name} />
+      })}
+    </AvatarGroup>
   )
 }
 

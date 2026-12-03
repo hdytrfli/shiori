@@ -37,6 +37,17 @@ const avatarGroup = tv({
     item: "inline-flex rounded-full ring-2 ring-surface",
     overflow: "text-sm font-medium text-ink-muted",
   },
+  variants: {
+    size: {
+      md: {},
+      sm: {
+        stack: "-space-x-2",
+        item: "ring-1",
+        overflow: "text-xs",
+      },
+    },
+  },
+  defaultVariants: { size: "md" },
 })
 
 function initialsFrom(name: string): string {
@@ -103,25 +114,37 @@ export function AvatarBadge({
 export function AvatarGroup({
   children,
   max = 4,
+  size = "md",
   className,
 }: {
   children: React.ReactNode
   max?: number
+  size?: "md" | "sm"
   className?: string
 }) {
   const items = React.Children.toArray(children)
   const visible = items.slice(0, max)
   const overflow = items.length - visible.length
-  const styles = avatarGroup()
+  const styles = avatarGroup({ size })
+  const avatarSize = size === "sm" ? "size-6" : "size-8"
 
   return (
     <div className={styles.root({ class: className })}>
       <div className={styles.stack()}>
-        {visible.map((child, index) => (
-          <span key={index} className={styles.item()}>
-            {child}
-          </span>
-        ))}
+        {visible.map((child, index) => {
+          let item = child
+          if (React.isValidElement(child)) {
+            const element = child as React.ReactElement<{ className?: string }>
+            item = React.cloneElement(element, {
+              className: cn(avatarSize, element.props.className),
+            })
+          }
+          return (
+            <span key={index} className={styles.item()}>
+              {item}
+            </span>
+          )
+        })}
       </div>
       {overflow > 0 && <span className={styles.overflow()}>{countLabel(overflow)}</span>}
     </div>

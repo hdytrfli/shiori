@@ -1,8 +1,10 @@
 import { Building2, CreditCard, Rocket, UserRound } from "lucide-react"
 import * as React from "react"
 
+import { Field } from "@/components/forms/field"
 import { Input } from "@/components/forms/input"
 import { ContentLayout } from "@/components/layout/content-layout"
+import { FormGrid } from "@/components/layout/form-grid"
 import { Stepper, type StepperStep, type StepperTone } from "@/components/navigation/stepper"
 import { Section } from "@/components/surfaces/section"
 import { CatalogGroup, CatalogItem } from "@/pages/components/catalog"
@@ -54,12 +56,14 @@ const collapsibleSteps: StepperStep[] = [
     title: "Profile",
     description: "Who is this workspace for?",
     content: (
-      <div className="space-y-3">
-        <p className="text-xs leading-5 text-ink-muted">
-          Start with the person who will own the workspace.
-        </p>
-        <Input defaultValue="Avery Chen" placeholder="Full name" />
-      </div>
+      <FormGrid columns={1} className="max-w-sm">
+        <Field label="Full name">
+          <Input defaultValue="Avery Chen" placeholder="Full name" />
+        </Field>
+        <Field label="Email" hint="Used for workspace invites.">
+          <Input type="email" defaultValue="avery@example.com" placeholder="Email" />
+        </Field>
+      </FormGrid>
     ),
   },
   {
@@ -67,12 +71,14 @@ const collapsibleSteps: StepperStep[] = [
     title: "Workspace",
     description: "Name the team and choose a default role.",
     content: (
-      <div className="space-y-3">
-        <p className="text-xs leading-5 text-ink-muted">
-          This name appears in the sidebar and in invites.
-        </p>
-        <Input defaultValue="Shiori Studio" placeholder="Workspace name" />
-      </div>
+      <FormGrid columns={1} className="max-w-sm">
+        <Field label="Workspace name" hint="Appears in the sidebar and invites.">
+          <Input defaultValue="Shiori Studio" placeholder="Workspace name" />
+        </Field>
+        <Field label="Workspace URL">
+          <Input defaultValue="shiori-studio" placeholder="workspace-url" />
+        </Field>
+      </FormGrid>
     ),
   },
   {
@@ -80,9 +86,14 @@ const collapsibleSteps: StepperStep[] = [
     title: "Billing",
     description: "Pick a plan and add a payment method.",
     content: (
-      <p className="text-xs leading-5 text-ink-muted">
-        You can change the plan at any time from settings.
-      </p>
+      <FormGrid columns={1} className="max-w-sm">
+        <Field label="Plan" hint="You can change the plan at any time from settings.">
+          <Input defaultValue="Team" placeholder="Plan" />
+        </Field>
+        <Field label="Payment method">
+          <Input defaultValue="Visa ending 4242" placeholder="Payment method" />
+        </Field>
+      </FormGrid>
     ),
   },
   {
@@ -90,9 +101,11 @@ const collapsibleSteps: StepperStep[] = [
     title: "Review",
     description: "Confirm the details and finish.",
     content: (
-      <p className="text-xs leading-5 text-ink-muted">
-        Everything is ready. Finish to open the workspace.
-      </p>
+      <FormGrid columns={1} className="max-w-sm">
+        <Field label="Workspace" hint="Finish to open the workspace.">
+          <Input defaultValue="Shiori Studio" readOnly placeholder="Workspace" />
+        </Field>
+      </FormGrid>
     ),
   },
 ]
@@ -131,7 +144,7 @@ export function StepperTab() {
 
       <Section
         title="Icons"
-        description="Icon indicators use the same 32px footprint as IconTile, with the completed check replacing the icon."
+        description="Icon indicators use a compact 24px footprint, with the completed check replacing the icon."
         splitLayout={false}>
         <Stepper steps={iconSteps} value={icons} onValueChange={setIcons} variant="icon" />
       </Section>
