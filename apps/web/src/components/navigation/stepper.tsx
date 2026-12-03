@@ -6,7 +6,7 @@ import { useStepper } from "@/hooks/use-stepper"
 import { cn } from "@/lib/format"
 
 export type StepperOrientation = "horizontal" | "vertical"
-export type StepperVariant = "number" | "icon"
+export type StepperVariant = "number" | "icon" | "custom"
 export type StepperTone = "accent" | "success" | "warning" | "neutral"
 
 export type StepperStep = {
@@ -14,6 +14,7 @@ export type StepperStep = {
   title: string
   description?: string
   icon?: React.ElementType
+  indicator?: React.ReactNode
   content?: React.ReactNode
   disabled?: boolean
 }
@@ -58,6 +59,8 @@ export function Stepper({
   variant = "number",
   tone = "accent",
   collapsible = false,
+  showRail = true,
+  progress = true,
   label = "Progress",
   className,
 }: {
@@ -69,6 +72,8 @@ export function Stepper({
   variant?: StepperVariant
   tone?: StepperTone
   collapsible?: boolean
+  showRail?: boolean
+  progress?: boolean
   label?: string
   className?: string
 }) {
@@ -93,10 +98,11 @@ export function Stepper({
         {steps.map((step, index) => {
           const status = stepStatus(index, currentIndex)
           const isLast = index === steps.length - 1
-          const isActive = status === "complete" || status === "current"
+          const isActive = progress && (status === "complete" || status === "current")
           const isExpanded = collapsible && stepper.expanded === step.value
           const Icon = step.icon
-          const barClass = status === "complete" ? completeBar[tone] : "bg-line"
+          const customIndicator = variant === "custom" ? step.indicator : undefined
+          const barClass = progress && status === "complete" ? completeBar[tone] : "bg-line"
 
           return (
             <li
@@ -105,18 +111,26 @@ export function Stepper({
                 orientation === "horizontal" ? "flex flex-1 items-start gap-2.5" : "flex gap-2.5",
               )}>
               <div className={cn(orientation === "vertical" && "flex flex-col items-center")}>
-                <span
-                  aria-hidden="true"
-                  className={cn(indicator({ active: isActive }), isActive && activeTone[tone])}>
-                  {status === "complete" ? (
-                    <Check className="size-3.5" aria-hidden="true" />
-                  ) : variant === "icon" && Icon ? (
-                    <Icon className="size-3.5" aria-hidden="true" />
-                  ) : (
-                    index + 1
-                  )}
-                </span>
-                {orientation === "vertical" && !isLast && (
+                {customIndicator ? (
+                  <span
+                    className="flex size-6 shrink-0 items-center justify-center"
+                    aria-hidden="true">
+                    {customIndicator}
+                  </span>
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className={cn(indicator({ active: isActive }), isActive && activeTone[tone])}>
+                    {status === "complete" ? (
+                      <Check className="size-3.5" aria-hidden="true" />
+                    ) : variant === "icon" && Icon ? (
+                      <Icon className="size-3.5" aria-hidden="true" />
+                    ) : (
+                      index + 1
+                    )}
+                  </span>
+                )}
+                {orientation === "vertical" && showRail && !isLast && (
                   <span className={cn("my-1.5 w-px flex-1", barClass)} aria-hidden="true" />
                 )}
               </div>
@@ -133,7 +147,7 @@ export function Stepper({
                   <span
                     className={cn(
                       "text-sm font-medium",
-                      status === "upcoming" ? "text-ink-muted" : "text-ink",
+                      progress && status === "upcoming" ? "text-ink-muted" : "text-ink",
                     )}>
                     {step.title}
                   </span>
@@ -141,16 +155,27 @@ export function Stepper({
                     <span className="mt-0.5 block text-xs text-ink-muted">{step.description}</span>
                   )}
                 </button>
-                {orientation === "vertical" && collapsible && step.content && (
-                  <div className="shiori-stepper-panel" data-open={isExpanded ? "true" : "false"}>
-                    <div className="overflow-hidden">
-                      <div className="pt-3" aria-hidden={!isExpanded} inert={!isExpanded}>
-                        {step.content}
+                {orientation === "vertical" && step.content && (
+                  <React.Fragment>
+                    {collapsible ? (
+                      <div
+                        className="shiori-stepper-panel"
+                        data-open={isExpanded ? "true" : "false"}>
+                        <div className="overflow-hidden">
+                          <div className="pt-3" aria-hidden={!isExpanded} inert={!isExpanded}>
+                            {step.content}
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  </div>
+                    ) : (
+                      <div className="pt-2">{step.content}</div>
+                    )}
+                  </React.Fragment>
                 )}
               </div>
+              {orientation === "horizontal" && showRail && !isLast && (
+                <span className={cn("mx-2.5 mt-3 h-px flex-1", barClass)} aria-hidden="true" />
+              )}
             </li>
           )
         })}

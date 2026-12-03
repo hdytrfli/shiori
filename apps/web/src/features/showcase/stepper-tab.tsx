@@ -1,8 +1,19 @@
-import { Building2, CreditCard, Rocket, UserRound } from "lucide-react"
+import {
+  Building2,
+  CalendarDays,
+  CreditCard,
+  MessageSquare,
+  Rocket,
+  Upload,
+  UserRound,
+} from "lucide-react"
 import * as React from "react"
 
+import { Button } from "@/components/controls/button"
 import { Field } from "@/components/forms/field"
 import { Input } from "@/components/forms/input"
+import { Avatar, AvatarGroup } from "@/components/foundations/avatar"
+import { IconTile } from "@/components/foundations/icon-tile"
 import { ContentLayout } from "@/components/layout/content-layout"
 import { FormGrid } from "@/components/layout/form-grid"
 import { Stepper, type StepperStep, type StepperTone } from "@/components/navigation/stepper"
@@ -48,6 +59,77 @@ const compactSteps: StepperStep[] = [
   { value: "workspace", title: "Workspace" },
   { value: "billing", title: "Billing" },
   { value: "review", title: "Review" },
+]
+
+const timelineSteps: StepperStep[] = [
+  {
+    value: "mention",
+    title: "Esther Howard mentioned you",
+    description: "in #Design · 9:20 AM",
+    indicator: <Avatar name="Esther Howard" className="size-6" />,
+    content: (
+      <div className="border-l-2 border-accent-surface bg-surface py-2 pl-3 text-sm leading-6 text-ink">
+        Ran into an issue with the dashboard loading state — it keeps glitching when switching
+        between tabs. I recorded a quick voice note to tell you what I mean{" "}
+        <span className="font-medium text-accent-surface">@ikjoshua</span>
+      </div>
+    ),
+  },
+  {
+    value: "join",
+    title: "Kamron asked to join Product_Dev",
+    description: "10:49 AM",
+    indicator: <Avatar name="Kamron" className="size-6" />,
+    content: (
+      <div className="flex flex-wrap items-center gap-2">
+        <Button variant="secondary" size="sm">
+          Deny
+        </Button>
+        <Button size="sm">Approve</Button>
+      </div>
+    ),
+  },
+  {
+    value: "events",
+    title: "You have 4 events today",
+    description: "12:29 PM",
+    indicator: <IconTile icon={CalendarDays} className="size-6" />,
+    content: (
+      <div className="flex items-center justify-between gap-3 rounded-lg border border-line bg-surface p-3">
+        <div className="min-w-0">
+          <p className="text-sm font-medium text-ink">Weekly Team Sync</p>
+          <p className="text-xs text-ink-muted">11:00 AM - 10:50 AM</p>
+        </div>
+        <AvatarGroup size="sm" max={3}>
+          <Avatar name="Avery Chen" />
+          <Avatar name="Jordan Blake" />
+          <Avatar name="Riley Park" />
+          <Avatar name="Sam Rivera" />
+        </AvatarGroup>
+      </div>
+    ),
+  },
+  {
+    value: "upload",
+    title: "Arthur Taylor uploaded file_documents.csv",
+    description: "in #Marketing · 1:24 PM",
+    indicator: <IconTile icon={Upload} className="size-6" />,
+    content: <p className="text-xs text-ink-muted">CSV · 3.2 MB</p>,
+  },
+  {
+    value: "comments",
+    title: "2 new comments on project Design Review",
+    description: "3:42 PM",
+    indicator: <IconTile icon={MessageSquare} className="size-6" />,
+    content: (
+      <div className="text-sm leading-6 text-ink-muted">
+        <p>
+          <span className="font-medium text-ink">Theresa Jacobs</span> Got it, thanks for the clip.
+          Looks like the animation loop is not resetting properly.
+        </p>
+      </div>
+    ),
+  },
 ]
 
 const collapsibleSteps: StepperStep[] = [
@@ -123,9 +205,9 @@ export function StepperTab() {
     <ContentLayout>
       <Section
         title="Horizontal"
-        description="Steps move left to right. The current step carries the accent indicator while completed steps keep their check."
+        description="Steps move left to right. No rail is used here so long labels keep their width."
         splitLayout={false}>
-        <Stepper steps={steps} value={horizontal} onValueChange={setHorizontal} />
+        <Stepper steps={steps} value={horizontal} onValueChange={setHorizontal} showRail={false} />
       </Section>
 
       <Section
@@ -143,20 +225,41 @@ export function StepperTab() {
       </Section>
 
       <Section
+        title="Timeline"
+        description="Use the vertical rail as an activity feed with custom avatar or icon indicators, a neutral rail, and free-form content."
+        splitLayout={false}>
+        <div className="max-w-2xl">
+          <Stepper
+            steps={timelineSteps}
+            defaultValue="mention"
+            orientation="vertical"
+            variant="custom"
+            progress={false}
+          />
+        </div>
+      </Section>
+
+      <Section
         title="Icons"
         description="Icon indicators use a compact 24px footprint, with the completed check replacing the icon."
         splitLayout={false}>
-        <Stepper steps={iconSteps} value={icons} onValueChange={setIcons} variant="icon" />
+        <Stepper
+          steps={iconSteps}
+          value={icons}
+          onValueChange={setIcons}
+          variant="icon"
+          showRail={false}
+        />
       </Section>
 
       <Section
         title="Tones"
-        description="Completed and current indicators can use the status tone while upcoming steps stay muted."
+        description="Completed and current indicators can use the status tone while upcoming steps stay muted. Compact rows keep the rail."
         splitLayout={false}>
         <CatalogGroup>
           <CatalogItem
             name="Status tones"
-            excerpt="Accent is the default; success and warning recolor the active indicators.">
+            excerpt="Accent is the default; success and warning recolor the active indicators and the completed rail.">
             <div className="space-y-6">
               {tones.map((tone) => {
                 return (
@@ -197,6 +300,7 @@ export function StepperTab() {
               value={horizontalCollapsible}
               onValueChange={setHorizontalCollapsible}
               collapsible
+              showRail={false}
             />
           </CatalogItem>
         </CatalogGroup>
