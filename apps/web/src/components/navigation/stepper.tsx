@@ -108,7 +108,7 @@ export function Stepper({
             <li
               key={step.value}
               className={cn(
-                orientation === "horizontal" ? "flex flex-1 items-start gap-2.5" : "flex gap-2.5",
+                orientation === "horizontal" ? "flex flex-1 items-start gap-2.5" : "flex gap-3",
               )}>
               <div className={cn(orientation === "vertical" && "flex flex-col items-center")}>
                 {customIndicator ? (
@@ -131,10 +131,10 @@ export function Stepper({
                   </span>
                 )}
                 {orientation === "vertical" && showRail && !isLast && (
-                  <span className={cn("my-1.5 w-px flex-1", barClass)} aria-hidden="true" />
+                  <span className={cn("my-2 w-px flex-1", barClass)} aria-hidden="true" />
                 )}
               </div>
-              <div className={cn("min-w-0", orientation === "horizontal" ? "" : "flex-1 pb-4")}>
+              <div className={cn("min-w-0", orientation === "horizontal" ? "" : "flex-1 pb-6")}>
                 <button
                   type="button"
                   disabled={step.disabled}
