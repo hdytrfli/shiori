@@ -123,7 +123,7 @@ export function StepperTab() {
     <ContentLayout>
       <Section
         title="Horizontal"
-        description="Steps move left to right. The current step carries the accent indicator and its completed connectors fill in behind it."
+        description="Steps move left to right. The current step carries the accent indicator while completed steps keep their check."
         splitLayout={false}>
         <Stepper steps={steps} value={horizontal} onValueChange={setHorizontal} />
       </Section>
@@ -156,7 +156,7 @@ export function StepperTab() {
         <CatalogGroup>
           <CatalogItem
             name="Status tones"
-            excerpt="Accent is the default; success and warning recolor the active indicators and completed connectors.">
+            excerpt="Accent is the default; success and warning recolor the active indicators.">
             <div className="space-y-6">
               {tones.map((tone) => {
                 return (

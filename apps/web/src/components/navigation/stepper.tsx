@@ -151,9 +151,6 @@ export function Stepper({
                   </div>
                 )}
               </div>
-              {orientation === "horizontal" && !isLast && (
-                <span className={cn("mx-2.5 mt-3 h-px flex-1", barClass)} aria-hidden="true" />
-              )}
             </li>
           )
         })}
