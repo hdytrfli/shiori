@@ -57,6 +57,7 @@ export function Switch({
       type="button"
       role="switch"
       aria-checked={checked}
+      inert={readOnly ? true : undefined}
       aria-readonly={readOnly ? true : undefined}
       disabled={disabled}
       onClick={() => {

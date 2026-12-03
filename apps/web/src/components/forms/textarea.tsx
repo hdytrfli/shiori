@@ -19,7 +19,14 @@ const textareaStyles = tv({
 
 type TextareaProps = React.ComponentProps<"textarea"> & VariantProps<typeof textareaStyles>
 
-export function Textarea({ className, hasError, rows = 4, ref, ...props }: TextareaProps) {
+export function Textarea({
+  className,
+  hasError,
+  rows = 4,
+  ref,
+  readOnly,
+  ...props
+}: TextareaProps) {
   const fieldState = useFieldState()
   const invalid = hasError ?? fieldState?.invalid ?? false
   const describedBy = props["aria-describedby"] ?? fieldState?.errorId
@@ -32,6 +39,8 @@ export function Textarea({ className, hasError, rows = 4, ref, ...props }: Texta
     <textarea
       ref={ref}
       rows={rows}
+      readOnly={readOnly}
+      inert={readOnly ? true : undefined}
       className={cn(style, className)}
       {...props}
       aria-invalid={ariaInvalid}

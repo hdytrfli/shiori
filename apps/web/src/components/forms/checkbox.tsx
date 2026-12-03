@@ -35,6 +35,7 @@ function Checkbox({
       ref={forwardedRef}
       {...props}
       checked={checked}
+      inert={readOnly ? true : undefined}
       aria-readonly={readOnly ? true : undefined}
       onCheckedChange={readOnly ? undefined : onCheckedChange}
       className={checkboxStyles({

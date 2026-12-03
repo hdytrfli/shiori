@@ -85,6 +85,7 @@ export function OptionCard({
   return (
     <div
       aria-readonly={readOnly ? true : undefined}
+      inert={readOnly ? true : undefined}
       className={styles}
       onClick={(event) => {
         event.stopPropagation()

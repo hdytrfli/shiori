@@ -90,6 +90,7 @@ export function Slider({
       <Tooltip open={showValue}>
         <div
           className={root}
+          inert={readOnly ? true : undefined}
           onPointerLeave={() => {
             setHoverRatio(null)
           }}>

@@ -83,7 +83,7 @@ export function Input({
   }
 
   return (
-    <div className={cn("relative w-full", className)}>
+    <div className={cn("relative w-full", className)} inert={readOnly ? true : undefined}>
       <input
         ref={setRef}
         type={type}

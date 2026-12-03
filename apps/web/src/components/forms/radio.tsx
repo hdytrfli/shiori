@@ -35,6 +35,7 @@ export function RadioGroup({
   return (
     <RadioGroupPrimitives.Root
       className={className}
+      inert={readOnly ? true : undefined}
       aria-invalid={fieldState?.invalid ? true : undefined}
       aria-describedby={fieldState?.errorId}
       aria-readonly={readOnly ? true : undefined}
@@ -53,6 +54,7 @@ export function RadioItem({
   return (
     <RadioGroupPrimitives.Item
       ref={ref}
+      inert={readOnly ? true : undefined}
       aria-readonly={readOnly ? true : undefined}
       className={radioItemStyles({
         readOnly: readOnly && !props.disabled,
