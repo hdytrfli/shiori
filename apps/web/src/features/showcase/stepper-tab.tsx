@@ -14,11 +14,11 @@ import {
 import * as React from "react"
 
 import { Button } from "@/components/controls/button"
-import { Badge } from "@/components/display/badge"
 import { Field } from "@/components/forms/field"
 import { Input } from "@/components/forms/input"
 import { Avatar, AvatarGroup } from "@/components/foundations/avatar"
 import { Heading } from "@/components/foundations/heading"
+import { TextLink } from "@/components/foundations/text-link"
 import { ContentLayout } from "@/components/layout/content-layout"
 import { FormGrid } from "@/components/layout/form-grid"
 import { Stepper, type StepperStep, type StepperTone } from "@/components/navigation/stepper"
@@ -82,16 +82,15 @@ function TimelineIcon({ icon: Icon, className }: { icon: React.ElementType; clas
 const timelineSteps: StepperStep[] = [
   {
     value: "mention",
-    title: "Esther Howard mentioned you",
-    meta: "9:20 AM",
-    description: (
-      <Badge variant="neutral" type="dot">
-        Design
-      </Badge>
+    title: (
+      <>
+        Esther Howard mentioned you in <TextLink href="#">Design</TextLink>
+      </>
     ),
+    meta: "9:20 AM",
     indicator: <Avatar name="Esther Howard" className="size-6" />,
     content: (
-      <div className="border-l-2 border-accent-surface bg-surface py-2 pl-3 text-sm leading-6 text-ink">
+      <div className="rounded-md bg-surface-muted px-3 py-2 text-sm leading-6 text-ink">
         Ran into an issue with the dashboard loading state — it keeps glitching when switching
         between tabs. I recorded a quick voice note to tell you what I mean{" "}
         <span className="font-medium text-accent-surface">@ikjoshua</span>
@@ -100,7 +99,11 @@ const timelineSteps: StepperStep[] = [
   },
   {
     value: "join",
-    title: "Kamron asked to join Product_Dev",
+    title: (
+      <>
+        Kamron asked to join <TextLink href="#">Product Development</TextLink>
+      </>
+    ),
     meta: "10:49 AM",
     indicator: <Avatar name="Kamron" className="size-6" />,
     content: (
@@ -140,19 +143,22 @@ const timelineSteps: StepperStep[] = [
   },
   {
     value: "upload",
-    title: "Arthur Taylor uploaded file_documents.csv",
-    meta: "1:24 PM",
-    description: (
-      <Badge variant="neutral" type="dot">
-        Marketing
-      </Badge>
+    title: (
+      <>
+        Arthur Taylor uploaded file_documents.csv in <TextLink href="#">Marketing</TextLink>
+      </>
     ),
+    meta: "1:24 PM",
     indicator: <TimelineIcon icon={Upload} />,
     content: <p className="text-xs text-ink-muted">CSV · 3.2 MB</p>,
   },
   {
     value: "comments",
-    title: "2 new comments on project Design Review",
+    title: (
+      <>
+        2 new comments on project <TextLink href="#">Design Review</TextLink>
+      </>
+    ),
     meta: "3:42 PM",
     indicator: <TimelineIcon icon={MessageSquare} />,
     content: (
@@ -166,112 +172,101 @@ const timelineSteps: StepperStep[] = [
   },
 ]
 
-type AuditChange = {
+type Change = {
   field: string
-  before: string
-  after: string
+  before?: string
+  after?: string
 }
 
-const projectChanges: AuditChange[] = [
+function ChangeList({ changes }: { changes: Change[] }) {
+  return (
+    <div className="max-h-60 overflow-y-auto text-xs">
+      <div className="grid grid-cols-3 gap-x-3 gap-y-1">
+        <span className="font-medium text-ink">Property</span>
+        <span className="font-medium text-ink">Before</span>
+        <span className="font-medium text-ink">After</span>
+        {changes.map((change) => {
+          return (
+            <React.Fragment key={change.field}>
+              <span className="min-w-0 wrap-anywhere text-ink-muted">{change.field}</span>
+              <span className="min-w-0 wrap-anywhere text-ink-muted">{change.before}</span>
+              <span className="min-w-0 font-medium wrap-anywhere text-ink">{change.after}</span>
+            </React.Fragment>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+const projectChanges: Change[] = [
   { field: "Name", before: "Project Atlas", after: "Project Atlas v2" },
   { field: "Status", before: "Draft", after: "Active" },
   { field: "Owner", before: "Jordan Blake", after: "Avery Chen" },
   { field: "Visibility", before: "Private", after: "Workspace" },
-  { field: "Tags", before: "internal", after: "product, priority" },
+  { field: "Tags", before: "Internal", after: "Product, Priority" },
 ]
 
-function AuditDiff({ changes }: { changes: AuditChange[] }) {
-  return (
-    <div className="overflow-hidden rounded-lg border border-line">
-      <dl className="max-h-48 divide-y divide-line overflow-y-auto">
-        {changes.map((change) => {
-          return (
-            <div
-              key={change.field}
-              className="grid gap-1 px-3 py-2 text-xs sm:grid-cols-3 sm:gap-3">
-              <dt className="text-ink-muted">{change.field}</dt>
-              <dd className="space-y-0.5 sm:col-span-2">
-                <span className="block text-ink-muted line-through">{change.before}</span>
-                <span className="block font-medium text-ink">{change.after}</span>
-              </dd>
-            </div>
-          )
-        })}
-      </dl>
-    </div>
-  )
+const createdFields: Change[] = [
+  { field: "Source", after: "Template" },
+  { field: "Visibility", after: "Workspace" },
+]
+
+const permissionChanges: Change[] = [{ field: "Sam Rivera", before: "Viewer", after: "Editor" }]
+
+function StepLink({ children }: { children: React.ReactNode }) {
+  return <span className="font-medium text-accent-surface">{children}</span>
 }
 
 const auditSteps: StepperStep[] = [
   {
     value: "updated",
-    title: 'Updated "Project Atlas"',
+    title: (
+      <>
+        Updated <StepLink>Project Atlas</StepLink>
+      </>
+    ),
     meta: "2 minutes ago",
     description: "Avery Chen",
     indicator: <TimelineIcon icon={Pencil} />,
-    content: (
-      <div className="space-y-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="neutral">Updated</Badge>
-          <span className="text-xs text-ink-muted">{projectChanges.length} fields changed</span>
-          <span className="text-xs text-ink-muted">projects/atlas</span>
-        </div>
-        <AuditDiff changes={projectChanges} />
-      </div>
-    ),
+    content: <ChangeList changes={projectChanges} />,
   },
   {
     value: "created",
-    title: 'Created "Design Review"',
+    title: (
+      <>
+        Created <StepLink>Design Review</StepLink>
+      </>
+    ),
     meta: "1 hour ago",
     description: "Jordan Blake",
     indicator: <TimelineIcon icon={Plus} />,
-    content: (
-      <div className="space-y-2">
-        <Badge variant="neutral">Created</Badge>
-        <dl className="divide-y divide-line text-xs">
-          <div className="flex items-center justify-between gap-3 py-2">
-            <dt className="text-ink-muted">Source</dt>
-            <dd className="text-ink">Template</dd>
-          </div>
-          <div className="flex items-center justify-between gap-3 py-2">
-            <dt className="text-ink-muted">Visibility</dt>
-            <dd className="text-ink">Workspace</dd>
-          </div>
-        </dl>
-      </div>
-    ),
+    content: <ChangeList changes={createdFields} />,
   },
   {
     value: "permission",
-    title: 'Changed access for "Billing"',
+    title: (
+      <>
+        Changed access for <StepLink>Billing</StepLink>
+      </>
+    ),
     meta: "Yesterday",
     description: "Riley Park",
     indicator: <TimelineIcon icon={ShieldCheck} />,
-    content: (
-      <div className="space-y-2">
-        <Badge variant="neutral">Access changed</Badge>
-        <p className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-          <span className="text-ink">Sam Rivera</span>
-          <span>moved from</span>
-          <span className="line-through">Viewer</span>
-          <span>→</span>
-          <span className="font-medium text-ink">Editor</span>
-        </p>
-      </div>
-    ),
+    content: <ChangeList changes={permissionChanges} />,
   },
   {
     value: "deleted",
-    title: 'Deleted "Archive 2025"',
+    title: (
+      <>
+        Deleted <StepLink>Archive 2025</StepLink>
+      </>
+    ),
     meta: "3 days ago",
     description: "Sam Rivera",
     indicator: <TimelineIcon icon={Trash2} />,
     content: (
-      <div className="space-y-2">
-        <Badge variant="neutral">Deleted</Badge>
-        <p className="text-xs text-ink-muted">12 records were removed. Restorable for 30 days.</p>
-      </div>
+      <p className="text-xs text-ink-muted">12 records were removed. Restorable for 30 days.</p>
     ),
   },
 ]
@@ -386,6 +381,7 @@ export function StepperTab() {
                 orientation="vertical"
                 variant="custom"
                 progress={false}
+                readOnly
               />
             </div>
           </div>

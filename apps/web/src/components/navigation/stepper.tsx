@@ -11,7 +11,7 @@ export type StepperTone = "accent" | "success" | "warning" | "neutral"
 
 export type StepperStep = {
   value: string
-  title: string
+  title: React.ReactNode
   meta?: React.ReactNode
   description?: React.ReactNode
   icon?: React.ElementType
@@ -62,6 +62,7 @@ export function Stepper({
   collapsible = false,
   showRail = true,
   progress = true,
+  readOnly = false,
   label = "Progress",
   className,
 }: {
@@ -75,6 +76,7 @@ export function Stepper({
   collapsible?: boolean
   showRail?: boolean
   progress?: boolean
+  readOnly?: boolean
   label?: string
   className?: string
 }) {
@@ -104,6 +106,23 @@ export function Stepper({
           const Icon = step.icon
           const customIndicator = variant === "custom" ? step.indicator : undefined
           const barClass = progress && status === "complete" ? completeBar[tone] : "bg-line"
+          const header = (
+            <React.Fragment>
+              <span className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                <span
+                  className={cn(
+                    "text-sm font-medium",
+                    progress && status === "upcoming" ? "text-ink-muted" : "text-ink",
+                  )}>
+                  {step.title}
+                </span>
+                {step.meta && <span className="shrink-0 text-xs text-ink-muted">{step.meta}</span>}
+              </span>
+              {step.description && (
+                <span className="mt-0.5 block text-xs text-ink-muted">{step.description}</span>
+              )}
+            </React.Fragment>
+          )
 
           return (
             <li
@@ -136,31 +155,21 @@ export function Stepper({
                 )}
               </div>
               <div className={cn("min-w-0", orientation === "horizontal" ? "" : "flex-1 pb-6")}>
-                <button
-                  type="button"
-                  disabled={step.disabled}
-                  aria-current={status === "current" ? "step" : undefined}
-                  aria-expanded={collapsible && step.content ? isExpanded : undefined}
-                  onClick={() => {
-                    stepper.select(step.value)
-                  }}
-                  className="block w-full text-left disabled:cursor-not-allowed disabled:opacity-60">
-                  <span className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                    <span
-                      className={cn(
-                        "text-sm font-medium",
-                        progress && status === "upcoming" ? "text-ink-muted" : "text-ink",
-                      )}>
-                      {step.title}
-                    </span>
-                    {step.meta && (
-                      <span className="shrink-0 text-xs text-ink-muted">{step.meta}</span>
-                    )}
-                  </span>
-                  {step.description && (
-                    <span className="mt-0.5 block text-xs text-ink-muted">{step.description}</span>
-                  )}
-                </button>
+                {readOnly ? (
+                  <div className="block w-full text-left">{header}</div>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={step.disabled}
+                    aria-current={status === "current" ? "step" : undefined}
+                    aria-expanded={collapsible && step.content ? isExpanded : undefined}
+                    onClick={() => {
+                      stepper.select(step.value)
+                    }}
+                    className="block w-full text-left disabled:cursor-not-allowed disabled:opacity-60">
+                    {header}
+                  </button>
+                )}
                 {orientation === "vertical" && step.content && (
                   <React.Fragment>
                     {collapsible ? (
