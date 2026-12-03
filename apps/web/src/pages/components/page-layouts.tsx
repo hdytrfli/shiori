@@ -15,22 +15,46 @@ import { InfoList, InfoListItem } from "@/components/layout/info-list"
 import { List, ListItem } from "@/components/layout/list"
 import { Card, CardBody, CardFooter } from "@/components/surfaces/card"
 import { Section } from "@/components/surfaces/section"
+import { useSet } from "@/hooks/use-set"
 import { cn } from "@/lib/format"
 import { CatalogGroup, CatalogItem } from "@/pages/components/catalog"
 
-function FaqItem({ question, answer }: { question: string; answer: string }) {
-  const [open, setOpen] = React.useState(false)
+const faqItems = [
+  {
+    value: "invite",
+    question: "How do I invite a teammate?",
+    answer: "Open Settings, choose Members, and send an invite with the role they need.",
+  },
+  {
+    value: "url",
+    question: "Can I change the workspace URL?",
+    answer: "Yes. The URL is editable from Workspace settings until the workspace is published.",
+  },
+  {
+    value: "leave",
+    question: "What happens when a member leaves?",
+    answer:
+      "Their access is removed immediately, while the records they created stay in the workspace.",
+  },
+]
 
+function FaqItem({
+  question,
+  answer,
+  open,
+  onToggle,
+}: {
+  question: string
+  answer: string
+  open: boolean
+  onToggle: () => void
+}) {
   return (
     <div>
       <button
         type="button"
         aria-expanded={open}
-        onClick={() => {
-          setOpen((current) => {
-            return !current
-          })
-        }}
+        onClick={onToggle}
         className="flex w-full items-center justify-between gap-4 py-3 text-left">
         <span className="text-sm font-medium text-ink">{question}</span>
         <ChevronDown
@@ -48,21 +72,48 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
   )
 }
 
-function CollapsibleDemo() {
+function FaqSingle() {
+  const [openValue, setOpenValue] = React.useState<string | null>("invite")
+
   return (
     <div className="w-full divide-y divide-line">
-      <FaqItem
-        question="How do I invite a teammate?"
-        answer="Open Settings, choose Members, and send an invite with the role they need."
-      />
-      <FaqItem
-        question="Can I change the workspace URL?"
-        answer="Yes. The URL is editable from Workspace settings until the workspace is published."
-      />
-      <FaqItem
-        question="What happens when a member leaves?"
-        answer="Their access is removed immediately, while the records they created stay in the workspace."
-      />
+      {faqItems.map((item) => {
+        return (
+          <FaqItem
+            key={item.value}
+            question={item.question}
+            answer={item.answer}
+            open={openValue === item.value}
+            onToggle={() => {
+              setOpenValue((current) => {
+                return current === item.value ? null : item.value
+              })
+            }}
+          />
+        )
+      })}
+    </div>
+  )
+}
+
+function FaqMulti() {
+  const openItems = useSet<string>(["invite"])
+
+  return (
+    <div className="w-full divide-y divide-line">
+      {faqItems.map((item) => {
+        return (
+          <FaqItem
+            key={item.value}
+            question={item.question}
+            answer={item.answer}
+            open={openItems.has(item.value)}
+            onToggle={() => {
+              openItems.toggle(item.value)
+            }}
+          />
+        )
+      })}
     </div>
   )
 }
@@ -277,10 +328,11 @@ export function PageLayoutsPage() {
         title="Collapsible"
         description="A controlled disclosure that animates its height and keeps closed content out of the tab order.">
         <CatalogGroup>
-          <CatalogItem
-            name="FAQ"
-            excerpt="Questions expand in place without a button shell or card.">
-            <CollapsibleDemo />
+          <CatalogItem name="Single expand" excerpt="Opening one answer closes the others.">
+            <FaqSingle />
+          </CatalogItem>
+          <CatalogItem name="Multiple expand" excerpt="Each answer opens independently.">
+            <FaqMulti />
           </CatalogItem>
         </CatalogGroup>
       </Section>
