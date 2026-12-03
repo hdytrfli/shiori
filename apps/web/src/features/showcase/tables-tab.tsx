@@ -1,7 +1,5 @@
-import { MoreHorizontal } from "lucide-react"
 import * as React from "react"
 
-import { Button } from "@/components/controls/button"
 import { Badge } from "@/components/display/badge"
 import { Heading } from "@/components/foundations/heading"
 import { TextLink } from "@/components/foundations/text-link"
@@ -41,13 +39,7 @@ const sampleRows = [
   },
 ]
 
-function TableSample({
-  size = "default",
-  actions = false,
-}: {
-  size?: TableSize
-  actions?: boolean
-}) {
+function TableSample({ size = "default" }: { size?: TableSize }) {
   return (
     <Table size={size}>
       <TableHead>
@@ -55,11 +47,6 @@ function TableSample({
           <TableHeaderCell>Name</TableHeaderCell>
           <TableHeaderCell>Owner</TableHeaderCell>
           <TableHeaderCell>Status</TableHeaderCell>
-          {actions && (
-            <TableHeaderCell size="icon">
-              <span className="sr-only">Actions</span>
-            </TableHeaderCell>
-          )}
         </TableRow>
       </TableHead>
       <TableBody>
@@ -72,13 +59,6 @@ function TableSample({
                 {row.status}
               </Badge>
             </TableCell>
-            {actions && (
-              <TableCell size="icon">
-                <Button variant="ghost" shape="icon" size="sm" tooltip={"Actions for " + row.name}>
-                  <MoreHorizontal />
-                </Button>
-              </TableCell>
-            )}
           </TableRow>
         ))}
       </TableBody>
@@ -92,7 +72,7 @@ export function TablesTab() {
       <ContentLayout>
         <Section
           title="Table sizes"
-          description="Default rows are 48px tall and small rows are 40px. Icon cells stay square at 40×40 so action columns never shift."
+          description="Default rows are 48px tall and small rows are 40px. Both sizes share the same cell padding so columns line up."
           splitLayout={false}>
           <div className="space-y-8">
             <div>
@@ -106,10 +86,6 @@ export function TablesTab() {
                 excerpt="40px rows for dense views and long lists."
               />
               <TableSample size="small" />
-            </div>
-            <div>
-              <Heading size="sub" title="Icon" excerpt="40×40 action cells that stay square." />
-              <TableSample actions />
             </div>
           </div>
         </Section>

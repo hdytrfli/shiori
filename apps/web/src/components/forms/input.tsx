@@ -10,7 +10,7 @@ const hasErrorInput = "border-rose-600"
 const inputStyles = tv({
   base: cn(
     "shiori-field shiori-readonly",
-    "disabled:border-line disabled:bg-surface-muted disabled:text-ink-muted",
+    "disabled:border-transparent disabled:bg-surface-muted disabled:text-ink-muted",
     "relative block h-10 w-full min-w-0 appearance-none truncate transition",
     "file:-my-2 file:-ml-3 file:cursor-pointer file:rounded-l-md file:rounded-r-none",
     "file:border-0",

@@ -200,6 +200,8 @@ html.theme-switching *::after {
   align-items: stretch;
 }
 
+/* Each control keeps its own border. Joining only removes the inner radii and
+   collapses the shared edge, so a focused field still paints its own border. */
 .shiori-group > *,
 .shiori-group > * input,
 .shiori-group > * textarea,
@@ -227,10 +229,18 @@ html.theme-switching *::after {
   border-bottom-right-radius: var(--radius-md);
 }
 
+.shiori-group > *:hover,
 .shiori-group > *:focus,
 .shiori-group > *:focus-within {
   position: relative;
   z-index: 1;
+}
+
+.shiori-group[data-invalid] > *,
+.shiori-group[data-invalid] > * input,
+.shiori-group[data-invalid] > * textarea,
+.shiori-group[data-invalid] > * button {
+  border-color: var(--color-rose-600);
 }
 
 .shiori-tree-group {

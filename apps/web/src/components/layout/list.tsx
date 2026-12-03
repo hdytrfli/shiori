@@ -24,6 +24,15 @@ const list = tv({
   defaultVariants: { divided: false, interactive: false },
 })
 
+export type ListRowProps = {
+  leading?: React.ReactNode
+  title: React.ReactNode
+  description?: React.ReactNode
+  trailing?: React.ReactNode
+  onClick?: () => void
+  className?: string
+}
+
 export function List({
   divided = false,
   className,
@@ -42,21 +51,14 @@ export function List({
   )
 }
 
-export function ListItem({
+export function ListRow({
   leading,
   title,
   description,
   trailing,
   onClick,
   className,
-}: {
-  leading?: React.ReactNode
-  title: React.ReactNode
-  description?: React.ReactNode
-  trailing?: React.ReactNode
-  onClick?: () => void
-  className?: string
-}) {
+}: ListRowProps) {
   const styles = list({ interactive: Boolean(onClick) })
   const content = (
     <React.Fragment>
@@ -74,15 +76,35 @@ export function ListItem({
     </React.Fragment>
   )
 
+  if (onClick) {
+    return (
+      <button type="button" onClick={onClick} className={styles.item({ class: className })}>
+        {row}
+      </button>
+    )
+  }
+
+  return <div className={styles.item({ class: className })}>{row}</div>
+}
+
+export function ListItem({
+  leading,
+  title,
+  description,
+  trailing,
+  onClick,
+  className,
+}: ListRowProps) {
   return (
     <li>
-      {onClick ? (
-        <button type="button" onClick={onClick} className={styles.item({ class: className })}>
-          {row}
-        </button>
-      ) : (
-        <div className={styles.item({ class: className })}>{row}</div>
-      )}
+      <ListRow
+        leading={leading}
+        title={title}
+        description={description}
+        trailing={trailing}
+        onClick={onClick}
+        className={className}
+      />
     </li>
   )
 }

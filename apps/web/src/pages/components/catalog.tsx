@@ -4,12 +4,14 @@ export const catalogTabs = [
   { id: "foundations", label: "Foundations" },
   { id: "controls", label: "Controls" },
   { id: "forms", label: "Forms" },
+  { id: "groups", label: "Groups" },
   { id: "display", label: "Display" },
   { id: "navigation", label: "Navigation" },
   { id: "charts", label: "Charts" },
   { id: "surfaces", label: "Surfaces" },
   { id: "overlays", label: "Overlays" },
   { id: "tables", label: "Tables" },
+  { id: "drag-and-drop", label: "Drag & drop" },
   { id: "layout", label: "Layout" },
 ] as const
 

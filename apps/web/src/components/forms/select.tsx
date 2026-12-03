@@ -322,6 +322,9 @@ export function SelectOption({
       type="button"
       role="option"
       aria-selected={selected}
+      onClick={() => {
+        select.select(value)
+      }}
       className={cn("shiori-menu-option", className)}>
       {icon}
       <span className="truncate">{children}</span>

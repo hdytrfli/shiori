@@ -1,8 +1,7 @@
-import { ChevronLeft, ChevronRight, MoreHorizontal, Plus } from "lucide-react"
+import { MoreHorizontal, Plus } from "lucide-react"
 import * as React from "react"
 
 import { Button } from "@/components/controls/button"
-import { GroupWrapper } from "@/components/controls/group-wrapper"
 import { Rating, RatingInput } from "@/components/controls/rating"
 import { ContentLayout } from "@/components/layout/content-layout"
 import { Section } from "@/components/surfaces/section"
@@ -52,33 +51,6 @@ export function ControlsPage() {
               <Button>Default size</Button>
               <Button size="sm">Small size</Button>
               <Button size="xs">Extra small</Button>
-            </div>
-          </CatalogItem>
-          <CatalogItem
-            name="Button group"
-            excerpt="Combine regular or icon buttons into one segmented control; both share the same height.">
-            <div className="flex flex-wrap items-center gap-3">
-              <GroupWrapper>
-                <Button variant="secondary">Day</Button>
-                <Button variant="secondary">Week</Button>
-                <Button variant="secondary">Month</Button>
-              </GroupWrapper>
-              <GroupWrapper>
-                <Button
-                  variant="secondary"
-                  shape="icon"
-                  tooltip="Previous month"
-                  aria-label="Previous month">
-                  <ChevronLeft />
-                </Button>
-                <Button
-                  variant="secondary"
-                  shape="icon"
-                  tooltip="Next month"
-                  aria-label="Next month">
-                  <ChevronRight />
-                </Button>
-              </GroupWrapper>
             </div>
           </CatalogItem>
           <CatalogItem

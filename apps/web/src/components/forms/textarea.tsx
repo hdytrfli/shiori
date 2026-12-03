@@ -7,7 +7,7 @@ import { cn } from "@/lib/format"
 const textareaStyles = tv({
   base: cn(
     "shiori-field shiori-readonly",
-    "disabled:border-line disabled:bg-surface-muted disabled:text-ink-muted",
+    "disabled:border-transparent disabled:bg-surface-muted disabled:text-ink-muted",
     "relative col-span-full block w-full min-w-0 resize-none transition",
   ),
   variants: {

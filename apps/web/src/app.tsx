@@ -16,8 +16,10 @@ import { BooksPage } from "@/pages/books"
 import { ChartsPage } from "@/pages/components/charts"
 import { ControlsPage } from "@/pages/components/controls"
 import { DisplayPage } from "@/pages/components/display"
+import { DragAndDropPage } from "@/pages/components/drag-and-drop"
 import { FormsPage } from "@/pages/components/forms"
 import { FoundationsPage } from "@/pages/components/foundations"
+import { GroupsPage } from "@/pages/components/groups"
 import { ComponentsLayout } from "@/pages/components/layout"
 import { NavigationPage } from "@/pages/components/navigation"
 import { OverlaysPage } from "@/pages/components/overlays"
@@ -49,6 +51,7 @@ export default function App() {
                     <Routes>
                       <Route path="/login" element={<LoginPage />} />
                       <Route path="/register" element={<RegisterPage />} />
+                      <Route path="/dnd-debug" element={<DragAndDropPage />} />
                       <Route
                         element={
                           <RequireAuth>
@@ -62,12 +65,14 @@ export default function App() {
                           <Route path="foundations" element={<FoundationsPage />} />
                           <Route path="controls" element={<ControlsPage />} />
                           <Route path="forms" element={<FormsPage />} />
+                          <Route path="groups" element={<GroupsPage />} />
                           <Route path="display" element={<DisplayPage />} />
                           <Route path="navigation" element={<NavigationPage />} />
                           <Route path="charts" element={<ChartsPage />} />
                           <Route path="surfaces" element={<SurfacesPage />} />
                           <Route path="overlays" element={<OverlaysPage />} />
                           <Route path="tables" element={<TablesPage />} />
+                          <Route path="drag-and-drop" element={<DragAndDropPage />} />
                           <Route path="layout" element={<PageLayoutsPage />} />
                         </Route>
                         <Route path="layout-demos/split" element={<SplitSectionsDemoPage />} />

@@ -10,7 +10,7 @@ const checkboxStyles = tv({
     "border border-line bg-surface text-accent-ink",
     "transition duration-100 ease-in-out enabled:cursor-pointer",
     "selected:border-accent-surface selected:bg-accent-surface",
-    "data-disabled:border-line data-disabled:bg-surface-muted data-disabled:text-ink-muted",
+    "data-disabled:border-transparent data-disabled:bg-surface-muted data-disabled:text-ink-muted",
   ),
   variants: {
     readOnly: {

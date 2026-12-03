@@ -17,9 +17,9 @@ const avatarBadge = tv({
   },
   variants: {
     status: {
-      online: { dot: "bg-emerald-500" },
-      away: { dot: "bg-amber-500" },
       busy: { dot: "bg-rose-600" },
+      away: { dot: "bg-amber-500" },
+      online: { dot: "bg-emerald-500" },
       offline: { dot: "bg-ink-muted" },
     },
   },

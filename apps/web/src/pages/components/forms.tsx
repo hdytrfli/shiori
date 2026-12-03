@@ -1,8 +1,6 @@
 import { Bolt, BookOpen, Copy, Users } from "lucide-react"
 import * as React from "react"
 
-import { Button } from "@/components/controls/button"
-import { GroupWrapper } from "@/components/controls/group-wrapper"
 import { Checkbox } from "@/components/forms/checkbox"
 import { Combobox, MultiCombobox } from "@/components/forms/combobox"
 import { DropdownSelect } from "@/components/forms/dropdown-select"
@@ -266,29 +264,6 @@ export function FormsPage() {
                     required
                   />
                 </PreviewField>
-              </CatalogItem>
-              <CatalogItem
-                name="Input group"
-                excerpt="A field and its action share one border and one set of end radii.">
-                <div className="space-y-2">
-                  <GroupWrapper className="w-full" invalid={formState === "error"}>
-                    <Input
-                      key={contentState}
-                      className="min-w-0 flex-1"
-                      hasError={formState === "error"}
-                      readOnly={formState === "readonly"}
-                      disabled={formState === "disabled"}
-                      defaultValue={contentState === "filled" ? "Project Atlas" : undefined}
-                      placeholder="Search records"
-                    />
-                    {formState !== "readonly" && (
-                      <Button variant="secondary" disabled={formState === "disabled"}>
-                        Search
-                      </Button>
-                    )}
-                  </GroupWrapper>
-                  <PreviewError>Enter a search term.</PreviewError>
-                </div>
               </CatalogItem>
               <CatalogItem
                 name="Field with icons"

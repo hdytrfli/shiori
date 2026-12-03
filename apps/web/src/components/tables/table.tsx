@@ -2,14 +2,13 @@ import * as React from "react"
 
 import { cn } from "@/lib/format"
 
-export type TableSize = "default" | "small" | "icon"
+export type TableSize = "default" | "small"
 
 const TableSizeContext = React.createContext<TableSize>("default")
 
 const cellSize: Record<TableSize, string> = {
   default: "h-12 px-4 py-2",
   small: "h-10 px-4 py-2 text-xs",
-  icon: "size-10 min-w-10 p-1 text-center",
 }
 
 export function Table({

@@ -400,7 +400,6 @@ export function OverlaysPage() {
                 {longMenuItems.map((item) => {
                   return <DropdownMenuItem key={item}>{item}</DropdownMenuItem>
                 })}
-                <DropdownMenuSeparator />
               </DropdownMenuContent>
             </DropdownMenu>
           </CatalogItem>

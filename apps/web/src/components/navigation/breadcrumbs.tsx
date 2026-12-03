@@ -8,7 +8,6 @@ import {
   DropdownMenuFooter,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/overlays/dropdown"
 import { cn } from "@/lib/format"
@@ -103,13 +102,12 @@ export function Breadcrumbs({
                         </DropdownMenuItem>
                       )
                     })}
-                    <DropdownMenuSeparator />
                   </DropdownMenuContent>
                 </DropdownMenu>
               ) : isCurrent ? (
                 <span
                   aria-current="page"
-                  className="flex min-w-0 items-center font-medium text-ink">
+                  className="flex min-w-0 items-center font-medium text-accent-surface">
                   <BreadcrumbContent item={item} />
                 </span>
               ) : item.href ? (
