@@ -3,6 +3,7 @@ import {
   Bell,
   Check,
   Copy,
+  FolderInput,
   Info,
   OctagonAlert,
   Pencil,
@@ -58,6 +59,9 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
+  DropdownMenuSubMenu,
+  DropdownMenuSubMenuContent,
+  DropdownMenuSubMenuTrigger,
   DropdownMenuTrigger,
 } from "@/components/overlays/dropdown"
 import { HoverPopover } from "@/components/overlays/hover-popover"
@@ -379,6 +383,37 @@ export function OverlaysPage() {
                     Pending
                   </DropdownMenuRadioItem>
                 </DropdownMenuRadioGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem icon={<Trash2 />} tone="danger">
+                  Delete record
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </CatalogItem>
+          <CatalogItem
+            name="Submenu"
+            excerpt="Nested actions open beside the parent item and keep the menu open.">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="secondary">Open submenu</Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="start"
+                footer={<DropdownMenuFooter>Actions apply to the selected row</DropdownMenuFooter>}>
+                <DropdownMenuItem icon={<Pencil />}>Edit record</DropdownMenuItem>
+                <DropdownMenuSubMenu>
+                  <DropdownMenuSubMenuTrigger>
+                    <span className="flex size-4 shrink-0 items-center text-ink-muted">
+                      <FolderInput aria-hidden="true" />
+                    </span>
+                    Move to
+                  </DropdownMenuSubMenuTrigger>
+                  <DropdownMenuSubMenuContent>
+                    <DropdownMenuItem>Backlog</DropdownMenuItem>
+                    <DropdownMenuItem>In progress</DropdownMenuItem>
+                    <DropdownMenuItem>Done</DropdownMenuItem>
+                  </DropdownMenuSubMenuContent>
+                </DropdownMenuSubMenu>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem icon={<Trash2 />} tone="danger">
                   Delete record

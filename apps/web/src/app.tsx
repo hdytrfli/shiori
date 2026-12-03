@@ -24,6 +24,7 @@ import { ComponentsLayout } from "@/pages/components/layout"
 import { NavigationPage } from "@/pages/components/navigation"
 import { OverlaysPage } from "@/pages/components/overlays"
 import { PageLayoutsPage } from "@/pages/components/page-layouts"
+import { StepperPage } from "@/pages/components/stepper"
 import { SurfacesPage } from "@/pages/components/surfaces"
 import { TablesPage } from "@/pages/components/tables"
 import { DocsPage, DocsRedirect } from "@/pages/docs"
@@ -68,6 +69,7 @@ export default function App() {
                           <Route path="groups" element={<GroupsPage />} />
                           <Route path="display" element={<DisplayPage />} />
                           <Route path="navigation" element={<NavigationPage />} />
+                          <Route path="stepper" element={<StepperPage />} />
                           <Route path="charts" element={<ChartsPage />} />
                           <Route path="surfaces" element={<SurfacesPage />} />
                           <Route path="overlays" element={<OverlaysPage />} />

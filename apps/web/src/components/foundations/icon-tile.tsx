@@ -6,7 +6,7 @@ import { cn } from "@/lib/format"
 const iconTile = tv({
   base: cn(
     "inline-flex size-8 shrink-0 items-center justify-center rounded-full",
-    "bg-surface-muted text-ink-muted",
+    "bg-surface-muted text-ink",
   ),
 })
 

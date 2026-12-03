@@ -7,6 +7,7 @@ export const catalogTabs = [
   { id: "groups", label: "Groups" },
   { id: "display", label: "Display" },
   { id: "navigation", label: "Navigation" },
+  { id: "stepper", label: "Stepper" },
   { id: "charts", label: "Charts" },
   { id: "surfaces", label: "Surfaces" },
   { id: "overlays", label: "Overlays" },

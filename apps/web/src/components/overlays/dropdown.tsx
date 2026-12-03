@@ -29,7 +29,7 @@ function DropdownMenuSubMenuTrigger({
       ref={forwardedRef}
       className={cn(
         "shiori-menu-item",
-        "cursor-default",
+        "cursor-pointer gap-2",
         "data-[state=open]:bg-surface-muted",
         className,
       )}
