@@ -1,7 +1,9 @@
 import { Router } from "express"
 
+import { UnauthorizedError } from "@/errors/app-error"
 import { getAuthUser, requireAuth } from "@/middleware/auth"
-import { LoginSchema, RefreshSchema, SetupSchema } from "@/modules/auth/auth.schema"
+import { clearRefreshCookie, getRefreshCookie, setRefreshCookie } from "@/modules/auth/auth.cookie"
+import { LoginSchema, SetupSchema } from "@/modules/auth/auth.schema"
 import type { AuthService } from "@/modules/auth/auth.service"
 
 export function createAuthRouter(service: AuthService): Router {
@@ -14,25 +16,36 @@ export function createAuthRouter(service: AuthService): Router {
 
   router.post("/setup", async (req, res) => {
     const input = SetupSchema.parse(req.body)
-    const session = await service.setup(input)
+    const { refreshToken, ...session } = await service.setup(input)
+    setRefreshCookie(req, res, refreshToken)
     res.status(201).json(session)
   })
 
   router.post("/login", async (req, res) => {
     const input = LoginSchema.parse(req.body)
-    const session = await service.login(input.email, input.password)
+    const { refreshToken, ...session } = await service.login(input.email, input.password)
+    setRefreshCookie(req, res, refreshToken)
     res.json(session)
   })
 
   router.post("/refresh", async (req, res) => {
-    const input = RefreshSchema.parse(req.body)
-    const session = await service.refresh(input.refreshToken)
-    res.json(session)
+    const refreshToken = getRefreshCookie(req)
+    if (!refreshToken) throw new UnauthorizedError("Missing refresh token")
+
+    try {
+      const { refreshToken: nextToken, ...session } = await service.refresh(refreshToken)
+      setRefreshCookie(req, res, nextToken)
+      res.json(session)
+    } catch (error) {
+      clearRefreshCookie(req, res)
+      throw error
+    }
   })
 
   router.post("/logout", async (req, res) => {
-    const input = RefreshSchema.parse(req.body)
-    await service.logout(input.refreshToken)
+    const refreshToken = getRefreshCookie(req)
+    if (refreshToken) await service.logout(refreshToken)
+    clearRefreshCookie(req, res)
     res.status(204).send()
   })
 

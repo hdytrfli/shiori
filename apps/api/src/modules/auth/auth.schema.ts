@@ -11,10 +11,5 @@ export const LoginSchema = z.object({
   password: z.string().min(1, "Password is required"),
 })
 
-export const RefreshSchema = z.object({
-  refreshToken: z.string().min(1),
-})
-
 export type SetupBody = z.infer<typeof SetupSchema>
 export type LoginBody = z.infer<typeof LoginSchema>
-export type RefreshBody = z.infer<typeof RefreshSchema>

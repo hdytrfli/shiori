@@ -5,6 +5,7 @@ import { Navigate } from "react-router-dom"
 import { LoadingPage } from "@/components/layout/loading-page"
 import { AuthContext, useAuth, type AuthContextValue, type AuthStatus } from "@/hooks/use-auth"
 import { api } from "@/lib/api"
+import { refreshSession } from "@/lib/http"
 import { tokenStore } from "@/lib/token-store"
 import { ForbiddenPage } from "@/pages/errors/forbidden"
 
@@ -26,20 +27,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     async function bootstrap() {
       const accessToken = tokenStore.getAccess()
-      const refreshToken = tokenStore.getRefresh()
-      if (!accessToken && !refreshToken) {
-        const next = await resolveAnonymousStatus()
-        if (!cancelled) setStatus(next)
-        return
+
+      if (accessToken) {
+        try {
+          const current = await api.auth.me()
+          if (!cancelled) {
+            setUser(current)
+            setStatus("authenticated")
+          }
+          return
+        } catch {
+          tokenStore.clear()
+        }
       }
+
       try {
-        const current = await api.auth.me()
+        const session = await refreshSession()
         if (!cancelled) {
-          setUser(current)
+          setUser(session.user)
           setStatus("authenticated")
         }
+        return
       } catch {
-        tokenStore.clear()
         const next = await resolveAnonymousStatus()
         if (!cancelled) {
           setUser(null)

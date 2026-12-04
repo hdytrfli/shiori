@@ -8,6 +8,7 @@ const API_BASE = import.meta.env.VITE_API_URL ?? ""
 export const http = create({
   baseURL: API_BASE,
   headers: { "Content-Type": "application/json" },
+  withCredentials: true,
 })
 
 http.interceptors.request.use((config) => {
@@ -20,16 +21,18 @@ let refreshPromise: Promise<AuthSession> | null = null
 
 const refreshClient = create({
   headers: { "Content-Type": "application/json" },
+  withCredentials: true,
 })
 
 async function performRefresh(): Promise<AuthSession> {
-  const refreshToken = tokenStore.getRefresh()
-  if (!refreshToken) throw new Error("No refresh token available")
-  const response = await refreshClient.post<AuthSession>(API_BASE + API_ROUTES.auth.refresh, {
-    refreshToken,
-  })
-  tokenStore.set(response.data.accessToken, response.data.refreshToken)
-  return response.data
+  try {
+    const response = await refreshClient.post<AuthSession>(API_BASE + API_ROUTES.auth.refresh)
+    tokenStore.set(response.data.accessToken)
+    return response.data
+  } catch (error) {
+    tokenStore.clear()
+    throw error
+  }
 }
 
 export function refreshSession(): Promise<AuthSession> {

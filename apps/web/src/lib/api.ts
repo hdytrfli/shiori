@@ -15,6 +15,7 @@ import {
   type UpdateBookInput,
   type UpdateUserInput,
   type User,
+  type PaginationParams,
 } from "@shiori/shared"
 
 import { http } from "@/lib/http"
@@ -28,12 +29,12 @@ export const api = {
     },
     setup: async (input: SetupInput): Promise<AuthSession> => {
       const response = await http.post<AuthSession>(API_ROUTES.auth.setup, input)
-      tokenStore.set(response.data.accessToken, response.data.refreshToken)
+      tokenStore.set(response.data.accessToken)
       return response.data
     },
     login: async (email: string, password: string): Promise<AuthSession> => {
       const response = await http.post<AuthSession>(API_ROUTES.auth.login, { email, password })
-      tokenStore.set(response.data.accessToken, response.data.refreshToken)
+      tokenStore.set(response.data.accessToken)
       return response.data
     },
     me: async (): Promise<User> => {
@@ -41,9 +42,8 @@ export const api = {
       return response.data
     },
     logout: async (): Promise<void> => {
-      const refreshToken = tokenStore.getRefresh()
       try {
-        if (refreshToken) await http.post(API_ROUTES.auth.logout, { refreshToken })
+        await http.post(API_ROUTES.auth.logout)
       } finally {
         tokenStore.clear()
       }
@@ -137,16 +137,11 @@ export const api = {
     },
   },
   logs: {
-    list: async (params: {
-      level: string[]
-      keyword: string
-      page: number
-      size: number
-    }): Promise<Paginated<LogRow>> => {
+    list: async (params: PaginationParams & { level: string[] }): Promise<Paginated<LogRow>> => {
       const response = await http.get<Paginated<LogRow>>(API_ROUTES.logs, {
         params: {
-          keyword: params.keyword,
           level: params.level.length > 0 ? params.level.join(",") : "all",
+          keyword: params.keyword,
           page: params.page,
           size: params.size,
         },

@@ -11,6 +11,10 @@ import {
 } from "@/lib/tokens"
 import { AuthRepository } from "@/modules/auth/auth.repository"
 
+export interface IssuedSession extends AuthSession {
+  refreshToken: string
+}
+
 export class AuthService {
   constructor(private readonly repository: AuthRepository) {}
 
@@ -18,7 +22,7 @@ export class AuthService {
     return this.repository.requiresSetup()
   }
 
-  async setup(input: SetupInput): Promise<AuthSession> {
+  async setup(input: SetupInput): Promise<IssuedSession> {
     const passwordHash = await hash(input.password, 12)
     const row = await this.repository.createFirstAdmin(input, passwordHash)
     if (!row) throw new ConflictError("Setup has already been completed")
@@ -26,7 +30,7 @@ export class AuthService {
     return this.issueSession(user)
   }
 
-  async login(email: string, password: string): Promise<AuthSession> {
+  async login(email: string, password: string): Promise<IssuedSession> {
     const normalizedEmail = email.trim().toLowerCase()
     const row = await this.repository.findUserByEmail(normalizedEmail)
     if (!row) throw new UnauthorizedError("Invalid email or password")
@@ -36,7 +40,7 @@ export class AuthService {
     return this.issueSession(user)
   }
 
-  async refresh(rawRefreshToken: string): Promise<AuthSession> {
+  async refresh(rawRefreshToken: string): Promise<IssuedSession> {
     const tokenHash = hashRefreshToken(rawRefreshToken)
     const stored = await this.repository.findRefreshToken(tokenHash)
     if (!stored) throw new UnauthorizedError("Invalid refresh token")
@@ -84,7 +88,7 @@ export class AuthService {
     return toUser(row)
   }
 
-  private async issueSession(user: User): Promise<AuthSession> {
+  private async issueSession(user: User): Promise<IssuedSession> {
     const refreshToken = createRefreshToken()
     const tokenHash = hashRefreshToken(refreshToken)
     const expiresAt = refreshTokenExpiry()

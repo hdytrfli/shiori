@@ -12,8 +12,8 @@ All routes live under `/api/v1`. Health is the only unversioned route.
 | GET    | `/api/v1/auth/setup`    | public        | Whether setup is required |
 | POST   | `/api/v1/auth/setup`    | public        | Create the first admin    |
 | POST   | `/api/v1/auth/login`    | public        | Start a session           |
-| POST   | `/api/v1/auth/refresh`  | public        | Rotate a refresh token    |
-| POST   | `/api/v1/auth/logout`   | public        | Revoke a refresh token    |
+| POST   | `/api/v1/auth/refresh`  | public        | Rotate the refresh cookie |
+| POST   | `/api/v1/auth/logout`   | public        | Clear the refresh cookie  |
 | GET    | `/api/v1/auth/me`       | authenticated | Current profile           |
 | GET    | `/api/v1/books/page`    | authenticated | Paginated, filtered list  |
 | GET    | `/api/v1/books/stats`   | authenticated | Counts by status          |
@@ -38,6 +38,7 @@ All routes live under `/api/v1`. Health is the only unversioned route.
 ## Conventions
 
 - Use the constants in `API_ROUTES` instead of hardcoding paths.
+- `/auth/refresh` and `/auth/logout` read the HttpOnly `shiori_refresh` cookie; they do not accept a token in the body.
 - Query parameters are validated with Zod.
 - Errors always use the `{ error: { code, message, details } }` envelope.
 - Deletes return `204`, creations return `201`.
