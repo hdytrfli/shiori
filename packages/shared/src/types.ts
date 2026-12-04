@@ -64,6 +64,12 @@ export interface Paginated<T> {
   pages: number
 }
 
+export interface PaginationParams {
+  keyword: string
+  page: number
+  size: number
+}
+
 export interface BookTrendPoint {
   date: string
   created: number
